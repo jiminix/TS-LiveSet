@@ -94,6 +94,9 @@ public class PlaylistOverviewActivity extends AppCompatActivity {
     private String loadedVideoId=null;
     private boolean audioPlaying=false;
     private boolean seekTouch=false;
+    private Button miniBack,miniToggle,miniForward;
+    private int pendingSeek=-1;
+    private long pendingSeekUntil=0;
 
     @Override protected void onCreate(Bundle b){
         super.onCreate(b);
@@ -561,7 +564,7 @@ public class PlaylistOverviewActivity extends AppCompatActivity {
 
         miniPlayerTime=new TextView(this);
         miniPlayerTime.setTextColor(Color.LTGRAY);
-        miniPlayerTime.setTextSize(11);
+        miniPlayerTime.setTextSize(13);
         miniPlayerTime.setGravity(Gravity.RIGHT|Gravity.CENTER_VERTICAL);
 
         infoRow.addView(miniPlayerTitle);
@@ -571,28 +574,95 @@ public class PlaylistOverviewActivity extends AppCompatActivity {
         miniSeek=new SeekBar(this);
         miniSeek.setMax(1);
         miniSeek.setProgress(0);
-        miniSeek.setPadding(0,0,0,0);
+        miniSeek.setContentDescription("Position de lecture");
+        miniSeek.setPadding(Ui.dp(this,16),0,Ui.dp(this,16),0);
+        miniSeek.setMinimumHeight(Ui.dp(this,48));
+        miniSeek.setSplitTrack(false);
+        GradientDrawable track=new GradientDrawable();
+        track.setColor(Color.rgb(89,99,107));
+        track.setCornerRadius(Ui.dp(this,6));
+        track.setSize(Ui.dp(this,1),Ui.dp(this,12));
+        GradientDrawable played=new GradientDrawable();
+        played.setColor(Color.rgb(198,40,40));
+        played.setCornerRadius(Ui.dp(this,6));
+        played.setSize(Ui.dp(this,1),Ui.dp(this,12));
+        android.graphics.drawable.ClipDrawable clip=new android.graphics.drawable.ClipDrawable(
+            played,Gravity.START,android.graphics.drawable.ClipDrawable.HORIZONTAL);
+        android.graphics.drawable.LayerDrawable layers=new android.graphics.drawable.LayerDrawable(
+            new android.graphics.drawable.Drawable[]{track,clip});
+        layers.setId(0,android.R.id.background);
+        layers.setId(1,android.R.id.progress);
+        for(int i=0;i<2;i++){
+            layers.setLayerHeight(i,Ui.dp(this,12));
+            layers.setLayerGravity(i,Gravity.FILL_HORIZONTAL|Gravity.CENTER_VERTICAL);
+        }
+        miniSeek.setProgressDrawable(layers);
+        miniSeek.setProgressTintList(ColorStateList.valueOf(Color.rgb(198,40,40)));
+        miniSeek.setProgressBackgroundTintList(ColorStateList.valueOf(Color.rgb(89,99,107)));
+        GradientDrawable thumb=new GradientDrawable();
+        thumb.setShape(GradientDrawable.OVAL);
+        thumb.setSize(Ui.dp(this,28),Ui.dp(this,28));
+        thumb.setColor(Color.rgb(198,40,40));
+        thumb.setStroke(Ui.dp(this,2),Color.WHITE);
+        miniSeek.setThumbTintList(null);
+        miniSeek.setThumb(thumb);
+        miniSeek.setThumbOffset(Ui.dp(this,14));
+        miniSeek.setEnabled(false);
         miniSeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){
             @Override public void onProgressChanged(SeekBar seekBar,int progress,boolean fromUser){
                 if(fromUser && miniPlayerTime!=null){
                     miniPlayerTime.setText(formatPlayerTime(progress)+" / "+formatPlayerTime(seekBar.getMax()));
+                    if(!seekTouch)seekInlineTo(progress);
                 }
             }
             @Override public void onStartTrackingTouch(SeekBar seekBar){ seekTouch=true; }
             @Override public void onStopTrackingTouch(SeekBar seekBar){
                 seekTouch=false;
-                if(audioWeb!=null){
-                    audioWeb.evaluateJavascript("seekTo("+seekBar.getProgress()+")",null);
-                }
+                seekInlineTo(seekBar.getProgress());
             }
         });
         miniPlayer.addView(miniSeek,new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT,Ui.dp(this,28)
+            ViewGroup.LayoutParams.MATCH_PARENT,Ui.dp(this,48)
         ));
-
+        LinearLayout transport=Ui.row(this);
+        transport.setPadding(0,0,0,0);
+        miniBack=Ui.button(this,"−10 s");
+        miniToggle=Ui.button(this,"Ⅱ");
+        miniForward=Ui.button(this,"+10 s");
+        miniBack.setContentDescription("Reculer de 10 secondes");
+        miniToggle.setContentDescription("Lecture ou pause");
+        miniForward.setContentDescription("Avancer de 10 secondes");
+        miniBack.setEnabled(false);
+        miniForward.setEnabled(false);
+        Ui.weight(miniBack,1); Ui.weight(miniToggle,1); Ui.weight(miniForward,1);
+        transport.addView(miniBack); transport.addView(miniToggle); transport.addView(miniForward);
+        miniBack.setOnClickListener(v->seekInlineTo(miniSeek.getProgress()-10));
+        miniForward.setOnClickListener(v->seekInlineTo(miniSeek.getProgress()+10));
+        miniToggle.setOnClickListener(v->{
+            if(audioWeb==null || playingSongId==null)return;
+            audioPlaying=!audioPlaying;
+            audioWeb.evaluateJavascript(audioPlaying?"playVideo()":"pauseVideo()",null);
+            updateMiniToggle();
+            if(adapter!=null)adapter.notifyDataSetChanged();
+        });
+        miniPlayer.addView(transport);
         root.addView(miniPlayer,new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT,Ui.dp(this,54)
+            ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT
         ));
+    }
+
+    private void updateMiniToggle(){
+        if(miniToggle!=null)miniToggle.setText(audioPlaying?"Ⅱ":"▶");
+    }
+
+    private void seekInlineTo(int seconds){
+        if(audioWeb==null || playingSongId==null || miniSeek==null || !miniSeek.isEnabled())return;
+        int target=Math.max(0,Math.min(miniSeek.getMax(),seconds));
+        pendingSeek=target;
+        pendingSeekUntil=android.os.SystemClock.elapsedRealtime()+1500;
+        miniSeek.setProgress(target);
+        miniPlayerTime.setText(formatPlayerTime(target)+" / "+formatPlayerTime(miniSeek.getMax()));
+        audioWeb.evaluateJavascript("seekTo("+target+")",null);
     }
 
     private class PlayerBridge {
@@ -602,11 +672,12 @@ public class PlaylistOverviewActivity extends AppCompatActivity {
             runOnUiThread(()->{
                 if(state==1){
                     audioPlaying=true;
+                    updateMiniToggle();
                     if(playingSongId!=null && miniPlayer!=null)miniPlayer.setVisibility(View.VISIBLE);
                     if(adapter!=null)adapter.notifyDataSetChanged();
                 }else if(state==2){
                     audioPlaying=false;
-                    if(miniPlayer!=null)miniPlayer.setVisibility(View.GONE);
+                    updateMiniToggle();
                     if(adapter!=null)adapter.notifyDataSetChanged();
                 }else if(state==0){
                     audioPlaying=false;
@@ -619,9 +690,18 @@ public class PlaylistOverviewActivity extends AppCompatActivity {
 
         @JavascriptInterface public void onProgress(double current,double duration){
             runOnUiThread(()->{
-                if(seekTouch || miniSeek==null || miniPlayerTime==null)return;
+                if(seekTouch || miniSeek==null || miniPlayerTime==null || playingSongId==null)return;
+                boolean available=Double.isFinite(duration)&&duration>0;
+                miniSeek.setEnabled(available);
+                miniBack.setEnabled(available);
+                miniForward.setEnabled(available);
+                if(!available)return;
                 int d=Math.max(1,(int)Math.round(duration));
                 int p=Math.max(0,Math.min(d,(int)Math.round(current)));
+                if(pendingSeek>=0){
+                    if(Math.abs(p-pendingSeek)<=1 || android.os.SystemClock.elapsedRealtime()>=pendingSeekUntil)pendingSeek=-1;
+                    else p=Math.min(d,pendingSeek);
+                }
                 miniSeek.setMax(d);
                 miniSeek.setProgress(p);
                 miniPlayerTime.setText(formatPlayerTime(p)+" / "+formatPlayerTime(d));
@@ -681,7 +761,7 @@ public class PlaylistOverviewActivity extends AppCompatActivity {
             if(audioPlaying){
                 audioPlaying=false;
                 if(audioWeb!=null)audioWeb.evaluateJavascript("pauseVideo()",null);
-                if(miniPlayer!=null)miniPlayer.setVisibility(View.GONE);
+                updateMiniToggle();
             }else{
                 audioPlaying=true;
                 if(miniPlayerTitle!=null)miniPlayerTitle.setText(song.title);
@@ -700,17 +780,23 @@ public class PlaylistOverviewActivity extends AppCompatActivity {
             audioPlaying=true;
             if(miniPlayerTitle!=null)miniPlayerTitle.setText(song.title);
             if(miniPlayerTime!=null)miniPlayerTime.setText("0:00 / 0:00");
-            if(miniSeek!=null){miniSeek.setMax(1);miniSeek.setProgress(0);}
+            pendingSeek=-1;
+            seekTouch=false;
+            if(miniSeek!=null){miniSeek.setMax(1);miniSeek.setProgress(0);miniSeek.setEnabled(false);}
+            if(miniBack!=null)miniBack.setEnabled(false);
+            if(miniForward!=null)miniForward.setEnabled(false);
             if(miniPlayer!=null)miniPlayer.setVisibility(View.VISIBLE);
             if(audioWeb!=null)audioWeb.evaluateJavascript("loadVideo('"+videoId+"')",null);
         }
 
+        updateMiniToggle();
         if(adapter!=null)adapter.notifyDataSetChanged();
     }
 
     private void pauseInlineAudio(){
         if(audioPlaying && audioWeb!=null)audioWeb.evaluateJavascript("pauseVideo()",null);
         audioPlaying=false;
+        updateMiniToggle();
         if(miniPlayer!=null)miniPlayer.setVisibility(View.GONE);
         if(adapter!=null)adapter.notifyDataSetChanged();
     }

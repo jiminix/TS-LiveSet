@@ -32,3 +32,9 @@ Ne jamais committer de keystore ou secret. Ne pas générer une clé de remplace
 - Workflow `.github/workflows/build-manager-v105.yml` créé : compilation sur demande, clé de signature obligatoire via secret `MANAGER_V105_KEYSTORE_BASE64`, empreinte attendue via variable `MANAGER_V105_CERT_SHA256`, aucun renouvellement automatique de clé.
 - Il faut créer et conserver une nouvelle clé durable et renseigner ces paramètres avant de produire un APK. Le build n'a pas encore été validé.
 - Le fichier de reprise Android ne remplace PAS la sauvegarde des playlists.
+
+## 2026-12-13 — Manager V1.06
+- Base V1.05 signée avec succès (run 42673492181), SHA 189de1b052aeb8134e3ac4f32913a6c7018560b6.
+- Curseur natif agrandi, piste rouge 12 dp, poignée 28 dp, zone 48 dp, commandes ±10 s et lecture/pause, position stable pendant le déplacement. Le Viewer Wi-Fi local reprend les contrôles du Viewer web V1.03.
+- VersionCode 106 ; même applicationId com.jiminix.liveset.v105 et mêmes paramètres de signature permanente ; aucune modification des playlists ou de la synchronisation.
+- Workflow Manager autonome déclenché sur cette branche. Résultat du nouveau build à vérifier ; aucun test sur téléphone réel.

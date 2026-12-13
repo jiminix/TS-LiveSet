@@ -1,6 +1,11 @@
-name: Build Manager V1.05 (stable signature)
+name: Build Manager V1.06 (stable signature)
 on:
   workflow_dispatch:
+  push:
+    branches: [manager-v105-safe-migration]
+    paths:
+      - 'app/**'
+      - '.github/workflows/build-manager-v105.yml'
 permissions:
   contents: read
 jobs:
@@ -42,11 +47,11 @@ jobs:
               mv "$file" "$(dirname "$file")/$(basename "$file" | tr '[:upper:]' '[:lower:]')"
             done
           done
-      - name: Build V1.05 Manager APK
+      - name: Build Manager APK
         run: gradle :app:assembleDebug
-      - name: Upload V1.05 Manager
+      - name: Upload Manager APK
         uses: actions/upload-artifact@v4
         with:
-          name: TS-Playlist-Manager-V1.05-stable
+          name: TS-Playlist-Manager-V1.06-stable
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error

@@ -9,7 +9,7 @@
         android:allowBackup="true"
         android:usesCleartextTraffic="true"
         android:icon="@drawable/ic_launcher_manager"
-        android:label="TS Playlist Manager V1.05"
+        android:label="TS Playlist Manager V1.06"
         android:supportsRtl="true"
         android:theme="@style/Theme.LiveSet">
         <service android:name=".LocalWifiService" android:exported="false" android:foregroundServiceType="dataSync" />
