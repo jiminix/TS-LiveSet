@@ -42,10 +42,20 @@ button,input{font:inherit}
 #playerModal .player-card{pointer-events:auto;box-shadow:0 -5px 28px #000a}
 #playerModal .player-head{margin-bottom:5px}
 #playerModal .player-frame{width:200px;height:113px;aspect-ratio:auto;margin:0 auto 5px}
-.player-transport{display:flex;align-items:center;gap:9px}
-.player-transport button{width:35px;height:32px;flex:none}
-.player-transport input{flex:1;min-width:0;accent-color:var(--red);touch-action:pan-y}
-.player-clock{font-size:10px;color:var(--muted);white-space:nowrap}
+.player-transport{display:flex;flex-direction:column;gap:2px}
+.player-controls{display:flex;align-items:center;justify-content:center;gap:10px}
+.player-controls button{min-width:44px;height:44px;flex:none;font-size:15px;touch-action:manipulation}
+.player-controls #playerToggle{min-width:54px;font-size:20px}
+.player-times{display:flex;justify-content:space-between;align-items:center}
+.player-clock{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+#playerSeek{--played:0%;display:block;appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;padding:0;background:transparent;touch-action:none;cursor:pointer}
+#playerSeek::-webkit-slider-runnable-track{height:12px;border-radius:8px;background:linear-gradient(to right,var(--red) var(--played),#59636b var(--played))}
+#playerSeek::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-8px;border:2px solid #fff;border-radius:50%;background:var(--red)}
+#playerSeek::-moz-range-track{height:12px;border-radius:8px;background:#59636b}
+#playerSeek::-moz-range-progress{height:12px;border-radius:8px;background:var(--red)}
+#playerSeek::-moz-range-thumb{width:24px;height:24px;border:2px solid #fff;border-radius:50%;background:var(--red)}
+#playerSeek:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:8px}
+#playerSeek:disabled,.player-controls button:disabled{opacity:.55;cursor:default}
 .player-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .player-head strong{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .player-frame{width:100%;aspect-ratio:16/9;background:#000;border-radius:7px;overflow:hidden}
@@ -82,7 +92,7 @@ button,input{font:inherit}
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer><div class="footer-playlist"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.02 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer><div class="footer-playlist"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.03 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -97,7 +107,11 @@ button,input{font:inherit}
   <div class="player-card">
     <div class="player-head"><strong id="playerTitle">Lecteur</strong><button id="closePlayer" class="btn dark" aria-label="Fermer le lecteur">✕</button></div>
     <div id="playerFrame" class="player-frame"></div>
-    <div class="player-transport"><button id="playerToggle" class="btn dark" aria-label="Lecture ou pause">Ⅱ</button><span id="playerElapsed" class="player-clock">0:00</span><input id="playerSeek" type="range" min="0" max="1000" value="0" aria-label="Position de lecture"><span id="playerDuration" class="player-clock">0:00</span></div>
+    <div class="player-transport">
+      <input id="playerSeek" type="range" min="0" max="1000" value="0" aria-label="Position de lecture" disabled>
+      <div class="player-times"><span id="playerElapsed" class="player-clock">0:00</span><span id="playerDuration" class="player-clock">0:00</span></div>
+      <div class="player-controls"><button id="playerBack" class="btn dark" aria-label="Reculer de 10 secondes" disabled>−10 s</button><button id="playerToggle" class="btn dark" aria-label="Lecture ou pause">Ⅱ</button><button id="playerForward" class="btn dark" aria-label="Avancer de 10 secondes" disabled>+10 s</button></div>
+    </div>
     <div id="playerStatus" class="player-status">Lecture YouTube</div>
   </div>
 </div>
@@ -126,13 +140,46 @@ let playerReady=false;
 let playerGeneration=0;
 let playerTicker=null;
 let playerSeeking=false;
+let pendingSeek=null;
+let pendingSeekUntil=0;
 function clock(t){const n=Math.max(0,Math.floor(Number(t)||0));return Math.floor(n/60)+":"+String(n%60).padStart(2,"0")}
+function showSeekPosition(t,d){
+  const seek=$("playerSeek");
+  const value=d?Math.max(0,Math.min(1000,Math.round(t/d*1000))):0;
+  seek.value=value;
+  seek.style.setProperty("--played",value/10+"%");
+  seek.setAttribute("aria-valuetext",clock(t)+" / "+clock(d));
+  $("playerElapsed").textContent=clock(t);
+}
+function seekToTime(t){
+  if(!playerReady||!ytPlayer)return;
+  try{
+    const d=ytPlayer.getDuration()||0;
+    if(!Number.isFinite(d)||d<=0)return;
+    const target=Math.max(0,Math.min(d,t));
+    if(!Number.isFinite(target))return;
+    ytPlayer.seekTo(target,true);
+    pendingSeek=target;
+    pendingSeekUntil=Date.now()+1500;
+    showSeekPosition(target,d);
+  }catch(e){}
+}
+function skipPlayer(delta){
+  if(!playerReady||!ytPlayer)return;
+  try{
+    const base=pendingSeek!==null&&Date.now()<pendingSeekUntil?pendingSeek:ytPlayer.getCurrentTime()||0;
+    seekToTime(base+delta);
+  }catch(e){}
+}
 function updatePlayerProgress(){
   if(!playerReady||!ytPlayer)return;
   try{
     const d=ytPlayer.getDuration()||0,t=ytPlayer.getCurrentTime()||0;
-    if(!playerSeeking)$("playerSeek").value=d?Math.round(t/d*1000):0;
-    $("playerElapsed").textContent=clock(t);$("playerDuration").textContent=clock(d);
+    const canSeek=Number.isFinite(d)&&d>0;
+    $("playerSeek").disabled=$("playerBack").disabled=$("playerForward").disabled=!canSeek;
+    if(pendingSeek!==null&&(Math.abs(t-pendingSeek)<1.5||Date.now()>=pendingSeekUntil))pendingSeek=null;
+    if(!playerSeeking)showSeekPosition(pendingSeek!==null?pendingSeek:t,d);
+    $("playerDuration").textContent=clock(d);
     $("playerToggle").textContent=ytPlayer.getPlayerState()===1?"Ⅱ":"▶";
   }catch(e){}
 }
@@ -159,7 +206,12 @@ function closePlayer(){
   ytPlayer=null;
   $("playerFrame").replaceChildren();
   $("playerModal").classList.remove("show");
-  $("playerSeek").value=0;
+  playerSeeking=false;
+  pendingSeek=null;
+  pendingSeekUntil=0;
+  showSeekPosition(0,0);
+  $("playerDuration").textContent="0:00";
+  $("playerSeek").disabled=$("playerBack").disabled=$("playerForward").disabled=true;
 }
 function openPlayer(song){
   const url=effectiveMediaUrl(song);
@@ -190,8 +242,24 @@ function openPlayer(song){
 
 const $=id=>document.getElementById(id);
 $("playerToggle").onclick=()=>{if(!playerReady)return;try{ytPlayer.getPlayerState()===1?ytPlayer.pauseVideo():ytPlayer.playVideo();updatePlayerProgress()}catch(e){}};
-$("playerSeek").addEventListener("input",()=>{playerSeeking=true;try{$("playerElapsed").textContent=clock((ytPlayer?.getDuration()||0)*Number($("playerSeek").value)/1000)}catch(e){}});
-$("playerSeek").addEventListener("change",()=>{try{if(playerReady)ytPlayer.seekTo((ytPlayer.getDuration()||0)*Number($("playerSeek").value)/1000,true)}catch(e){}playerSeeking=false;});
+$("playerBack").onclick=()=>skipPlayer(-10);
+$("playerForward").onclick=()=>skipPlayer(10);
+$("playerSeek").addEventListener("input",()=>{
+  playerSeeking=true;
+  const seek=$("playerSeek");
+  seek.style.setProperty("--played",Number(seek.value)/10+"%");
+  try{
+    const d=ytPlayer?.getDuration()||0,t=d*Number(seek.value)/1000;
+    $("playerElapsed").textContent=clock(t);
+    seek.setAttribute("aria-valuetext",clock(t)+" / "+clock(d));
+  }catch(e){}
+});
+$("playerSeek").addEventListener("change",()=>{
+  try{if(playerReady)seekToTime((ytPlayer.getDuration()||0)*Number($("playerSeek").value)/1000)}catch(e){}
+  playerSeeking=false;
+});
+$("playerSeek").addEventListener("pointercancel",()=>{playerSeeking=false;updatePlayerProgress()});
+$("playerSeek").addEventListener("blur",()=>{if(playerSeeking){playerSeeking=false;updatePlayerProgress()}});
 function cleanCode(raw){
   let code=(raw||"").trim();
   const uuid=code.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);

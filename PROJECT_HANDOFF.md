@@ -51,3 +51,10 @@ Selon le README : GitHub Actions génère `app-debug.apk` lors des pushes sur `m
 
 ## Message de reprise à copier dans un nouveau chat
 « Reprends mon projet Meryl TS — Playlist Live dans le dépôt GitHub jiminix/TS-LiveSet. Commence par lire PROJECT_HANDOFF.md, VERSION, README.md et les fichiers de code concernés. Vérifie HEAD, SHA, branche et dernier build avant toute modification. Préserve les fonctionnalités existantes. Mets à jour le dossier de reprise après chaque changement important. »
+
+### 2026-12-13 — Viewer web V1.03
+- Branche main ; base avant modification : a6d134d6a5e2d3a353615cff610cfaf0f884c25a.
+- Curseur du lecteur YouTube en pleine largeur, zone tactile 44 px, poignée 28 px, boutons ±10 s et stabilisation de l'affichage pendant le déplacement et la recherche.
+- Fichiers : viewer-ios/index.html et viewer-ios/sw.js (cache v108) ; aucun changement Android, données ou synchronisation.
+- VERSION à la racine reste V0.87 / V0.28 (versions des applications Android) ; le pied de page web passe de V1.02 à V1.03.
+- Avant modification : déploiement web réussi, build APK en échec. Contrôle du déploiement après publication à effectuer ; essai tactile réel non réalisé.
