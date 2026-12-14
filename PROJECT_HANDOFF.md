@@ -58,3 +58,9 @@ Selon le README : GitHub Actions génère `app-debug.apk` lors des pushes sur `m
 - Fichiers : viewer-ios/index.html et viewer-ios/sw.js (cache v108) ; aucun changement Android, données ou synchronisation.
 - VERSION à la racine reste V0.87 / V0.28 (versions des applications Android) ; le pied de page web passe de V1.02 à V1.03.
 - Avant modification : déploiement web réussi, build APK en échec. Contrôle du déploiement après publication à effectuer ; essai tactile réel non réalisé.
+
+### 2026-12-14 — Viewer web V1.04
+- Base main : 2ae56071c061e9fccc16c865a566064b9f9fdfff. Déploiement web précédent réussi ; build APK précédent en échec.
+- Les titres OUT restent grisés et leur statut reste intact ; le bouton lecture des titres disposant d'un lien YouTube est rendu visuellement actif, et le lecteur tente de démarrer à l'ouverture pour ces titres. Aucun changement de données, de sélection Live ou des applications Android.
+- Modifications : viewer-ios/index.html (f5e0785a9664bfadc9b0d42b7251390983cc0cef), viewer-ios/sw.js (13607b8475672efe74b8952ce88e8ac00be37d40, cache v109).
+- Contrôle statique ; lecture réelle sur appareil et déploiement V1.04 à confirmer. Un lien YouTube valide et autorisant la lecture intégrée est nécessaire.
