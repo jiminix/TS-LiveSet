@@ -95,3 +95,7 @@ Selon le README : GitHub Actions génère `app-debug.apk` lors des pushes sur `m
 - Les éditions web restent locales, isolées par code et identifiant, et l'affichage inline actualise le texte après enregistrement et lors de synchronisations de la sauvegarde. Aucun changement de données cloud ni d'Android.
 - Modifications : viewer-ios/index.html (9dd015fccdf9d911e0d85315a753e6746d66153a), viewer-ios/sw.js (68682847695c71036d33672e029f815b2bdc09b6, cache v114).
 - Syntaxe et tests simulés de sélection, icônes, déploiement/repli, accès au crayon uniquement, retour d'édition, préservation du gris et lecture indépendante OK ; test visuel/tactile réel à confirmer.
+
+### 2026-12-26 — Aperçu Manager V1.10
+- Tempo du titre sélectionné : icône ♩ et valeur numérique uniquement, sans suffixe BPM. Aucun autre changement.
+- viewer-ios/index.html (4e5e9a8b9a32ed33c60be6dba22007e97d0015a5), viewer-ios/sw.js (a56c2b8a1dd16314cd25c13f60e52b73d35d5fb5, cache v115). Aucun changement Android ; vérification statique OK, déploiement web à confirmer.
