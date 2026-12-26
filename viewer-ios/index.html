@@ -243,7 +243,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.28 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.29 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -675,6 +675,111 @@ function normalizeRanges(ranges,length){
   }
   return out;
 }
+const AUTO_CHORUS_VERSION=1;
+const chorusRangeCache=new Map();
+function lyricSectionKind(line){
+  const raw=String(line||"").trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  if(!raw)return null;
+  const cleaned=raw.replace(/^[\s*#]+/,"").replace(/[\s*#]+$/,"").trim();
+  const wrapped=cleaned.match(/^[\[\(\{]([^\]\)\}]+)[\]\)\}](.*)$/);
+  const bracketed=Boolean(wrapped);
+  const label=wrapped?(wrapped[1]+" "+wrapped[2]).trim():cleaned;
+  const match=label.match(/^((?:pre|post)[\s-]*(?:refrain|chorus)|refrain|chorus|hook|couplet|verse|pont|bridge|intro(?:duction)?|outro|instrumental(?: break)?|interlude|(?:guitar|guitare|keyboard|clavier|bass|basse|drum|batterie)\s+solo|solo|coda|breakdown|break|ending|finale?|riff|ad[\s-]*lib|medley|partie|section|r)(?=$|[\s:\-–—.(\d])/);
+  if(!match)return null;
+  const name=match[1],suffix=label.slice(name.length).trim();
+  if(name==="r"&&!bracketed&&!suffix.startsWith(":"))return null;
+  const suffixTokens=suffix.replace(/[():.\-–—]/g," ").replace(/\bn[°o]\s*/g,"").trim().split(/\s+/).filter(Boolean);
+  const numbered=suffixTokens.length>0&&suffixTokens.every(token=>/^(?:\d+|[ivx]{1,5}|x\d+|\d+x)$/i.test(token));
+  const attributed=/^(?:(?:n[°o.]?\s*)?\d+|[ivx]{1,5})\s*[:\-–—]/i.test(suffix);
+  if(suffix&&!bracketed&&!numbered&&!attributed&&!/^[.:\-–—]/.test(suffix))return null;
+  return /^(refrain|chorus|hook|r)$/.test(name)?"chorus":"other";
+}
+function lyricRepeatKey(line){
+  return String(line||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
+    .replace(/\[[a-g](?:#|b)?(?:maj|min|dim|aug|sus|m|add)?\d*(?:\/[a-g](?:#|b)?)?\]/g," ")
+    .replace(/[^\p{L}\p{N}]+/gu," ").trim().replace(/\s+/g," ");
+}
+function lyricTextLines(text){
+  const lines=[];let offset=0,other=false,bodySeen=false;
+  for(const value of text.split("\n")){
+    const kind=lyricSectionKind(value),blank=!value.trim(),key=kind||blank?"":lyricRepeatKey(value);
+    if(kind){other=kind==="other";bodySeen=false;}
+    else if(blank){if(bodySeen){other=false;bodySeen=false;}}
+    else bodySeen=true;
+    lines.push({start:offset,end:offset+value.length,kind,blank,key,other});
+    offset+=value.length+1;
+  }
+  return lines;
+}
+function repeatedChorusRanges(lines){
+  if(lines.length>1000)return [];
+  const candidates=new Map();
+  for(let i=0;i<lines.length;i++){
+    if(!lines[i].key||lines[i].other)continue;
+    const keys=[];let words=0;
+    for(let n=0;n<12&&i+n<lines.length;n++){
+      const line=lines[i+n];
+      if(!line.key||line.other)break;
+      keys.push(line.key);words+=line.key.split(" ").length;
+      const standalone=keys.length===1&&(i===0||!lines[i-1].key)&&(i+1===lines.length||!lines[i+1].key);
+      if(keys.length===1?!(standalone&&words>=4):(words<7||new Set(keys).size<2||!keys.some(k=>k.split(" ").some(w=>w.length>=4))))continue;
+      const signature=keys.join("\u0000"),len=keys.length,entry=candidates.get(signature)||{len,starts:[]};
+      entry.starts.push(i);candidates.set(signature,entry);
+    }
+  }
+  let best=null;
+  for(const entry of candidates.values()){
+    const starts=[];let boundaryHits=0;
+    for(const i of entry.starts){
+      if(starts.length&&i<starts[starts.length-1]+entry.len)continue;
+      starts.push(i);
+      if((i===0||!lines[i-1].key)&&(i+entry.len===lines.length||!lines[i+entry.len].key))boundaryHits++;
+    }
+    if(starts.length<(entry.len===1?3:2))continue;
+    const score=starts.length*12+entry.len*2+boundaryHits*4;
+    if(!best||score>best.score||(score===best.score&&entry.len>best.len))best={...entry,starts,score};
+  }
+  return best?best.starts.map(i=>[lines[i].start,lines[i+best.len-1].end]):[];
+}
+function detectChorusRanges(text){
+  if(!text.trim())return [];
+  const lines=lyricTextLines(text),ranges=[],bodies=[];
+  for(let i=0;i<lines.length;i++){
+    if(lines[i].kind!=="chorus")continue;
+    let end=i,seen=false;const body=[];
+    for(let j=i+1;j<lines.length;j++){
+      const line=lines[j];
+      if(line.kind)break;
+      if(line.blank){if(seen||j>i+2)break;continue;}
+      seen=true;end=j;
+      if(line.key)body.push(line.key);
+    }
+    ranges.push([lines[i].start,lines[end].end]);
+    if(body.length>=2||(body.length===1&&body[0].split(" ").length>=4))bodies.push(body);
+  }
+  if(ranges.length){
+    // Reuse actual repeated chorus text already in the song, including
+    // occurrences that have no heading. Never add or retrieve any lyrics.
+    for(const body of bodies){
+      for(let i=0;i+body.length<=lines.length;i++){
+        if(lines[i].other)continue;
+        if(body.every((key,j)=>lines[i+j].key===key&&!lines[i+j].other)){
+          ranges.push([lines[i].start,lines[i+body.length-1].end]);
+        }
+      }
+    }
+  }else ranges.push(...repeatedChorusRanges(lines));
+  return normalizeRanges(ranges,text.length);
+}
+function automaticChorusRanges(text){
+  if(chorusRangeCache.has(text))return chorusRangeCache.get(text);
+  const ranges=detectChorusRanges(text);
+  if(chorusRangeCache.size>=240)chorusRangeCache.delete(chorusRangeCache.keys().next().value);
+  chorusRangeCache.set(text,ranges);return ranges;
+}
+function defaultChorusFormats(text){
+  return {bold:[],italic:[],highlight:automaticChorusRanges(text)};
+}
 function normalizedFormats(value,length){
   // Legacy framed passages become ordinary yellow highlights on read.
   // Never alter the underlying text or bold ranges.
@@ -737,6 +842,7 @@ function readLocalSongRecord(key){
       record.lyrics=value.lyrics;
       record.formats=normalizedFormats(value.formats,value.lyrics.length);
     }
+    if(value.chorusAutoVersion===AUTO_CHORUS_VERSION)record.chorusAutoVersion=AUTO_CHORUS_VERSION;
     if(typeof value.stageGuitar==="boolean")record.stageGuitar=value.stageGuitar;
     if(typeof value.stageAcoustic==="boolean")record.stageAcoustic=value.stageAcoustic;
     if(typeof value.stageKeyboard==="boolean")record.stageKeyboard=value.stageKeyboard;
@@ -760,7 +866,22 @@ function managerStage(song,payload){
 }
 function songTextState(song,payload){
   const key=keyForSong(song),record=readLocalSongRecord(key),baseStage=managerStage(song,payload);
-  const localText=record!==null?(typeof record.lyrics==="string"?record.lyrics:null):readLocalLyrics(key);
+  const rawLocalText=record!==null?(typeof record.lyrics==="string"?record.lyrics:null):readLocalLyrics(key);
+  const localText=rawLocalText===null?null:rawLocalText.replace(/\r\n?/g,"\n");
+  const managerText=savedSongText(song,payload).replace(/\r\n?/g,"\n"),content=localText??managerText;
+  let formats=normalizedFormats(record?.formats,rawLocalText?.length??0);
+  if(rawLocalText!==null&&rawLocalText!==localText){
+    // Newline normalization uses exact boundary offsets, not a bulk diff.
+    const offsets=[0];let out=0;
+    for(let i=0;i<rawLocalText.length;i++){
+      if(rawLocalText[i]==="\r"&&rawLocalText[i+1]==="\n"){out++;offsets[i+1]=out;i++;offsets[i+1]=out;}
+      else {out++;offsets[i+1]=out;}
+    }
+    formats=normalizedFormats(Object.fromEntries(FORMAT_KINDS.map(k=>[k,formats[k].map(([a,b])=>[offsets[a],offsets[b]])])),localText.length);
+  }
+  if(record?.chorusAutoVersion!==AUTO_CHORUS_VERSION||localText===null){
+    formats.highlight=normalizeRanges([...formats.highlight,...automaticChorusRanges(content)],content.length);
+  }
   const stage={
     stageGuitar:record?.stageGuitar??baseStage.stageGuitar,
     stageAcoustic:record?.stageAcoustic??baseStage.stageAcoustic,
@@ -769,8 +890,8 @@ function songTextState(song,payload){
     stageNum2:record?.stageNum2??baseStage.stageNum2,
     bpm:record?.bpm??baseStage.bpm
   };
-  return {key,song,payload,managerText:savedSongText(song,payload),localText,baseStage,stage,
-    formats:normalizedFormats(record?.formats,localText?.length??0),
+  return {key,song,payload,managerText,localText,baseStage,stage,
+    formats,
     hasLocal:localText!==null||["stageGuitar","stageAcoustic","stageKeyboard","stageNum1","stageNum2","bpm"].some(k=>record&&Object.prototype.hasOwnProperty.call(record,k))};
 }
 function lyricsForDisplay(state){
@@ -1404,15 +1525,16 @@ function confirmDiscardLyrics(){
 }
 function buildLocalSongRecord(state,content,formats,stage,initial){
   const record={};
-  const styled=hasFormatting(formats);
-  // Keep the text snapshot with formatted ranges, so later backup updates
-  // cannot shift their offsets. Unchanged unformatted Manager text stays live.
-  if(styled||content!==initial||state.localText!==null){
-    const managerNormalized=state.managerText.replace(/\r\n?/g,"\n");
-    if(styled||content!==managerNormalized){
-      record.lyrics=content;
-      if(styled)record.formats=normalizedFormats(formats,content.length);
-    }
+  const normalized=normalizedFormats(formats,content.length);
+  const defaults=defaultChorusFormats(content);
+  const managerNormalized=state.managerText.replace(/\r\n?/g,"\n");
+  // Automatic-only highlights follow the Manager's current text without
+  // creating a local snapshot. Manual overrides (including a removed auto
+  // chorus) are kept exactly and never silently re-applied on reopening.
+  if(content!==managerNormalized||JSON.stringify(normalized)!==JSON.stringify(defaults)){
+    record.lyrics=content;
+    record.formats=normalized;
+    record.chorusAutoVersion=AUTO_CHORUS_VERSION;
   }
   for(const key of ["stageGuitar","stageAcoustic","stageKeyboard","stageNum1","stageNum2","bpm"]){
     if(stage[key]!==state.baseStage[key])record[key]=stage[key];
