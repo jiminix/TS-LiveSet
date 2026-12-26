@@ -86,6 +86,18 @@ button,input{font:inherit}
 .lyrics-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
 #lyricsText{max-width:1000px;margin:0 auto;padding:14px 14px 60px;font:inherit;font-size:24px;line-height:1.32;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
 #lyricsText.is-empty{font-size:18px!important;color:var(--muted)}
+#editLyrics{font-size:24px;line-height:1}
+#editLyrics:disabled{opacity:.45}
+#lyricsLocalNotice{flex:none;padding:5px 12px;color:var(--muted);font-size:12px;background:#171d22}
+#lyricsEditor{display:flex;flex-direction:column;flex:1;min-height:0;padding:10px;gap:8px}
+#lyricsEditor[hidden],#lyricsLocalNotice[hidden],#lyricsScroll[hidden],#restoreLyrics[hidden],#editLyrics[hidden]{display:none!important}
+#lyricsInput{display:block;width:100%;flex:1;min-height:110px;resize:none;background:#0d1115;color:#fff;border:1px solid #59636b;border-radius:8px;padding:12px;font:inherit;font-size:24px;line-height:1.32}
+#lyricsInput:focus{outline:2px solid #f7d129;outline-offset:0}
+.lyrics-edit-actions{display:flex;gap:8px;flex-wrap:wrap;flex:none}
+.lyrics-edit-actions .btn{min-height:44px;flex:1}
+#restoreLyrics{color:var(--muted);background:transparent;text-decoration:underline;font-size:13px;border:0;text-align:left;padding:5px;flex:none}
+#lyricsEditStatus{color:var(--muted);font-size:12px;margin:0;flex:none}
+#lyricsEditStatus.error{color:#ffb4a9}
 </style>
 </head>
 <body>
@@ -102,7 +114,7 @@ button,input{font:inherit}
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer><div class="footer-playlist"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.07 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer><div class="footer-playlist"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.08 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -131,9 +143,20 @@ button,input{font:inherit}
       <h2 id="lyricsTitle"></h2>
       <button id="lyricsSmaller" class="btn dark" type="button" aria-label="Réduire le texte">A−</button>
       <button id="lyricsLarger" class="btn dark" type="button" aria-label="Agrandir le texte">A+</button>
+      <button id="editLyrics" class="btn dark" type="button" aria-label="Modifier le texte" title="Modifier le texte">✎</button>
       <button id="closeLyrics" class="btn yellow" type="button" aria-label="Fermer le texte">✕</button>
     </div>
+    <div id="lyricsLocalNotice" hidden>Texte modifié sur cet appareil</div>
     <div id="lyricsScroll" class="lyrics-content"><div id="lyricsText"></div></div>
+    <div id="lyricsEditor" hidden>
+      <div class="lyrics-edit-actions">
+        <button id="cancelLyricsEdit" class="btn dark" type="button">ANNULER</button>
+        <button id="saveLyricsEdit" class="btn yellow" type="button">ENREGISTRER</button>
+      </div>
+      <p id="lyricsEditStatus" role="status">Enregistrement dans ce navigateur uniquement.</p>
+      <button id="restoreLyrics" type="button" hidden>Revenir au texte du Manager</button>
+      <textarea id="lyricsInput" aria-label="Texte du morceau" spellcheck="false" autocapitalize="off"></textarea>
+    </div>
   </div>
 </dialog>
 <script src="https://www.youtube.com/iframe_api" async></script>
@@ -153,6 +176,9 @@ const KEY_CACHE_CODE="ts_viewer_cache_code";
 let activePlaylist="main";
 let selectedMainSongId=null;
 let lyricsFontSize=24;
+let lyricsState=null;
+let editingLyrics=false;
+let initialLyricsInput="";
 try{const stored=Number(localStorage.getItem("ts_viewer_lyrics_size"));if(stored>=14&&stored<=48)lyricsFontSize=stored}catch(_){};
 let expanded=new Set();
 let busy=false;
@@ -381,17 +407,92 @@ function savedSongText(song,payload){
 function updateLyricsSize(delta=0){
   lyricsFontSize=Math.max(14,Math.min(48,lyricsFontSize+delta));
   $("lyricsText").style.fontSize=lyricsFontSize+"px";
+  $("lyricsInput").style.fontSize=lyricsFontSize+"px";
   try{localStorage.setItem("ts_viewer_lyrics_size",String(lyricsFontSize))}catch(_){}
+}
+function localLyricsKey(song,code){
+  const id=String(song?.id??"").trim();
+  return id&&code?"ts_viewer_lyrics_edit:"+encodeURIComponent(code)+":"+encodeURIComponent(id):null;
+}
+function readLocalLyrics(key){
+  if(!key)return null;
+  try{return localStorage.getItem(key)}catch(_){return null}
+}
+function displaySongText(){
+  if(!lyricsState)return;
+  const content=lyricsState.localText!==null?lyricsState.localText:lyricsState.managerText;
+  const emptyMessage=lyricsState.localText!==null?"Texte vide. Utilise le crayon pour le modifier.":"Aucun texte synchronisé pour ce morceau. Vérifie ses paroles et la sauvegarde globale dans le Manager.";
+  $("lyricsText").textContent=content||emptyMessage;
+  $("lyricsText").classList.toggle("is-empty",!content);
+  $("lyricsLocalNotice").hidden=lyricsState.localText===null;
 }
 function openSongText(song,payload){
   const dialog=$("lyricsDialog");
-  const content=savedSongText(song,currentPayload||payload);
+  let key=null;
+  try{key=localLyricsKey(song,cleanCode(localStorage.getItem(KEY_CODE)||BOOTSTRAP_CODE))}catch(_){}
+  lyricsState={key,song,payload,managerText:savedSongText(song,currentPayload||payload),localText:readLocalLyrics(key)};
   $("lyricsTitle").textContent=String(song?.title||"Texte").toUpperCase();
-  $("lyricsText").textContent=content||"Aucun texte synchronisé pour ce morceau. Vérifie ses paroles et la sauvegarde globale dans le Manager.";
-  $("lyricsText").classList.toggle("is-empty",!content);
+  $("editLyrics").disabled=!key;
+  $("editLyrics").title=key?"Modifier le texte":"Ce titre n'a pas d'identifiant pour enregistrer son texte";
+  exitLyricsEdit(false);
   updateLyricsSize();
   if(!dialog.open)dialog.showModal();
   $("lyricsScroll").scrollTop=0;
+}
+function lyricsEditStatus(message,error=false){
+  $("lyricsEditStatus").textContent=message;
+  $("lyricsEditStatus").classList.toggle("error",error);
+}
+function startLyricsEdit(){
+  if(!lyricsState?.key||editingLyrics)return;
+  editingLyrics=true;
+  const content=lyricsState.localText!==null?lyricsState.localText:lyricsState.managerText;
+  $("lyricsInput").value=content;
+  initialLyricsInput=$("lyricsInput").value;
+  $("lyricsScroll").hidden=true;
+  $("lyricsLocalNotice").hidden=true;
+  $("editLyrics").hidden=true;
+  $("lyricsEditor").hidden=false;
+  $("restoreLyrics").hidden=lyricsState.localText===null;
+  lyricsEditStatus("Enregistrement dans ce navigateur uniquement.");
+  $("lyricsInput").focus();
+}
+function exitLyricsEdit(focus=true){
+  editingLyrics=false;
+  $("lyricsEditor").hidden=true;
+  $("lyricsScroll").hidden=false;
+  $("editLyrics").hidden=false;
+  displaySongText();
+  $("lyricsScroll").scrollTop=0;
+  if(focus)$("editLyrics").focus();
+}
+function confirmDiscardLyrics(){
+  return !editingLyrics||$("lyricsInput").value===initialLyricsInput||window.confirm("Abandonner les modifications non enregistrées ?");
+}
+function saveLyricsEdit(){
+  if(!editingLyrics||!lyricsState?.key)return;
+  const content=$("lyricsInput").value;
+  try{
+    localStorage.setItem(lyricsState.key,content);
+  }catch(_){
+    lyricsEditStatus("Enregistrement impossible dans ce navigateur. Ton texte reste dans l'éditeur.",true);
+    return;
+  }
+  lyricsState.localText=content;
+  exitLyricsEdit();
+}
+function restoreManagerLyrics(){
+  if(!lyricsState?.key||lyricsState.localText===null)return;
+  if(!window.confirm("Supprimer la version modifiée dans ce navigateur et réafficher le texte du Manager ?"))return;
+  try{localStorage.removeItem(lyricsState.key)}catch(_){lyricsEditStatus("Impossible de supprimer la modification locale.",true);return}
+  lyricsState.localText=null;
+  lyricsState.managerText=savedSongText(lyricsState.song,currentPayload||lyricsState.payload);
+  exitLyricsEdit();
+}
+function closeSongText(){
+  if(!confirmDiscardLyrics())return;
+  exitLyricsEdit(false);
+  $("lyricsDialog").close();
 }
 function selectMainSong(id){
   if(activePlaylist!=="main")return;
@@ -531,7 +632,15 @@ function openCode(){
   $("codeInput").value=localStorage.getItem(KEY_CODE)||BOOTSTRAP_CODE;
   $("modal").classList.add("show"); setTimeout(()=>$("codeInput").focus(),50);
 }
-$("closeLyrics").onclick=()=>$("lyricsDialog").close();
+$("closeLyrics").onclick=closeSongText;
+$("lyricsDialog").addEventListener("cancel",event=>{
+  if(!confirmDiscardLyrics()){event.preventDefault();return}
+  exitLyricsEdit(false);
+});
+$("editLyrics").onclick=startLyricsEdit;
+$("cancelLyricsEdit").onclick=()=>{if(confirmDiscardLyrics())exitLyricsEdit()};
+$("saveLyricsEdit").onclick=saveLyricsEdit;
+$("restoreLyrics").onclick=restoreManagerLyrics;
 $("lyricsSmaller").onclick=()=>updateLyricsSize(-2);
 $("lyricsLarger").onclick=()=>updateLyricsSize(2);
 $("closePlayer").onclick=closePlayer;
