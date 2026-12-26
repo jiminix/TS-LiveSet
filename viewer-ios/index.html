@@ -132,7 +132,7 @@ button,input{font:inherit}
 .format-edit-row .btn[aria-pressed=true]{box-shadow:inset 0 0 0 2px #f7d129}
 .format-edit-row .btn:disabled{opacity:.45}
 #formatSample{white-space:pre-wrap;overflow-wrap:anywhere;max-height:88px;overflow:auto;padding:5px 8px;border-left:3px solid #f7d129;font:inherit;font-size:16px;flex:none}
-#lyricsPreview{width:100%;flex:1;min-height:110px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#0d1115;border:1px solid #59636b;border-radius:8px;padding:12px;line-height:1.32}
+#lyricsPreview{width:100%;flex:1;min-height:110px;overflow:auto;user-select:text;-webkit-user-select:text;white-space:pre-wrap;overflow-wrap:anywhere;background:#0d1115;border:1px solid #59636b;border-radius:8px;padding:12px;line-height:1.32}
 #lyricsPreview[hidden],#lyricsInput[hidden],#formatSample[hidden]{display:none!important}
 .lyric-bold{font-weight:900}
 .lyric-highlight{background:#f7d129;color:#111;border-radius:2px}
@@ -202,6 +202,16 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 .editor-instrument input:focus-visible+span{outline:2px solid #f7d129;outline-offset:1px}
 #lyricsEditor{padding:5px 8px;gap:5px}
 .acoustic-guitar-icon{display:inline-block;width:1.16em;height:1.16em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20transform%3D%22rotate(32%2012%2012)%22%3E%3Cpath%20d%3D%22M10%2010C7%209%206%2012%208.5%2014.5C4%2016%205%2022%2012%2022S20%2016%2015.5%2014.5C18%2012%2017%209%2014%2010Z%22%20fill%3D%22%23e1a351%22%20stroke%3D%22%2357361d%22%20stroke-width%3D%221%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%222.5%22%20width%3D%222%22%20height%3D%2213%22%20rx%3D%22.7%22%20fill%3D%22%23996332%22%20stroke%3D%22%2357361d%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M10.5%201h3v3h-3z%22%20fill%3D%22%23bc8148%22%20stroke%3D%22%2357361d%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2215.3%22%20r%3D%222.1%22%20fill%3D%22%23372518%22%2F%3E%3Cpath%20d%3D%22M10%2018.8h4%22%20stroke%3D%22%2357361d%22%20stroke-width%3D%221.3%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;flex:none}
+#selectionToolbar{position:fixed;z-index:40;display:flex;width:max-content;max-width:calc(100vw - 12px);padding:4px;gap:4px;background:#202830;border:1px solid #68747e;border-radius:9px;box-shadow:0 3px 14px #0009;visibility:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#selectionToolbar[hidden],#selectionToolbar [hidden]{display:none!important}
+#selectionToolbar .selection-actions{display:flex;align-items:center;gap:4px}
+#selectionToolbar .btn{min-width:40px;height:40px;padding:0 8px;font-size:14px}
+#selectionToolbar .float-format{width:42px;font-size:20px;padding:0}
+#selectionToolbar .float-bold{font-weight:900}
+#selectionToolbar .btn[aria-pressed=true]{box-shadow:inset 0 0 0 2px #f7d129}
+#selectionToolbar .btn.yellow[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff}
+#selectionToolbar #floatCancelAlign{min-width:32px;padding:0 4px}
+@media(max-width:320px){#selectionToolbar .selection-actions{gap:2px}#selectionToolbar .btn{padding:0 5px}}
 .lyrics-text-frame{display:flex;flex-direction:column;flex:1;min-width:0;min-height:145px;gap:0;overflow:hidden;border:1px solid #59636b;border-radius:8px;background:#0d1115}
 .lyrics-text-frame>.compact-format{gap:3px;flex-wrap:nowrap;padding:1px 3px 0;background:#202830;border-bottom:1px solid #59636b}
 .lyrics-text-frame>#lyricsInput,.lyrics-text-frame>#lyricsPreview{border:0;border-radius:0;margin:0}
@@ -230,7 +240,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.21 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.22 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -289,6 +299,20 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
       </div>
     </div>
   </div>
+  <div id="selectionToolbar" role="toolbar" aria-label="Mise en forme de la sélection" hidden>
+    <div id="selectionFormatActions" class="selection-actions">
+      <button id="floatBold" class="btn dark float-format float-bold" type="button" aria-label="Gras" aria-pressed="false" title="Gras">B</button>
+      <button id="floatBox" class="btn dark float-format" type="button" aria-label="Encadrer et choisir l'alignement" aria-pressed="false" title="Encadrer">□</button>
+      <button id="floatHighlight" class="btn yellow float-format" type="button" aria-label="Surligner" aria-pressed="false" title="Surligner"></button>
+    </div>
+    <div id="selectionAlignActions" class="selection-actions" role="group" aria-label="Aligner le cadre" hidden>
+      <button id="floatAlignLeft" class="btn dark" type="button" aria-pressed="false">Gauche</button>
+      <button id="floatAlignCenter" class="btn dark" type="button" aria-pressed="false">Centre</button>
+      <button id="floatAlignRight" class="btn dark" type="button" aria-pressed="false">Droite</button>
+      <button id="floatRemoveBox" class="btn dark" type="button" title="Retirer le cadre" aria-label="Retirer le cadre" hidden>□−</button>
+      <button id="floatCancelAlign" class="btn dark" type="button" title="Retour" aria-label="Retour">✕</button>
+    </div>
+  </div>
 </dialog>
 <script src="https://www.youtube.com/iframe_api" async></script>
 <script src="./firebase-config.js"></script>
@@ -319,6 +343,7 @@ let draftText="";
 let draftFormats={bold:[],box:[],highlight:[],boxAlign:[]};
 let previewLyrics=false;
 let draftUndoHistory=[],lastDraftSnapshot=null;
+let floatingSelection=null,floatingMode="format",floatingPress=null,floatingFrame=0,floatPressTimer=0;
 try{const stored=Number(localStorage.getItem("ts_viewer_lyrics_size"));if(stored>=14&&stored<=48)lyricsFontSize=stored}catch(_){};
 let readingFontSize=lyricsFontSize;
 try{const stored=Number(localStorage.getItem("ts_viewer_reading_font_size"));if(stored>=14&&stored<=48)readingFontSize=stored}catch(_){};
@@ -561,6 +586,7 @@ function applyLyricsFontSize(){
 function updateLyricsSize(delta=0){
   lyricsFontSize=Math.max(14,Math.min(48,lyricsFontSize+delta));
   applyLyricsFontSize();
+  scheduleFloatingPosition();
   try{localStorage.setItem("ts_viewer_lyrics_size",String(lyricsFontSize))}catch(_){}
 }
 function updateZoomControls(){
@@ -925,9 +951,9 @@ function setEditorStage(stage){
   $("stageTempoInput").value=stage.bpm;
 }
 function draftSnapshot(){
-  const input=$("lyricsInput");
+  const input=$("lyricsInput"),selection=previewLyrics?readPreviewSelection():null;
   return {state:JSON.stringify({text:draftText,formats:draftFormats,stage:stageFromEditor()}),
-    start:input.selectionStart??0,end:input.selectionEnd??0};
+    start:selection?.start??input.selectionStart??0,end:selection?.end??input.selectionEnd??0,source:selection?.source||"input"};
 }
 function recordDraftUndo(){
   if(!editingLyrics||!lastDraftSnapshot)return;
@@ -949,12 +975,214 @@ function undoLyricsEdit(){
   input.value=draftText;
   setEditorStage(state.stage);
   if(!previewLyrics){input.focus({preventScroll:true});input.setSelectionRange(previous.start,previous.end);}
-  if(previewLyrics)renderRichLyrics($("lyricsPreview"),draftText||"Texte vide",draftText?draftFormats:null);
+  if(previewLyrics){
+    renderRichLyrics($("lyricsPreview"),draftText||"Texte vide",draftText?draftFormats:null);
+    if(previous.source==="preview"&&previous.start<previous.end&&previous.end<=draftText.length){
+      restorePreviewSelection({start:previous.start,end:previous.end,value:draftText,source:"preview"});
+    }
+  }
+  floatingMode="format";
   $("formatSample").hidden=true;
   lastDraftSnapshot=draftSnapshot();
   $("undoLyricsEdit").disabled=!draftUndoHistory.length;
   lyricsEditStatus("Dernière action annulée.");
   updateFormatButtons();
+}
+const FLOAT_FORMAT_BUTTONS=[["floatBold","bold"],["floatBox","box"],["floatHighlight","highlight"]];
+const FLOAT_ALIGN_BUTTONS=[["floatAlignLeft","left"],["floatAlignCenter","center"],["floatAlignRight","right"]];
+function clearFloatingSelection(){
+  const toolbar=$("selectionToolbar");
+  toolbar.hidden=true;toolbar.style.visibility="hidden";
+  floatingSelection=null;floatingMode="format";floatingPress=null;
+  if(floatingFrame){cancelAnimationFrame(floatingFrame);floatingFrame=0;}
+  if(floatPressTimer){clearTimeout(floatPressTimer);floatPressTimer=0;}
+}
+function readPreviewSelection(){
+  const preview=$("lyricsPreview"),selection=window.getSelection();
+  if(!selection||selection.isCollapsed||!selection.rangeCount||!draftText||preview.textContent!==draftText)return null;
+  const range=selection.getRangeAt(0);
+  if(!preview.contains(range.startContainer)||!preview.contains(range.endContainer))return null;
+  try{
+    const prefix=document.createRange();prefix.selectNodeContents(preview);
+    prefix.setEnd(range.startContainer,range.startOffset);const start=prefix.toString().length;
+    prefix.setEnd(range.endContainer,range.endOffset);const end=prefix.toString().length;
+    if(start>=end||end>draftText.length)return null;
+    const backward=selection.anchorNode===range.endContainer&&selection.anchorOffset===range.endOffset;
+    return {start,end,value:draftText,source:"preview",backward};
+  }catch(_){return null;}
+}
+function previewRange(selection){
+  const preview=$("lyricsPreview");
+  if(selection.value!==draftText||preview.textContent!==draftText||selection.start<0||selection.end>draftText.length||selection.start>=selection.end)return null;
+  const walker=document.createTreeWalker(preview,NodeFilter.SHOW_TEXT);
+  let offset=0,start=null,end=null,node;
+  while((node=walker.nextNode())){
+    const next=offset+node.length;
+    if(!start&&selection.start<next&&selection.start>=offset)start=[node,selection.start-offset];
+    if(!end&&selection.end<=next&&selection.end>offset)end=[node,selection.end-offset];
+    if(start&&end)break;
+    offset=next;
+  }
+  if(!start||!end)return null;
+  const range=document.createRange();range.setStart(...start);range.setEnd(...end);return range;
+}
+function restorePreviewSelection(selection){
+  const range=previewRange(selection),native=window.getSelection();
+  if(!range||!native)return false;
+  native.removeAllRanges();
+  if(selection.backward&&typeof native.setBaseAndExtent==="function"){
+    native.setBaseAndExtent(range.endContainer,range.endOffset,range.startContainer,range.startOffset);
+  }else native.addRange(range);
+  return true;
+}
+function floatingViewport(){
+  const viewport=window.visualViewport,dialog=$("lyricsDialog").getBoundingClientRect();
+  const left=viewport?.offsetLeft||0,top=viewport?.offsetTop||0;
+  const right=left+(viewport?.width||window.innerWidth),bottom=top+(viewport?.height||window.innerHeight);
+  return {left:Math.max(left,dialog.left),right:Math.min(right,dialog.right),top:Math.max(top,dialog.top),bottom:Math.min(bottom,dialog.bottom)};
+}
+function textareaSelectionRects(input,start,end){
+  const bounds=input.getBoundingClientRect(),style=getComputedStyle(input),mirror=document.createElement("div");
+  Object.assign(mirror.style,{
+    position:"fixed",visibility:"hidden",pointerEvents:"none",zIndex:"-1",margin:"0",border:"0",
+    left:(bounds.left+input.clientLeft-input.scrollLeft)+"px",
+    top:(bounds.top+input.clientTop-input.scrollTop)+"px",
+    width:input.clientWidth+"px",height:"auto",boxSizing:"border-box",
+    whiteSpace:"pre-wrap",overflowWrap:"break-word",overflow:"visible"
+  });
+  for(const name of ["fontFamily","fontSize","fontWeight","fontStyle","fontVariant","fontStretch","lineHeight","letterSpacing","wordSpacing","textTransform","textIndent","textAlign","direction","tabSize","paddingTop","paddingRight","paddingBottom","paddingLeft","wordBreak"]){
+    mirror.style[name]=style[name];
+  }
+  const text=document.createTextNode(input.value+"\u200b");mirror.append(text);$("lyricsDialog").append(mirror);
+  try{
+    const range=document.createRange();range.setStart(text,start);range.setEnd(text,end);
+    return Array.from(range.getClientRects(),r=>({left:r.left,right:r.right,top:r.top,bottom:r.bottom}));
+  }finally{mirror.remove();}
+}
+function chooseFloatingPosition(rects,field,viewport,width,height,backward=false){
+  const margin=6,gap=10;
+  const visible={left:Math.max(field.left,viewport.left),right:Math.min(field.right,viewport.right),top:Math.max(field.top,viewport.top),bottom:Math.min(field.bottom,viewport.bottom)};
+  if(visible.right<=visible.left||visible.bottom<=visible.top||viewport.right-viewport.left<width||viewport.bottom-viewport.top<height)return null;
+  const displayed=rects.filter(r=>r.bottom>visible.top&&r.top<visible.bottom&&r.right>=visible.left&&r.left<=visible.right);
+  if(rects.length&&!displayed.length)return null;
+  const anchor=displayed.length?(backward?displayed[0]:displayed[displayed.length-1]):{left:visible.left,right:visible.right,top:visible.top,bottom:visible.top};
+  const clamp=(n,min,max)=>Math.min(Math.max(min,max),Math.max(min,n));
+  const ayTop=clamp(anchor.top,visible.top,visible.bottom),ayBottom=clamp(anchor.bottom,visible.top,visible.bottom);
+  const ax=clamp((anchor.left+anchor.right)/2,visible.left,visible.right);
+  const left=clamp(ax-width/2,viewport.left+margin,viewport.right-width-margin);
+  let top=ayBottom+gap;
+  if(top+height>viewport.bottom-margin)top=ayTop-height-gap;
+  top=clamp(top,viewport.top+margin,viewport.bottom-height-margin);
+  return {left,top};
+}
+function positionFloatingSelection(){
+  floatingFrame=0;
+  const toolbar=$("selectionToolbar"),input=$("lyricsInput"),selection=floatingSelection;
+  if(!editingLyrics||!selection||toolbar.hidden||selection.value!==input.value||selection.source!==(previewLyrics?"preview":"input"))return;
+  const viewport=floatingViewport(),field=(previewLyrics?$("lyricsPreview"):input).getBoundingClientRect();
+  let rects=[];
+  try{
+    if(previewLyrics){
+      const range=previewRange(selection);
+      if(!range){toolbar.style.visibility="hidden";return;}
+      rects=Array.from(range.getClientRects(),r=>({left:r.left,right:r.right,top:r.top,bottom:r.bottom}));
+    }else rects=textareaSelectionRects(input,selection.start,selection.end);
+  }catch(_){}
+  const pos=chooseFloatingPosition(rects,field,viewport,toolbar.offsetWidth,toolbar.offsetHeight,selection.backward);
+  if(!pos){toolbar.style.visibility="hidden";return;}
+  toolbar.style.left=pos.left+"px";toolbar.style.top=pos.top+"px";toolbar.style.visibility="visible";
+}
+function scheduleFloatingPosition(){
+  if(!floatingFrame&&editingLyrics&&floatingSelection)floatingFrame=requestAnimationFrame(positionFloatingSelection);
+}
+function refreshFloatingSelection(){
+  const toolbar=$("selectionToolbar"),input=$("lyricsInput"),active=document.activeElement;
+  if(!editingLyrics){clearFloatingSelection();return;}
+  if(floatingPress){scheduleFloatingPosition();return;}
+  let selection;
+  if(previewLyrics)selection=readPreviewSelection();
+  else{
+    const a=input.selectionStart??0,b=input.selectionEnd??0;
+    if(a<b&&(active===input||toolbar.contains(active)))selection={start:a,end:b,value:input.value,source:"input",backward:input.selectionDirection==="backward"};
+  }
+  if(!selection){clearFloatingSelection();return;}
+  const a=selection.start,b=selection.end;
+  if(!floatingSelection||floatingSelection.start!==a||floatingSelection.end!==b||floatingSelection.value!==selection.value||floatingSelection.source!==selection.source)floatingMode="format";
+  floatingSelection=selection;
+  const align=floatingMode==="align";
+  $("selectionFormatActions").hidden=align;
+  $("selectionAlignActions").hidden=!align;
+  const isBoxed=coveredRange(draftFormats.box,a,b);
+  $("floatRemoveBox").hidden=!isBoxed;
+  const boxes=boxesForSelection(draftFormats.box,a,b),alignByStart=new Map((draftFormats.boxAlign||[]).map(([s,,v])=>[s,v]));
+  for(const [id,kind] of FLOAT_FORMAT_BUTTONS)$(id).setAttribute("aria-pressed",String(coveredRange(draftFormats[kind],a,b)));
+  for(const [id,value] of FLOAT_ALIGN_BUTTONS)$(id).setAttribute("aria-pressed",String(isBoxed&&boxes.length>0&&boxes.every(([s])=>alignByStart.get(s)===value)));
+  toolbar.hidden=false;
+  scheduleFloatingPosition();
+}
+function restoreFloatingSelection(selection){
+  const input=$("lyricsInput");
+  if(!editingLyrics||!selection||selection.value!==input.value||selection.start===selection.end||selection.source!==(previewLyrics?"preview":"input"))return false;
+  if(previewLyrics){if(!restorePreviewSelection(selection))return false;}
+  else{
+    input.focus({preventScroll:true});
+    input.setSelectionRange(selection.start,selection.end,selection.backward?"backward":"forward");
+  }
+  floatingSelection=selection;
+  return true;
+}
+function showFloatingBoxChoices(selection=null){
+  if(selection&&!restoreFloatingSelection(selection))return;
+  const input=$("lyricsInput");
+  if(!editingLyrics)return;
+  if(!previewLyrics){
+    if(input.selectionStart===input.selectionEnd){lyricsEditStatus("Sélectionne d'abord le passage de texte à encadrer.");return;}
+    input.focus({preventScroll:true});
+  }
+  refreshFloatingSelection();
+  if(!floatingSelection)return;
+  floatingMode="align";refreshFloatingSelection();
+}
+function applyFloatingFormat(action,selection){
+  if(!editingLyrics||!selection||!restoreFloatingSelection(selection))return;
+  if(!BOX_ALIGNMENTS.includes(action)&&!["bold","highlight","removeBox"].includes(action))return;
+  syncDraftFormatting();
+  const a=selection.start,b=selection.end;
+  if(a===b||selection.value!==draftText)return;
+  let sampleStart=a,sampleEnd=b,message="";
+  if(BOX_ALIGNMENTS.includes(action)){
+    // Create or align in one transaction, so one Undo restores the previous state.
+    if(!coveredRange(draftFormats.box,a,b)){
+      draftFormats.box=normalizeRanges([...draftFormats.box,[a,b]],draftText.length);
+      draftFormats=normalizedFormats(draftFormats,draftText.length);
+    }
+    const boxes=boxesForSelection(draftFormats.box,a,b);
+    draftFormats.boxAlign=setBoxAlignment(draftFormats,boxes,action,draftText.length);
+    sampleStart=boxes[0][0];sampleEnd=boxes[boxes.length-1][1];
+    message="Encadré aligné "+({left:"à gauche",center:"au centre",right:"à droite"}[action])+".";
+  }else{
+    const kind=action==="removeBox"?"box":action,wasApplied=coveredRange(draftFormats[kind],a,b);
+    if(action==="removeBox"&&!wasApplied)return;
+    draftFormats[kind]=toggleFormatRange(draftFormats[kind],a,b,draftText.length);
+    draftFormats=normalizedFormats(draftFormats,draftText.length);
+    message=({bold:"Gras",box:"Encadré",highlight:"Surlignage"}[kind])+(wasApplied?" retiré.":" appliqué.");
+  }
+  recordDraftUndo();
+  if(previewLyrics){
+    renderRichLyrics($("lyricsPreview"),draftText,draftFormats);
+    $("formatSample").hidden=true;
+  }else showFormatSample(sampleStart,sampleEnd);
+  lyricsEditStatus(message);
+  floatingMode="format";
+  restoreFloatingSelection(selection);updateFormatButtons();
+}
+function floatingAction(action){
+  const selection=floatingPress||floatingSelection;
+  floatingPress=null;if(floatPressTimer){clearTimeout(floatPressTimer);floatPressTimer=0;}
+  if(!restoreFloatingSelection(selection)){clearFloatingSelection();return;}
+  if(action==="box")showFloatingBoxChoices(selection);
+  else if(action==="cancel"){floatingMode="format";refreshFloatingSelection();}
+  else applyFloatingFormat(action,selection);
 }
 function updateFormatButtons(){
   const input=$("lyricsInput"),a=input.selectionStart??0,b=input.selectionEnd??0;
@@ -969,6 +1197,7 @@ function updateFormatButtons(){
     $(id).disabled=!visible;
     $(id).setAttribute("aria-pressed",String(visible&&boxes.every(([s])=>alignByStart.get(s)===alignment)));
   }
+  refreshFloatingSelection();
 }
 function showFormatSample(a,b){
   renderRichLyrics($("formatSample"),draftText.slice(a,b),croppedFormats(draftFormats,a,b));
@@ -1016,6 +1245,8 @@ function applySelectionFormat(kind){
 }
 function setLyricsPreview(open){
   if(open)syncDraftFormatting();
+  if(!open&&previewLyrics&&readPreviewSelection())window.getSelection()?.removeAllRanges();
+  clearFloatingSelection();
   previewLyrics=open;
   $("lyricsInput").hidden=open;
   $("lyricsPreview").hidden=!open;
@@ -1031,6 +1262,7 @@ function openSongEditor(song,payload){
   lyricsState=songTextState(song,payload);
   if(!lyricsState.key)return;
   editingLyrics=true;
+  clearFloatingSelection();
   $("lyricsTitle").textContent=String(song?.title||"Texte").toUpperCase();
   $("lyricsTitle").title=String(song?.title||"Texte");
   $("lyricsInput").value=lyricsState.localText!==null?lyricsState.localText:lyricsState.managerText;
@@ -1047,7 +1279,9 @@ function openSongEditor(song,payload){
   draftUndoHistory=[];lastDraftSnapshot=draftSnapshot();$("undoLyricsEdit").disabled=true;
 }
 function finishLyricsEdit(){
+  if(previewLyrics&&readPreviewSelection())window.getSelection()?.removeAllRanges();
   editingLyrics=false;
+  clearFloatingSelection();
   $("lyricsDialog").close();
   $("lyricsInput").value="";
   lyricsState=null;previewLyrics=false;draftUndoHistory=[];lastDraftSnapshot=null;
@@ -1260,12 +1494,44 @@ $("lyricsInput").addEventListener("click",updateFormatButtons);
 $("lyricsInput").addEventListener("selectionchange",updateFormatButtons);
 for(const [id,kind] of [["formatBold","bold"],["formatBox","box"],["formatHighlight","highlight"]]){
   $(id).addEventListener("pointerdown",event=>event.preventDefault());
-  $(id).onclick=()=>applySelectionFormat(kind);
+  $(id).onclick=()=>kind==="box"?showFloatingBoxChoices():applySelectionFormat(kind);
 }
 for(const [id,alignment] of [["boxAlignLeft","left"],["boxAlignCenter","center"],["boxAlignRight","right"]]){
   $(id).addEventListener("pointerdown",event=>event.preventDefault());
   $(id).onclick=()=>applyBoxAlignment(alignment);
 }
+for(const [id,action] of [...FLOAT_FORMAT_BUTTONS,...FLOAT_ALIGN_BUTTONS,["floatRemoveBox","removeBox"],["floatCancelAlign","cancel"]]){
+  const button=$(id);
+  button.addEventListener("pointerdown",event=>{
+    if(!floatingSelection)return;
+    event.preventDefault();
+    floatingPress=floatingSelection;
+    if(floatPressTimer)clearTimeout(floatPressTimer);
+    floatPressTimer=setTimeout(()=>{floatingPress=null;floatPressTimer=0;refreshFloatingSelection();},800);
+  });
+  button.addEventListener("pointercancel",()=>{floatingPress=null;refreshFloatingSelection();});
+  button.onclick=()=>floatingAction(action);
+}
+document.addEventListener("selectionchange",()=>{if(editingLyrics&&(previewLyrics||document.activeElement===$("lyricsInput")))updateFormatButtons();});
+$("lyricsInput").addEventListener("focus",updateFormatButtons);
+$("lyricsInput").addEventListener("blur",()=>requestAnimationFrame(()=>{if(editingLyrics)refreshFloatingSelection();}));
+$("lyricsInput").addEventListener("pointerup",()=>setTimeout(()=>{if(editingLyrics&&!previewLyrics)updateFormatButtons();},60));
+$("lyricsInput").addEventListener("touchend",()=>setTimeout(()=>{if(editingLyrics&&!previewLyrics)updateFormatButtons();},100),{passive:true});
+$("lyricsInput").addEventListener("scroll",scheduleFloatingPosition,{passive:true});
+$("lyricsPreview").addEventListener("pointerup",()=>setTimeout(()=>{if(editingLyrics&&previewLyrics)updateFormatButtons();},60));
+$("lyricsPreview").addEventListener("touchend",()=>setTimeout(()=>{if(editingLyrics&&previewLyrics)updateFormatButtons();},100),{passive:true});
+$("lyricsPreview").addEventListener("keyup",()=>{if(editingLyrics&&previewLyrics)updateFormatButtons();});
+$("lyricsPreview").addEventListener("scroll",scheduleFloatingPosition,{passive:true});
+$("lyricsDialog").addEventListener("focusin",event=>{
+  if(editingLyrics&&previewLyrics&&!$("lyricsPreview").contains(event.target)&&!$("selectionToolbar").contains(event.target)){
+    if(readPreviewSelection())window.getSelection()?.removeAllRanges();
+    clearFloatingSelection();
+  }
+});
+$("lyricsEditor").addEventListener("scroll",scheduleFloatingPosition,{passive:true});
+window.addEventListener("resize",scheduleFloatingPosition,{passive:true});
+window.visualViewport?.addEventListener("resize",scheduleFloatingPosition,{passive:true});
+window.visualViewport?.addEventListener("scroll",scheduleFloatingPosition,{passive:true});
 $("toggleLyricsPreview").onclick=()=>setLyricsPreview(!previewLyrics);
 $("lyricsSmaller").onclick=()=>updateLyricsSize(-2);
 $("lyricsLarger").onclick=()=>updateLyricsSize(2);
