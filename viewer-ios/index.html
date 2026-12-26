@@ -127,6 +127,7 @@ button,input{font:inherit}
 #clearStageRed{min-width:30px;min-height:32px;padding:0 6px}
 .format-edit-row .btn{min-height:36px;font-size:13px;flex:none}
 .format-edit-row .format-bold{font-weight:900}
+.format-edit-row .format-italic{font-style:italic;font-weight:700}
 .format-edit-row .format-highlight{background:#f7d129;color:#111}
 .format-edit-row .btn[aria-pressed=true]{box-shadow:inset 0 0 0 2px #f7d129}
 .format-edit-row .btn:disabled{opacity:.45}
@@ -134,6 +135,7 @@ button,input{font:inherit}
 #lyricsPreview{width:100%;flex:1;min-height:110px;overflow:auto;user-select:text;-webkit-user-select:text;white-space:pre-wrap;overflow-wrap:anywhere;background:#0d1115;border:1px solid #59636b;border-radius:8px;padding:12px;line-height:1.32}
 #lyricsPreview[hidden],#lyricsInput[hidden],#formatSample[hidden]{display:none!important}
 .lyric-bold{font-weight:900}
+.lyric-italic{font-style:italic}
 .lyric-highlight{background:#f7d129;color:#111;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #lyricsInput{display:block;width:100%;flex:1;min-height:110px;resize:none;background:#0d1115;color:#fff;border:1px solid #59636b;border-radius:8px;padding:12px;font:inherit;font-size:24px;line-height:1.32}
 #lyricsInput:focus{outline:2px solid #f7d129;outline-offset:0}
@@ -197,6 +199,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 #selectionToolbar .btn{min-width:40px;height:40px;padding:0 8px;font-size:14px}
 #selectionToolbar .float-format{width:42px;font-size:20px;padding:0}
 #selectionToolbar .float-bold{font-weight:900}
+#selectionToolbar .float-italic{font-style:italic;font-weight:700}
 #selectionToolbar .btn[aria-pressed=true]{box-shadow:inset 0 0 0 2px #f7d129}
 #selectionToolbar .btn.yellow[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff}
 @media(max-width:320px){#selectionToolbar .selection-actions{gap:2px}#selectionToolbar .btn{padding:0 5px}}
@@ -205,12 +208,12 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 .lyrics-text-frame>#lyricsInput,.lyrics-text-frame>#lyricsPreview{border:0;border-radius:0;margin:0}
 .lyrics-text-frame>#lyricsInput:focus{outline:none;box-shadow:inset 0 0 0 2px #f7d129}
 .compact-format .btn{min-height:31px;height:31px;padding:0 6px;font-size:12px}
-.compact-format .editor-mini,.compact-format .format-bold,.compact-format .format-highlight{width:28px;min-width:0;padding:0;font-size:17px}
+.compact-format .editor-mini,.compact-format .format-bold,.compact-format .format-italic,.compact-format .format-highlight{width:28px;min-width:0;padding:0;font-size:17px}
 .compact-format #undoLyricsEdit{margin-left:auto;width:auto;min-width:52px;padding:0 6px;font-size:12px;white-space:nowrap}
 .compact-format #undoLyricsEdit:disabled{opacity:.42;cursor:default}
 .compact-format #saveLyricsEdit{font-size:16px}
 .compact-format #formatHighlight[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff}
-@media(max-width:320px){.lyrics-text-frame>.compact-format{gap:2px;padding:1px 1px 0}.compact-format .editor-mini,.compact-format .format-bold,.compact-format .format-highlight{width:26px}.compact-format #toggleLyricsPreview{padding:0 4px}}
+@media(max-width:320px){.lyrics-text-frame>.compact-format{gap:2px;padding:1px 1px 0}.compact-format .editor-mini,.compact-format .format-bold,.compact-format .format-italic,.compact-format .format-highlight{width:26px}.compact-format #toggleLyricsPreview{padding:0 4px}}
 .song .stage-black-number[hidden]{display:none!important}
 .song.selected .stage-black-number{display:inline-flex;align-items:center;justify-content:center;min-width:max(18px,calc(24px * var(--playlist-scale)));height:max(18px,calc(24px * var(--playlist-scale)));padding:0 3px;background:#080b0e;color:#fff;border-radius:3px;font-size:calc(13px * var(--playlist-scale));font-weight:900;font-variant-numeric:tabular-nums;flex:none}
 </style>
@@ -229,7 +232,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.25 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.26 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -272,6 +275,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
           <button id="lyricsSmaller" class="btn dark editor-mini" type="button" aria-label="Réduire le texte" title="Réduire le texte">−</button>
           <button id="lyricsLarger" class="btn dark editor-mini" type="button" aria-label="Agrandir le texte" title="Agrandir le texte">+</button>
           <button id="formatBold" class="btn dark format-bold" type="button" aria-pressed="false" aria-label="Gras" title="Gras">B</button>
+          <button id="formatItalic" class="btn dark format-italic" type="button" aria-pressed="false" aria-label="Italique" title="Italique">I</button>
           <button id="formatHighlight" class="btn yellow format-highlight" type="button" aria-pressed="false" aria-label="Surligner le fond" title="Surligner le fond"></button>
           <button id="toggleLyricsPreview" class="btn dark" type="button" aria-pressed="false">Aperçu</button>
           <button id="undoLyricsEdit" class="btn dark" type="button" aria-label="Annuler la dernière action (Undo)" title="Annuler la dernière action" disabled>↶ Undo</button>
@@ -285,6 +289,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
   <div id="selectionToolbar" role="toolbar" aria-label="Mise en forme de la sélection" hidden>
     <div class="selection-actions">
       <button id="floatBold" class="btn dark float-format float-bold" type="button" aria-label="Gras" aria-pressed="false" title="Gras">B</button>
+      <button id="floatItalic" class="btn dark float-format float-italic" type="button" aria-label="Italique" aria-pressed="false" title="Italique">I</button>
       <button id="floatHighlight" class="btn yellow float-format" type="button" aria-label="Surligner le fond" aria-pressed="false" title="Surligner le fond"></button>
     </div>
   </div>
@@ -315,7 +320,7 @@ let initialLyricsInput="";
 let initialStageEdit=null;
 let initialFormatEdit="";
 let draftText="";
-let draftFormats={bold:[],highlight:[]};
+let draftFormats={bold:[],italic:[],highlight:[]};
 let previewLyrics=false;
 let draftUndoHistory=[],lastDraftSnapshot=null;
 let floatingSelection=null,floatingPress=null,floatingFrame=0,floatPressTimer=0;
@@ -627,7 +632,7 @@ function normalizeStageNumber(value){
   const digits=String(value??"").replace(/[^0-9]/g,"").slice(0,2);
   return digits?digits.padStart(2,"0"):"";
 }
-const FORMAT_KINDS=["bold","highlight"];
+const FORMAT_KINDS=["bold","italic","highlight"];
 function normalizeRanges(ranges,length){
   if(!Array.isArray(ranges)||length<=0)return [];
   const sorted=ranges.slice(0,3000).flatMap(r=>{
@@ -647,11 +652,12 @@ function normalizedFormats(value,length){
   // Legacy framed passages become ordinary yellow highlights on read.
   // Never alter the underlying text or bold ranges.
   const bold=normalizeRanges(value?.bold,length);
+  const italic=normalizeRanges(value?.italic,length);
   const highlight=normalizeRanges([
     ...normalizeRanges(value?.highlight,length),
     ...normalizeRanges(value?.box,length)
   ],length);
-  return {bold,highlight};
+  return {bold,italic,highlight};
 }
 function croppedFormats(formats,a,b){
   const crop=ranges=>ranges.flatMap(([s,e])=>e>a&&s<b?[[Math.max(a,s)-a,Math.min(b,e)-a]]:[]);
@@ -757,9 +763,9 @@ function renderRichLyrics(target,text,formats){
   for(let i=0;i<positions.length-1;i++){
     const a=positions[i],b=positions[i+1];
     if(a===b)continue;
-    const bold=coveredRange(normalized.bold,a,b),highlight=coveredRange(normalized.highlight,a,b);
-    if(bold||highlight){
-      const span=document.createElement("span");span.className=[bold?"lyric-bold":"",highlight?"lyric-highlight":""].filter(Boolean).join(" ");
+    const bold=coveredRange(normalized.bold,a,b),italic=coveredRange(normalized.italic,a,b),highlight=coveredRange(normalized.highlight,a,b);
+    if(bold||italic||highlight){
+      const span=document.createElement("span");span.className=[bold?"lyric-bold":"",italic?"lyric-italic":"",highlight?"lyric-highlight":""].filter(Boolean).join(" ");
       span.textContent=text.slice(a,b);fragment.append(span);
     }else fragment.append(document.createTextNode(text.slice(a,b)));
   }
@@ -920,7 +926,7 @@ function undoLyricsEdit(){
   lyricsEditStatus("Dernière action annulée.");
   updateFormatButtons();
 }
-const FLOAT_FORMAT_BUTTONS=[["floatBold","bold"],["floatHighlight","highlight"]];
+const FLOAT_FORMAT_BUTTONS=[["floatBold","bold"],["floatItalic","italic"],["floatHighlight","highlight"]];
 function clearFloatingSelection(){
   const toolbar=$("selectionToolbar");
   toolbar.hidden=true;toolbar.style.visibility="hidden";
@@ -1066,7 +1072,7 @@ function applyFloatingFormat(kind,selection){
     renderRichLyrics($("lyricsPreview"),draftText,draftFormats);
     $("formatSample").hidden=true;
   }else showFormatSample(a,b);
-  lyricsEditStatus(({bold:"Gras",highlight:"Surlignage"}[kind])+(wasApplied?" retiré.":" appliqué."));
+  lyricsEditStatus(({bold:"Gras",italic:"Italique",highlight:"Surlignage"}[kind])+(wasApplied?" retiré.":" appliqué."));
   restoreFloatingSelection(selection);updateFormatButtons();
 }
 function floatingAction(action){
@@ -1078,7 +1084,7 @@ function floatingAction(action){
 function updateFormatButtons(){
   const input=$("lyricsInput"),selection=previewLyrics?readPreviewSelection():null;
   const a=previewLyrics?(selection?.start??0):(input.selectionStart??0),b=previewLyrics?(selection?.end??0):(input.selectionEnd??0);
-  for(const [id,kind] of [["formatBold","bold"],["formatHighlight","highlight"]]){
+  for(const [id,kind] of [["formatBold","bold"],["formatItalic","italic"],["formatHighlight","highlight"]]){
     $(id).disabled=false;
     $(id).setAttribute("aria-pressed",String(coveredRange(draftFormats[kind],a,b)));
   }
@@ -1355,7 +1361,7 @@ $("lyricsInput").addEventListener("select",updateFormatButtons);
 $("lyricsInput").addEventListener("keyup",updateFormatButtons);
 $("lyricsInput").addEventListener("click",updateFormatButtons);
 $("lyricsInput").addEventListener("selectionchange",updateFormatButtons);
-for(const [id,kind] of [["formatBold","bold"],["formatHighlight","highlight"]]){
+for(const [id,kind] of [["formatBold","bold"],["formatItalic","italic"],["formatHighlight","highlight"]]){
   $(id).addEventListener("pointerdown",event=>event.preventDefault());
   $(id).onclick=()=>applySelectionFormat(kind);
 }
