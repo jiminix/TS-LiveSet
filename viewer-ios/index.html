@@ -29,7 +29,7 @@ button,input{font:inherit}
 .banner{margin:1px 6px 0;padding:2px 5px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#171d22;color:#fff;text-align:center;font-size:11px;font-weight:700;line-height:1.2}
 .status{display:none}
 .list{padding:0 6px calc(var(--footer-height) + 8px)}
-.list.lyrics-focused{padding-bottom:calc(var(--footer-height) + 2px);overscroll-behavior-y:contain}
+.list.lyrics-focused{padding-bottom:calc(var(--footer-height) + 10px);overscroll-behavior-y:contain}
 .list.lyrics-focused>[data-focus-hidden="true"]{display:none!important}
 .song{display:flex;align-items:center;gap:5px;min-height:43px;padding:4px 4px;border-bottom:1px solid var(--line);background:rgba(17,22,27,.70)}
 .num{width:27px;text-align:center;font-weight:900;font-size:14px;flex:0 0 27px}
@@ -167,6 +167,14 @@ button,input{font:inherit}
 .lyrics-edit-actions .btn{min-height:max(36px,calc(44px * var(--playlist-scale)));font-size:max(12px,calc(14px * var(--playlist-scale)))}
 .stage-edit-choice,.stage-red-label,.format-edit-row .btn{font-size:max(12px,calc(14px * var(--playlist-scale)))}
 #formatSample{font-size:max(12px,calc(16px * var(--playlist-scale)))}
+/* Lyrics mode: retain only the same two floating zoom buttons. */
+body.lyrics-reading .top,body.lyrics-reading #banner{display:none!important}
+body.lyrics-reading #viewerFooter{display:block;position:fixed;left:calc(6px + env(safe-area-inset-left));right:auto;bottom:calc(6px + env(safe-area-inset-bottom));width:auto;min-height:0;padding:0;gap:0;border:0;background:transparent;pointer-events:none}
+body.lyrics-reading #viewerFooter .footer-name-line,body.lyrics-reading #viewerFooter .footer-details{display:none!important}
+body.lyrics-reading #viewerFooter .footer-playlist{display:block;width:auto}
+body.lyrics-reading #viewerFooter .footer-zoom{gap:5px;padding:3px;border-radius:8px;background:rgba(16,21,26,.88);box-shadow:0 2px 9px #0008;pointer-events:auto}
+body.lyrics-reading #viewerFooter .footer-zoom .btn{width:42px;height:40px;min-height:40px}
+body.lyrics-reading .song{scroll-margin-top:0}
 </style>
 </head>
 <body>
@@ -183,7 +191,7 @@ button,input{font:inherit}
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.14 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.15 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -720,6 +728,8 @@ function applyLyricsFocus(){
   if(state.open&&!entry){state.open=false;state.id=null}
   const following=locked&&entry.nextId?renderedSongEntries.get(entry.nextId):null;
   list.classList.toggle("lyrics-focused",locked);
+  document.body.classList.toggle("lyrics-reading",locked);
+  updateFooterClearance();
   for(const child of list.children){
     const visible=!locked||child===entry.row||child.id==="selectedSongDetails"||child===following?.row||child.dataset.songFor===entry.id;
     if(visible)delete child.dataset.focusHidden;
@@ -884,6 +894,8 @@ function render(payload,cached=false){
   if(!source?.available){
     renderedSongEntries=new Map();lastSignature="";
     $("list").classList.remove("lyrics-focused");
+    document.body.classList.remove("lyrics-reading");
+    updateFooterClearance();
     $("list").innerHTML='<div class="empty">'+(activePlaylist==="progress"?"La playlist EN COURS est vide ou indisponible.":activePlaylist==="fred"?"La playlist WITH FRED est indisponible.":"Aucune playlist publiée.")+'</div>';
     $("playlistName").textContent=activePlaylist==="progress"?"EN COURS":activePlaylist==="fred"?"WITH FRED":"Aucune playlist";
     $("count").textContent="0 titres";
@@ -999,6 +1011,10 @@ async function sync(){
         render(currentPayload,true);
       }catch(_){}
     }else{
+      $("list").classList.remove("lyrics-focused");
+      document.body.classList.remove("lyrics-reading");
+      renderedSongEntries=new Map();lastSignature="";
+      updateFooterClearance();
       $("list").innerHTML='<div class="empty">Connexion Internet impossible.<br>'+String(e.message||e)+'</div>';
       $("status").textContent="Connexion impossible · serveur cloud inaccessible";
     }
