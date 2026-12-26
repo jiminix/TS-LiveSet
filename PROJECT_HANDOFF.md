@@ -82,3 +82,9 @@ Selon le README : GitHub Actions génère `app-debug.apk` lors des pushes sur `m
 - Récupération du champ lyrics de la ligne si présent, sinon de manager_backup.songs avec correspondance exacte de l'identifiant ; textes de medley disponibles si nécessaire. Aucun texte inventé : message explicite si aucun texte enregistré. La publication courante du Manager ne contient pas les paroles ; une sauvegarde globale en ligne à jour est nécessaire.
 - Modifications : viewer-ios/index.html (7c4a0a61395e06001c9eef3f291236dd1f7d7aef), viewer-ios/sw.js (171e6151a14594e2b2f8e53eac3b4d65ee4b3077, cache v112). Aucun changement Android.
 - Syntaxe JS et tests sur données fictives (texte courant, sauvegarde, texte absent, correspondance d'identifiant, medley) OK. Déploiement et affichage réel des textes de Meryl à valider sur téléphone.
+
+### 2026-12-26 — Viewer web V1.08
+- Crayon dans l'écran de texte : édition, enregistrement/annulation, avertissement en cas de fermeture avec modifications non enregistrées et possibilité de revenir au texte du Manager.
+- Les modifications sont stockées UNIQUEMENT dans le navigateur (localStorage, clé code du Viewer + identifiant du morceau). Elles persistent après rechargement/synchro, même si le texte a été vidé, mais ne sont pas publiées, ni partagées avec le Manager ou d'autres appareils. Ne pas modifier le manager_backup depuis le Viewer ; synchronisation bidirectionnelle à concevoir avant l'APK final.
+- Modifications : viewer-ios/index.html (cd3f26b1d0bcac962dbdcc335c7fcb35054e08f4), viewer-ios/sw.js (2166faf38e6949a73524a85b94fa60adea9228d6, cache v113). Aucun changement Android.
+- Syntaxe JavaScript et tests simulés d'enregistrement local, réouverture, texte vide, annulation, restauration, erreur de stockage et séparation par identifiant/code réussis. Déploiement web et essai réel du clavier tactile à confirmer.
