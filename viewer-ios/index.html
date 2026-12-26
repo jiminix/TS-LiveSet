@@ -29,6 +29,8 @@ button,input{font:inherit}
 .banner{margin:1px 6px 0;padding:2px 5px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#171d22;color:#fff;text-align:center;font-size:11px;font-weight:700;line-height:1.2}
 .status{display:none}
 .list{padding:0 6px 80px}
+.list.lyrics-focused{padding-bottom:calc(52px + env(safe-area-inset-bottom));overscroll-behavior-y:contain}
+.list.lyrics-focused>[data-focus-hidden="true"]{display:none!important}
 .song{display:flex;align-items:center;gap:5px;min-height:43px;padding:4px 4px;border-bottom:1px solid var(--line);background:rgba(17,22,27,.70)}
 .num{width:27px;text-align:center;font-weight:900;font-size:14px;flex:0 0 27px}
 .title{font-weight:800;font-size:clamp(21px,5.2vw,29px);line-height:1.08;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -154,7 +156,7 @@ button,input{font:inherit}
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer><div class="footer-playlist"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.12 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer><div class="footer-playlist"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.13 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -656,10 +658,24 @@ function buildSelectedDetails(entry){
   body.append(notice,text,actions);section.append(body);
   return section;
 }
+function applyLyricsFocus(){
+  const list=$("list"),state=selectedState(),entry=renderedSongEntries.get(state.id);
+  const locked=Boolean(state.open&&entry);
+  if(state.open&&!entry){state.open=false;state.id=null}
+  const following=locked&&entry.nextId?renderedSongEntries.get(entry.nextId):null;
+  list.classList.toggle("lyrics-focused",locked);
+  for(const child of list.children){
+    const visible=!locked||child===entry.row||child.id==="selectedSongDetails"||child===following?.row||child.dataset.songFor===entry.id;
+    if(visible)delete child.dataset.focusHidden;
+    else child.dataset.focusHidden="true";
+  }
+  return locked;
+}
 function selectSong(id,fromNext=false){
   const entry=renderedSongEntries.get(id);
   if(!entry)return;
   const state=selectedState();
+  const wasFocused=$("list").classList.contains("lyrics-focused");
   const before=entry.row.getBoundingClientRect().top;
   const prior=$("selectedSongDetails");
   if(prior)prior.remove();
@@ -674,9 +690,12 @@ function selectSong(id,fromNext=false){
   }
   applyStageRow(entry,songTextState(entry.song,currentPayload||entry.payload).stage);
   entry.row.after(buildSelectedDetails(entry));
-  if(fromNext){
+  const locked=applyLyricsFocus();
+  if(locked){
+    window.scrollTo(0,0);
+    if(fromNext)entry.info.focus({preventScroll:true});
+  }else if(wasFocused){
     entry.row.scrollIntoView({block:"start",behavior:"auto"});
-    entry.info.focus({preventScroll:true});
   }else{
     const displacement=entry.row.getBoundingClientRect().top-before;
     if(displacement)window.scrollBy(0,displacement);
@@ -808,6 +827,7 @@ function render(payload,cached=false){
   }
   if(!source?.available){
     renderedSongEntries=new Map();lastSignature="";
+    $("list").classList.remove("lyrics-focused");
     $("list").innerHTML='<div class="empty">'+(activePlaylist==="progress"?"La playlist EN COURS est vide ou indisponible.":activePlaylist==="fred"?"La playlist WITH FRED est indisponible.":"Aucune playlist publiée.")+'</div>';
     $("playlistName").textContent=activePlaylist==="progress"?"EN COURS":activePlaylist==="fred"?"WITH FRED":"Aucune playlist";
     $("count").textContent="0 titres";
@@ -889,7 +909,7 @@ function render(payload,cached=false){
     frag.append(row);
     if(isSelected)frag.append(buildSelectedDetails(entry));
     if(medley&&expanded.has(id)){
-      const sub=document.createElement("div"); sub.className="sub";
+      const sub=document.createElement("div"); sub.className="sub";sub.dataset.songFor=id;
       s.medleyItems.forEach((t,j)=>{
         const r=document.createElement("div"); r.className="subrow";
         const n=document.createElement("span"); n.textContent=(j+1)+".";
@@ -900,6 +920,7 @@ function render(payload,cached=false){
     }
   });
   $("list").replaceChildren(frag);
+  applyLyricsFocus();
 }
 async function sync(){
   if(busy)return;
@@ -933,7 +954,7 @@ function switchPlaylist(target){
   $("progressBtn").textContent=activePlaylist==="progress"?"PRINCIPAL":"EN COURS";
   $("fredBtn").textContent=activePlaylist==="fred"?"PRINCIPAL":"WITH FRED";
   lastSignature="";
-  if(currentPayload)render(currentPayload,currentCached);
+  if(currentPayload){render(currentPayload,currentCached);window.scrollTo(0,0)}
   else $("status").textContent="Synchronisation…";
   sync();
 }
