@@ -76,3 +76,9 @@ Selon le README : GitHub Actions génère `app-debug.apk` lors des pushes sur `m
 - Surbrillance de la ligne sélectionnée : fond jaune #f7d129, titre, numéro et tempo noirs. Un titre OUT reste gris hors sélection et reprend le même surlignage jaune lorsqu'il est sélectionné ; statut OUT inchangé.
 - Fichiers : viewer-ios/index.html (dbfa66b29c79be3e5ccb9c50ac252b75aa056b64), viewer-ios/sw.js (ec91908bddcb3d5ef9316c60a2c102cc0b31db23, cache v111).
 - Contrôle statique CSS, syntaxe JavaScript et cache OK. Déploiement web en file d'attente et build APK automatique en attente lors du contrôle ; test sur téléphone non effectué. Aucun changement de version ou de code Android.
+
+### 2026-12-26 — Viewer web V1.07
+- Clic ou clavier sur un titre (principal, En cours, With Fred) ouvre son texte en plein écran, avec fermeture et taille de texte réglable/mémorisée. Dans la principale, le surlignage jaune reste actif au retour. Les boutons ▶ et medley restent indépendants.
+- Récupération du champ lyrics de la ligne si présent, sinon de manager_backup.songs avec correspondance exacte de l'identifiant ; textes de medley disponibles si nécessaire. Aucun texte inventé : message explicite si aucun texte enregistré. La publication courante du Manager ne contient pas les paroles ; une sauvegarde globale en ligne à jour est nécessaire.
+- Modifications : viewer-ios/index.html (7c4a0a61395e06001c9eef3f291236dd1f7d7aef), viewer-ios/sw.js (171e6151a14594e2b2f8e53eac3b4d65ee4b3077, cache v112). Aucun changement Android.
+- Syntaxe JS et tests sur données fictives (texte courant, sauvegarde, texte absent, correspondance d'identifiant, medley) OK. Déploiement et affichage réel des textes de Meryl à valider sur téléphone.
