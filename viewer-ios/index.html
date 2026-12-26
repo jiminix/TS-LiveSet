@@ -83,14 +83,21 @@ button,input{font:inherit}
 .lyrics-header{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
 .lyrics-header h2{flex:1;min-width:0;margin:0;font-size:clamp(17px,4.5vw,25px);line-height:1.15;overflow-wrap:anywhere;color:#f7d129}
 .lyrics-header .btn{min-width:40px;height:40px;flex:none;padding:0 6px}
-.lyrics-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
-#lyricsText{max-width:1000px;margin:0 auto;padding:14px 14px 60px;font:inherit;font-size:24px;line-height:1.32;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
-#lyricsText.is-empty{font-size:18px!important;color:var(--muted)}
-#editLyrics{font-size:24px;line-height:1}
-#editLyrics:disabled{opacity:.45}
-#lyricsLocalNotice{flex:none;padding:5px 12px;color:var(--muted);font-size:12px;background:#171d22}
+.song.selected .song-meta{display:none}
+.song-details{background:#171d22;border:1px solid #f7d129;border-top:0;margin:0 0 3px;border-radius:0 0 5px 5px}
+.selected-tools{display:flex;align-items:center;gap:8px;min-height:42px;padding:3px 7px;background:#f7d129;color:#111;flex-wrap:wrap}
+.selected-tools .btn{min-width:40px;height:36px;font-size:21px;padding:0 7px}
+.selected-tools .stage-icon{font-size:23px;line-height:1;display:inline-flex;align-items:center;justify-content:center;min-width:32px}
+.selected-tools .stage-icon.inactive{opacity:.35}
+.selected-tools .stage-tempo{display:inline-flex;align-items:center;gap:5px;font-weight:900;white-space:nowrap;font-size:15px}
+.selected-tools .collapse-song{margin-left:auto;line-height:1}
+.selected-tools .btn:disabled{opacity:.45}
+.inline-lyrics{min-width:0;padding:10px 12px 15px}
+.inline-lyrics[hidden],#inlineLocalNotice[hidden],#restoreLyrics[hidden]{display:none!important}
+#inlineLocalNotice{font-size:12px;color:var(--muted);margin:0 0 8px}
+#inlineLyricsText{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.32;color:#fff}
+#inlineLyricsText.is-empty{font-size:15px!important;color:var(--muted)}
 #lyricsEditor{display:flex;flex-direction:column;flex:1;min-height:0;padding:10px;gap:8px}
-#lyricsEditor[hidden],#lyricsLocalNotice[hidden],#lyricsScroll[hidden],#restoreLyrics[hidden],#editLyrics[hidden]{display:none!important}
 #lyricsInput{display:block;width:100%;flex:1;min-height:110px;resize:none;background:#0d1115;color:#fff;border:1px solid #59636b;border-radius:8px;padding:12px;font:inherit;font-size:24px;line-height:1.32}
 #lyricsInput:focus{outline:2px solid #f7d129;outline-offset:0}
 .lyrics-edit-actions{display:flex;gap:8px;flex-wrap:wrap;flex:none}
@@ -114,7 +121,7 @@ button,input{font:inherit}
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer><div class="footer-playlist"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.08 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer><div class="footer-playlist"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.09 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -143,12 +150,9 @@ button,input{font:inherit}
       <h2 id="lyricsTitle"></h2>
       <button id="lyricsSmaller" class="btn dark" type="button" aria-label="Réduire le texte">A−</button>
       <button id="lyricsLarger" class="btn dark" type="button" aria-label="Agrandir le texte">A+</button>
-      <button id="editLyrics" class="btn dark" type="button" aria-label="Modifier le texte" title="Modifier le texte">✎</button>
-      <button id="closeLyrics" class="btn yellow" type="button" aria-label="Fermer le texte">✕</button>
+      <button id="closeLyrics" class="btn yellow" type="button" aria-label="Fermer l'éditeur">✕</button>
     </div>
-    <div id="lyricsLocalNotice" hidden>Texte modifié sur cet appareil</div>
-    <div id="lyricsScroll" class="lyrics-content"><div id="lyricsText"></div></div>
-    <div id="lyricsEditor" hidden>
+    <div id="lyricsEditor">
       <div class="lyrics-edit-actions">
         <button id="cancelLyricsEdit" class="btn dark" type="button">ANNULER</button>
         <button id="saveLyricsEdit" class="btn yellow" type="button">ENREGISTRER</button>
@@ -174,7 +178,8 @@ const KEY_CODE="ts_viewer_code";
 const KEY_CACHE="ts_viewer_cache";
 const KEY_CACHE_CODE="ts_viewer_cache_code";
 let activePlaylist="main";
-let selectedMainSongId=null;
+let selections={main:{id:null,open:false},progress:{id:null,open:false},fred:{id:null,open:false}};
+let renderedSongEntries=new Map();
 let lyricsFontSize=24;
 let lyricsState=null;
 let editingLyrics=false;
@@ -406,7 +411,7 @@ function savedSongText(song,payload){
 }
 function updateLyricsSize(delta=0){
   lyricsFontSize=Math.max(14,Math.min(48,lyricsFontSize+delta));
-  $("lyricsText").style.fontSize=lyricsFontSize+"px";
+  if($("inlineLyricsText"))$("inlineLyricsText").style.fontSize=lyricsFontSize+"px";
   $("lyricsInput").style.fontSize=lyricsFontSize+"px";
   try{localStorage.setItem("ts_viewer_lyrics_size",String(lyricsFontSize))}catch(_){}
 }
@@ -418,90 +423,128 @@ function readLocalLyrics(key){
   if(!key)return null;
   try{return localStorage.getItem(key)}catch(_){return null}
 }
-function displaySongText(){
-  if(!lyricsState)return;
-  const content=lyricsState.localText!==null?lyricsState.localText:lyricsState.managerText;
-  const emptyMessage=lyricsState.localText!==null?"Texte vide. Utilise le crayon pour le modifier.":"Aucun texte synchronisé pour ce morceau. Vérifie ses paroles et la sauvegarde globale dans le Manager.";
-  $("lyricsText").textContent=content||emptyMessage;
-  $("lyricsText").classList.toggle("is-empty",!content);
-  $("lyricsLocalNotice").hidden=lyricsState.localText===null;
+function keyForSong(song){
+  try{return localLyricsKey(song,cleanCode(localStorage.getItem(KEY_CODE)||BOOTSTRAP_CODE))}catch(_){return null}
 }
-function openSongText(song,payload){
-  const dialog=$("lyricsDialog");
-  let key=null;
-  try{key=localLyricsKey(song,cleanCode(localStorage.getItem(KEY_CODE)||BOOTSTRAP_CODE))}catch(_){}
-  lyricsState={key,song,payload,managerText:savedSongText(song,currentPayload||payload),localText:readLocalLyrics(key)};
-  $("lyricsTitle").textContent=String(song?.title||"Texte").toUpperCase();
-  $("editLyrics").disabled=!key;
-  $("editLyrics").title=key?"Modifier le texte":"Ce titre n'a pas d'identifiant pour enregistrer son texte";
-  exitLyricsEdit(false);
-  updateLyricsSize();
-  if(!dialog.open)dialog.showModal();
-  $("lyricsScroll").scrollTop=0;
+function selectedState(){return selections[activePlaylist]}
+function songTextState(song,payload){
+  const key=keyForSong(song);
+  return {key,song,payload,managerText:savedSongText(song,payload),localText:readLocalLyrics(key)};
+}
+function lyricsForDisplay(state){
+  const content=state.localText!==null?state.localText:state.managerText;
+  return {content,emptyMessage:state.localText!==null?"Texte vide. Utilise le crayon pour le modifier.":"Aucun texte synchronisé. Vérifie la sauvegarde globale du Manager."};
+}
+function fillInlineText(text,notice,state){
+  const {content,emptyMessage}=lyricsForDisplay(state);
+  const value=content||emptyMessage;
+  if(text.textContent!==value)text.textContent=value;
+  text.style.fontSize=lyricsFontSize+"px";
+  text.classList.toggle("is-empty",!content);
+  notice.hidden=state.localText===null;
+}
+function refreshSelectedInline(payload=currentPayload){
+  const entry=renderedSongEntries.get(selectedState().id);
+  const text=$("inlineLyricsText"),notice=$("inlineLocalNotice");
+  if(entry&&text&&notice)fillInlineText(text,notice,songTextState(entry.song,payload||entry.payload));
+}
+function makeStageIcon(icon,label,active){
+  const el=document.createElement("span");
+  el.className="stage-icon"+(active?"":" inactive");
+  el.textContent=icon;
+  el.setAttribute("role","img");
+  el.setAttribute("aria-label",label+(active?" : utilisé":" : non indiqué"));
+  el.title=label+(active?" : utilisé":" : non indiqué");
+  return el;
+}
+function buildSelectedDetails(entry){
+  const section=document.createElement("section");section.className="song-details";section.id="selectedSongDetails";
+  section.setAttribute("aria-label","Détails de "+(entry.song.title||"ce morceau"));
+  const tools=document.createElement("div");tools.className="selected-tools";
+  const pencil=document.createElement("button");pencil.type="button";pencil.className="btn dark";pencil.textContent="✎";
+  pencil.setAttribute("aria-label","Modifier le texte");pencil.title="Modifier le texte";
+  pencil.disabled=!keyForSong(entry.song);pencil.onclick=()=>openSongEditor(entry.song,currentPayload||entry.payload);
+  const guitar=makeStageIcon("🎸","Guitare",entry.song.stageGuitar===true);
+  const keyboard=makeStageIcon("🎹","Clavier",entry.song.stageKeyboard===true);
+  const tempo=document.createElement("span");tempo.className="stage-tempo";tempo.textContent="♩ "+entry.tempo+" BPM";tempo.title="Tempo";
+  const toggle=document.createElement("button");toggle.type="button";toggle.className="btn dark collapse-song";
+  const open=selectedState().open;
+  toggle.textContent=open?"▴":"▾";toggle.setAttribute("aria-label",open?"Replier le texte":"Déplier le texte");
+  toggle.setAttribute("aria-expanded",String(open));toggle.onclick=()=>selectSong(entry.id,true);
+  tools.append(pencil,guitar,keyboard,tempo,toggle);
+  const body=document.createElement("div");body.className="inline-lyrics";body.hidden=!open;
+  const notice=document.createElement("div");notice.id="inlineLocalNotice";notice.textContent="Texte modifié sur cet appareil";
+  const text=document.createElement("div");text.id="inlineLyricsText";
+  fillInlineText(text,notice,songTextState(entry.song,currentPayload||entry.payload));
+  body.append(notice,text);section.append(tools,body);
+  return section;
+}
+function selectSong(id,fromToggle=false){
+  const entry=renderedSongEntries.get(id);
+  if(!entry)return;
+  const state=selectedState();
+  const before=entry.row.getBoundingClientRect().top;
+  const prior=$("selectedSongDetails");
+  if(prior)prior.remove();
+  state.open=state.id===id?!state.open:true;
+  state.id=id;
+  for(const item of renderedSongEntries.values()){
+    const selected=item.id===id;
+    item.row.classList.toggle("selected",selected);
+    item.info.setAttribute("aria-expanded",String(selected&&state.open));
+    if(selected)item.info.setAttribute("aria-controls","selectedSongDetails");
+    else item.info.removeAttribute("aria-controls");
+  }
+  entry.row.after(buildSelectedDetails(entry));
+  const displacement=entry.row.getBoundingClientRect().top-before;
+  if(displacement)window.scrollBy(0,displacement);
+  if(fromToggle)$("selectedSongDetails")?.querySelector(".collapse-song")?.focus({preventScroll:true});
 }
 function lyricsEditStatus(message,error=false){
   $("lyricsEditStatus").textContent=message;
   $("lyricsEditStatus").classList.toggle("error",error);
 }
-function startLyricsEdit(){
-  if(!lyricsState?.key||editingLyrics)return;
+function openSongEditor(song,payload){
+  if(editingLyrics)return;
+  lyricsState=songTextState(song,payload);
+  if(!lyricsState.key)return;
   editingLyrics=true;
-  const content=lyricsState.localText!==null?lyricsState.localText:lyricsState.managerText;
-  $("lyricsInput").value=content;
+  $("lyricsTitle").textContent=String(song?.title||"Texte").toUpperCase();
+  $("lyricsInput").value=lyricsState.localText!==null?lyricsState.localText:lyricsState.managerText;
   initialLyricsInput=$("lyricsInput").value;
-  $("lyricsScroll").hidden=true;
-  $("lyricsLocalNotice").hidden=true;
-  $("editLyrics").hidden=true;
-  $("lyricsEditor").hidden=false;
   $("restoreLyrics").hidden=lyricsState.localText===null;
   lyricsEditStatus("Enregistrement dans ce navigateur uniquement.");
+  updateLyricsSize();
+  const dialog=$("lyricsDialog");
+  if(!dialog.open)dialog.showModal();
   $("lyricsInput").focus();
 }
-function exitLyricsEdit(focus=true){
+function finishLyricsEdit(){
   editingLyrics=false;
-  $("lyricsEditor").hidden=true;
-  $("lyricsScroll").hidden=false;
-  $("editLyrics").hidden=false;
-  displaySongText();
-  $("lyricsScroll").scrollTop=0;
-  if(focus)$("editLyrics").focus();
+  $("lyricsDialog").close();
+  $("lyricsInput").value="";
+  lyricsState=null;
+  refreshSelectedInline();
 }
 function confirmDiscardLyrics(){
   return !editingLyrics||$("lyricsInput").value===initialLyricsInput||window.confirm("Abandonner les modifications non enregistrées ?");
 }
 function saveLyricsEdit(){
   if(!editingLyrics||!lyricsState?.key)return;
-  const content=$("lyricsInput").value;
-  try{
-    localStorage.setItem(lyricsState.key,content);
-  }catch(_){
+  try{localStorage.setItem(lyricsState.key,$("lyricsInput").value)}catch(_){
     lyricsEditStatus("Enregistrement impossible dans ce navigateur. Ton texte reste dans l'éditeur.",true);
     return;
   }
-  lyricsState.localText=content;
-  exitLyricsEdit();
+  finishLyricsEdit();
 }
 function restoreManagerLyrics(){
   if(!lyricsState?.key||lyricsState.localText===null)return;
   if(!window.confirm("Supprimer la version modifiée dans ce navigateur et réafficher le texte du Manager ?"))return;
   try{localStorage.removeItem(lyricsState.key)}catch(_){lyricsEditStatus("Impossible de supprimer la modification locale.",true);return}
-  lyricsState.localText=null;
-  lyricsState.managerText=savedSongText(lyricsState.song,currentPayload||lyricsState.payload);
-  exitLyricsEdit();
+  finishLyricsEdit();
 }
 function closeSongText(){
-  if(!confirmDiscardLyrics())return;
-  exitLyricsEdit(false);
-  $("lyricsDialog").close();
-}
-function selectMainSong(id){
-  if(activePlaylist!=="main")return;
-  selectedMainSongId=id;
-  for(const row of $("list").querySelectorAll(".song.selectable")){
-    const selected=row.dataset.songId===id;
-    row.classList.toggle("selected",selected);
-    row.querySelector(".song-info")?.setAttribute("aria-pressed",String(selected));
-  }
+  if(confirmDiscardLyrics())finishLyricsEdit();
 }
 function render(payload,cached=false){
   let source=payload;
@@ -511,6 +554,7 @@ function render(payload,cached=false){
     source=payload?.with_fred;
   }
   if(!source?.available){
+    renderedSongEntries=new Map();lastSignature="";
     $("list").innerHTML='<div class="empty">'+(activePlaylist==="progress"?"La playlist EN COURS est vide ou indisponible.":activePlaylist==="fred"?"La playlist WITH FRED est indisponible.":"Aucune playlist publiée.")+'</div>';
     $("playlistName").textContent=activePlaylist==="progress"?"EN COURS":activePlaylist==="fred"?"WITH FRED":"Aucune playlist";
     $("count").textContent="0 titres";
@@ -519,7 +563,7 @@ function render(payload,cached=false){
   const songs=mergeBackupMedia(payload,Array.isArray(source.songs)?source.songs:[]);
   const sig=activePlaylist+"|"+JSON.stringify(songs)+"|"+source.playlist_name;
   $("banner").textContent=cached?"Synchro au Manager : en cours":"Synchro au Manager : OK";
-  if(sig===lastSignature)return;
+  if(sig===lastSignature){refreshSelectedInline(payload);return;}
   lastSignature=sig;
   $("playlistName").textContent=(source.playlist_name||"Playlist").toUpperCase();
   $("count").textContent=songs.length+" titre"+(songs.length>1?"s":"");
@@ -527,16 +571,14 @@ function render(payload,cached=false){
   const linkedCount=songs.filter(song=>youtubeId(effectiveMediaUrl(song))).length;
   if(!linkedCount && songs.length) $("status").textContent="Aucun lien YouTube trouvé dans la playlist ou la sauvegarde Cloud";
   const frag=document.createDocumentFragment();
+  renderedSongEntries=new Map();
   songs.forEach((s,i)=>{
     const id=String(s.id||("song-"+i));
     const row=document.createElement("div");
     row.className="song"+(s.disabled?" disabled":"");
-    if(activePlaylist==="main"){
-      row.dataset.songId=id;
-      row.classList.toggle("selected",selectedMainSongId===id);
-    }
+    row.dataset.songId=id;
     row.classList.add("selectable");
-    const activateSong=()=>{selectMainSong(id);openSongText(s,payload)};
+    const activateSong=()=>selectSong(id);
     row.addEventListener("click",event=>{if(!event.target.closest("button"))activateSong()});
     const num=document.createElement("div"); num.className="num"; num.textContent=String(i+1).padStart(2,"0");
     const title=document.createElement("div"); title.className="title"; title.textContent=(s.title||"").toUpperCase();
@@ -556,7 +598,7 @@ function render(payload,cached=false){
     const medley=Array.isArray(s.medleyItems)&&s.medleyItems.length>0 && /^med+d?ley\b/i.test(s.title||"");
     if(medley){
       const b=document.createElement("button"); b.className="medley"; b.textContent=expanded.has(id)?"−":"+";
-      b.onclick=()=>{expanded.has(id)?expanded.delete(id):expanded.add(id);lastSignature="";render(payload,cached)};
+      b.onclick=()=>{expanded.has(id)?expanded.delete(id):expanded.add(id);lastSignature="";render(currentPayload||payload,currentPayload?currentCached:cached)};
       row.append(b);
     }
     const info=document.createElement("div");info.className="song-info";
@@ -564,8 +606,12 @@ function render(payload,cached=false){
     meta.append(bpm);
     info.append(title,meta);
     info.setAttribute("role","button");info.tabIndex=0;
-    info.setAttribute("aria-haspopup","dialog");
-    if(activePlaylist==="main")info.setAttribute("aria-pressed",String(selectedMainSongId===id));
+    const isSelected=selectedState().id===id;
+    row.classList.toggle("selected",isSelected);
+    info.setAttribute("aria-expanded",String(isSelected&&selectedState().open));
+    if(isSelected)info.setAttribute("aria-controls","selectedSongDetails");
+    const entry={id,song:s,payload,row,info,tempo:bpm.textContent};
+    renderedSongEntries.set(id,entry);
     info.addEventListener("keydown",event=>{
       if(event.key==="Enter"||event.key===" "){event.preventDefault();activateSong()}
     });
@@ -579,6 +625,7 @@ function render(payload,cached=false){
       num.after(play);
     }
     frag.append(row);
+    if(isSelected)frag.append(buildSelectedDetails(entry));
     if(medley&&expanded.has(id)){
       const sub=document.createElement("div"); sub.className="sub";
       s.medleyItems.forEach((t,j)=>{
@@ -633,12 +680,8 @@ function openCode(){
   $("modal").classList.add("show"); setTimeout(()=>$("codeInput").focus(),50);
 }
 $("closeLyrics").onclick=closeSongText;
-$("lyricsDialog").addEventListener("cancel",event=>{
-  if(!confirmDiscardLyrics()){event.preventDefault();return}
-  exitLyricsEdit(false);
-});
-$("editLyrics").onclick=startLyricsEdit;
-$("cancelLyricsEdit").onclick=()=>{if(confirmDiscardLyrics())exitLyricsEdit()};
+$("lyricsDialog").addEventListener("cancel",event=>{event.preventDefault();closeSongText()});
+$("cancelLyricsEdit").onclick=closeSongText;
 $("saveLyricsEdit").onclick=saveLyricsEdit;
 $("restoreLyrics").onclick=restoreManagerLyrics;
 $("lyricsSmaller").onclick=()=>updateLyricsSize(-2);
@@ -650,7 +693,7 @@ $("fredBtn").onclick=()=>switchPlaylist("fred");
 $("syncBtn").onclick=()=>window.location.reload();
 $("codeBtn").onclick=openCode;
 $("cancelCode").onclick=()=>$("modal").classList.remove("show");
-$("saveCode").onclick=()=>{const c=cleanCode($("codeInput").value);if(!c){return}localStorage.setItem(KEY_CODE,c);localStorage.removeItem(KEY_CACHE);localStorage.removeItem(KEY_CACHE_CODE);currentPayload=null;currentCached=false;selectedMainSongId=null;$("modal").classList.remove("show");lastSignature="";sync()};
+$("saveCode").onclick=()=>{const c=cleanCode($("codeInput").value);if(!c){return}localStorage.setItem(KEY_CODE,c);localStorage.removeItem(KEY_CACHE);localStorage.removeItem(KEY_CACHE_CODE);currentPayload=null;currentCached=false;selections={main:{id:null,open:false},progress:{id:null,open:false},fred:{id:null,open:false}};renderedSongEntries=new Map();$("modal").classList.remove("show");lastSignature="";sync()};
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 // Show the last locally saved playlist immediately, then refresh from the cloud.
 try{
