@@ -136,7 +136,10 @@ button,input{font:inherit}
 #lyricsPreview[hidden],#lyricsInput[hidden],#formatSample[hidden]{display:none!important}
 .lyric-bold{font-weight:900}
 .lyric-italic{font-style:italic}
-.lyric-highlight{background:#f7d129;color:#111;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lyric-highlight{background:#f7d129;color:#111;border-radius:0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#inlineLyricsText,#lyricsPreview,#formatSample{position:relative}
+.lyric-highlight-fill{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;user-select:none;-webkit-user-select:none}
+.lyric-highlight-fill>span{position:absolute;display:block;background:#f7d129;pointer-events:none}
 #lyricsInput{display:block;width:100%;flex:1;min-height:110px;resize:none;background:#0d1115;color:#fff;border:1px solid #59636b;border-radius:8px;padding:12px;font:inherit;font-size:24px;line-height:1.32}
 #lyricsInput:focus{outline:2px solid #f7d129;outline-offset:0}
 .lyrics-edit-actions{display:flex;gap:8px;flex-wrap:wrap;flex:none}
@@ -232,7 +235,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.26 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.27 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -324,6 +327,8 @@ let draftFormats={bold:[],italic:[],highlight:[]};
 let previewLyrics=false;
 let draftUndoHistory=[],lastDraftSnapshot=null;
 let floatingSelection=null,floatingPress=null,floatingFrame=0,floatPressTimer=0;
+let highlightFillObserver=null;
+const highlightFillTargets=new Map();
 try{const stored=Number(localStorage.getItem("ts_viewer_lyrics_size"));if(stored>=14&&stored<=48)lyricsFontSize=stored}catch(_){};
 let readingFontSize=lyricsFontSize;
 try{const stored=Number(localStorage.getItem("ts_viewer_reading_font_size"));if(stored>=14&&stored<=48)readingFontSize=stored}catch(_){};
@@ -562,6 +567,7 @@ function applyLyricsFontSize(){
   if($("inlineLyricsText"))$("inlineLyricsText").style.fontSize=readingFontSize+"px";
   $("lyricsInput").style.fontSize=size;
   $("lyricsPreview").style.fontSize=size;
+  scheduleHighlightFill($("inlineLyricsText"));scheduleHighlightFill($("lyricsPreview"));
 }
 function updateLyricsSize(delta=0){
   lyricsFontSize=Math.max(14,Math.min(48,lyricsFontSize+delta));
@@ -592,6 +598,7 @@ function changeReadingZoom(delta){
   readingFontSize=next;
   try{localStorage.setItem("ts_viewer_reading_font_size",String(readingFontSize))}catch(_){}
   if($("inlineLyricsText"))$("inlineLyricsText").style.fontSize=readingFontSize+"px";
+  scheduleHighlightFill($("inlineLyricsText"));
   updateZoomControls();
   const max=Math.max(0,root.scrollHeight-root.clientHeight);
   window.scrollTo(0,oldTop<=2?0:Math.round(max*ratio));
@@ -750,12 +757,91 @@ function lyricsForDisplay(state){
   const content=state.localText!==null?state.localText:state.managerText;
   return {content,emptyMessage:state.localText!==null?"Texte vide. Utilise le crayon pour le modifier.":"Aucun texte synchronisé. Vérifie la sauvegarde globale du Manager."};
 }
+// Extend a highlighted visual line only when the final visible text run is
+// highlighted. Earlier unselected words remain untouched.
+function highlightTailRects(runs,rightEdge){
+  const valid=runs.filter(r=>r.right>r.left&&r.bottom>r.top).map(r=>({...r,center:(r.top+r.bottom)/2,height:r.bottom-r.top}))
+    .sort((a,b)=>a.center-b.center||a.left-b.left);
+  const lines=[];
+  for(const run of valid){
+    const previous=lines[lines.length-1];
+    let line=previous;
+    if(!previous||Math.abs(run.center-previous.center)>Math.max(2,Math.min(run.height,previous.height)*.45)){
+      line={center:run.center,height:run.height,last:run};lines.push(line);
+    }else if(run.right>line.last.right+.25||(Math.abs(run.right-line.last.right)<=.25&&!run.highlighted)){
+      line.last=run;
+    }
+  }
+  return lines.flatMap(({last})=>last.highlighted&&rightEdge-last.right>.5?[{
+    left:last.right,top:last.top,width:rightEdge-last.right,height:last.bottom-last.top
+  }]:[]);
+}
+function updateHighlightFill(target){
+  if(!target?.isConnected||!target.clientWidth||!target.clientHeight)return;
+  const previous=target.querySelector(".lyric-highlight-fill");
+  if(!target.querySelector(".lyric-highlight")){previous?.remove();return;}
+  const bounds=target.getBoundingClientRect(),style=getComputedStyle(target);
+  const rightEdge=target.clientWidth-(parseFloat(style.paddingRight)||0),runs=[];
+  const walker=document.createTreeWalker(target,NodeFilter.SHOW_TEXT),range=document.createRange();
+  let node;
+  while((node=walker.nextNode())){
+    const value=node.nodeValue||"",highlighted=node.parentElement?.classList.contains("lyric-highlight")===true;
+    if(!value)continue;
+    // Ignore blank characters outside a highlight, so a trailing line break
+    // or unselected trailing whitespace cannot interrupt the yellow extension.
+    const start=highlighted?0:value.length-value.trimStart().length;
+    const end=highlighted?value.length:value.trimEnd().length;
+    if(end<=start)continue;
+    range.setStart(node,start);range.setEnd(node,end);
+    for(const rect of range.getClientRects()){
+      runs.push({left:rect.left-bounds.left-target.clientLeft+target.scrollLeft,
+        right:rect.right-bounds.left-target.clientLeft+target.scrollLeft,
+        top:rect.top-bounds.top-target.clientTop+target.scrollTop,
+        bottom:rect.bottom-bounds.top-target.clientTop+target.scrollTop,highlighted});
+    }
+  }
+  const tails=highlightTailRects(runs,rightEdge);
+  // A decorative layer has no text nodes, so selection offsets, copy/paste,
+  // Undo and the stored formatting ranges are unchanged.
+  if(!tails.length){previous?.remove();return;}
+  const layer=previous||document.createElement("span");
+  layer.className="lyric-highlight-fill";layer.setAttribute("aria-hidden","true");
+  const fragment=document.createDocumentFragment();
+  for(const rect of tails){
+    const band=document.createElement("span");
+    Object.assign(band.style,{left:(rect.left-.35)+"px",top:rect.top+"px",width:(rect.width+.35)+"px",height:rect.height+"px"});
+    fragment.append(band);
+  }
+  layer.replaceChildren(fragment);
+  if(!previous)target.append(layer);
+}
+function scheduleHighlightFill(target){
+  if(!target)return;
+  if(typeof ResizeObserver==="function"){
+    if(!highlightFillObserver)highlightFillObserver=new ResizeObserver(entries=>{
+      for(const entry of entries)scheduleHighlightFill(entry.target);
+    });
+    const old=highlightFillTargets.get(target.id);
+    if(old!==target){
+      if(old)highlightFillObserver.unobserve(old);
+      highlightFillTargets.set(target.id,target);highlightFillObserver.observe(target);
+    }
+  }
+  if(target._highlightFillFrame)return;
+  target._highlightFillFrame=requestAnimationFrame(()=>{
+    target._highlightFillFrame=0;
+    updateHighlightFill(target);
+  });
+}
+function refreshHighlightFills(){
+  for(const id of ["inlineLyricsText","lyricsPreview","formatSample"])scheduleHighlightFill($(id));
+}
 function renderRichLyrics(target,text,formats){
   const normalized=normalizedFormats(formats,text.length);
   const signature=JSON.stringify([text,normalized]);
   if(target._richLyricsSignature===signature)return;
   target._richLyricsSignature=signature;
-  if(!hasFormatting(normalized)){target.textContent=text;return}
+  if(!hasFormatting(normalized)){target.textContent=text;scheduleHighlightFill(target);return}
   const breaks=new Set([0,text.length]);
   for(const kind of FORMAT_KINDS)for(const [a,b] of normalized[kind]){breaks.add(a);breaks.add(b)}
   const positions=[...breaks].sort((a,b)=>a-b);
@@ -770,6 +856,7 @@ function renderRichLyrics(target,text,formats){
     }else fragment.append(document.createTextNode(text.slice(a,b)));
   }
   target.replaceChildren(fragment);
+  scheduleHighlightFill(target);
 }
 function fillInlineText(text,notice,state){
   const {content,emptyMessage}=lyricsForDisplay(state);
@@ -1094,6 +1181,7 @@ function showFormatSample(a,b){
   const sample=$("formatSample");
   renderRichLyrics(sample,draftText.slice(a,b),croppedFormats(draftFormats,a,b));
   sample.hidden=false;
+  scheduleHighlightFill(sample);
 }
 function syncDraftFormatting(){
   const value=$("lyricsInput").value;
@@ -1122,7 +1210,7 @@ function setLyricsPreview(open){
   $("formatSample").hidden=true;
   $("toggleLyricsPreview").textContent=open?"Modifier":"Aperçu";
   $("toggleLyricsPreview").setAttribute("aria-pressed",String(open));
-  if(open)renderRichLyrics($("lyricsPreview"),draftText||"Texte vide",draftText?draftFormats:null);
+  if(open){renderRichLyrics($("lyricsPreview"),draftText||"Texte vide",draftText?draftFormats:null);scheduleHighlightFill($("lyricsPreview"));}
   updateFormatButtons();
   if(!open)$("lyricsInput").focus({preventScroll:true});
 }
@@ -1395,7 +1483,9 @@ $("lyricsDialog").addEventListener("focusin",event=>{
 });
 $("lyricsEditor").addEventListener("scroll",scheduleFloatingPosition,{passive:true});
 window.addEventListener("resize",scheduleFloatingPosition,{passive:true});
+window.addEventListener("resize",refreshHighlightFills,{passive:true});
 window.visualViewport?.addEventListener("resize",scheduleFloatingPosition,{passive:true});
+window.visualViewport?.addEventListener("resize",refreshHighlightFills,{passive:true});
 window.visualViewport?.addEventListener("scroll",scheduleFloatingPosition,{passive:true});
 $("toggleLyricsPreview").onclick=()=>setLyricsPreview(!previewLyrics);
 $("lyricsSmaller").onclick=()=>updateLyricsSize(-2);
