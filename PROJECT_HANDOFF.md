@@ -71,3 +71,8 @@ Selon le README : GitHub Actions génère `app-debug.apk` lors des pushes sur `m
 - Modifications : viewer-ios/index.html (d5316d2542db6411ca72dc4ed0ea9e85fc9dd56c), viewer-ios/sw.js (67df6e41fef973b0090751bfde25b92ec5e22782, cache v110).
 - Contrôles effectués : syntaxe JavaScript et test simulé de la sélection, changement de titre, respect de la playlist principale et maintien de la classe disabled. Déploiement web en cours lors du contrôle ; test sur téléphone non effectué. Le workflow APK automatique du dépôt est en attente ; aucun numéro de version Android modifié.
 - Projet MIDI à confirmer avec Meryl : une seule playlist, trois PC indépendants par titre, VC Touch canal 7, Fractal AX8 canal 8, Alesis Strike MultiPad canal 1. Séparer lecture et changement de preset. Prévoir sélection des sorties BLE-MIDI, indication de connexion, test de transmission et convention PC 0–127/1–128. La transmission MIDI n'est pas implémentée à ce stade. Tester d'abord l'interface web, puis intégrer au prochain APK final.
+
+### 2026-12-26 — Viewer web V1.06
+- Surbrillance de la ligne sélectionnée : fond jaune #f7d129, titre, numéro et tempo noirs. Un titre OUT reste gris hors sélection et reprend le même surlignage jaune lorsqu'il est sélectionné ; statut OUT inchangé.
+- Fichiers : viewer-ios/index.html (dbfa66b29c79be3e5ccb9c50ac252b75aa056b64), viewer-ios/sw.js (ec91908bddcb3d5ef9316c60a2c102cc0b31db23, cache v111).
+- Contrôle statique CSS, syntaxe JavaScript et cache OK. Déploiement web en file d'attente et build APK automatique en attente lors du contrôle ; test sur téléphone non effectué. Aucun changement de version ou de code Android.
