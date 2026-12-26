@@ -174,7 +174,9 @@ body.lyrics-reading #viewerFooter .footer-name-line,body.lyrics-reading #viewerF
 body.lyrics-reading #viewerFooter .footer-playlist{display:block;width:auto}
 body.lyrics-reading #viewerFooter .footer-zoom{gap:5px;padding:3px;border-radius:8px;background:rgba(16,21,26,.88);box-shadow:0 2px 9px #0008;pointer-events:auto}
 body.lyrics-reading #viewerFooter .footer-zoom .btn{width:42px;height:40px;min-height:40px}
-body.lyrics-reading .song{scroll-margin-top:0}
+body.lyrics-reading .list{--playlist-scale:.72}
+body.lyrics-reading .song{scroll-margin-top:0;min-height:32px}
+body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .title{font-size:15px;line-height:1.1}
 </style>
 </head>
 <body>
@@ -191,7 +193,7 @@ body.lyrics-reading .song{scroll-margin-top:0}
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.15 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.16 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -276,6 +278,8 @@ let draftText="";
 let draftFormats={bold:[],box:[],highlight:[]};
 let previewLyrics=false;
 try{const stored=Number(localStorage.getItem("ts_viewer_lyrics_size"));if(stored>=14&&stored<=48)lyricsFontSize=stored}catch(_){};
+let readingFontSize=lyricsFontSize;
+try{const stored=Number(localStorage.getItem("ts_viewer_reading_font_size"));if(stored>=14&&stored<=48)readingFontSize=stored}catch(_){};
 let expanded=new Set();
 let busy=false;
 let lastSignature="";
@@ -508,7 +512,7 @@ function updateFooterClearance(){
 }
 function applyLyricsFontSize(){
   const size=effectiveLyricsFontSize()+"px";
-  if($("inlineLyricsText"))$("inlineLyricsText").style.fontSize=size;
+  if($("inlineLyricsText"))$("inlineLyricsText").style.fontSize=readingFontSize+"px";
   $("lyricsInput").style.fontSize=size;
   $("lyricsPreview").style.fontSize=size;
 }
@@ -517,12 +521,36 @@ function updateLyricsSize(delta=0){
   applyLyricsFontSize();
   try{localStorage.setItem("ts_viewer_lyrics_size",String(lyricsFontSize))}catch(_){}
 }
+function updateZoomControls(){
+  const reading=$("list").classList.contains("lyrics-focused");
+  const minus=$("playlistZoomMinus"),plus=$("playlistZoomPlus");
+  minus.disabled=reading?readingFontSize<=14:playlistZoom<=-5;
+  plus.disabled=reading?readingFontSize>=48:playlistZoom>=2;
+  minus.setAttribute("aria-label",reading?"Réduire les paroles":"Réduire le zoom de la playlist");
+  plus.setAttribute("aria-label",reading?"Agrandir les paroles":"Agrandir le zoom de la playlist");
+}
 function applyPlaylistZoom(){
   document.documentElement.style.setProperty("--playlist-scale",String(playlistScale()));
-  $("playlistZoomMinus").disabled=playlistZoom<=-5;
-  $("playlistZoomPlus").disabled=playlistZoom>=2;
+  updateZoomControls();
   applyLyricsFontSize();
   updateFooterClearance();
+}
+function changeReadingZoom(delta){
+  const next=Math.max(14,Math.min(48,readingFontSize+delta*2));
+  if(next===readingFontSize)return;
+  const root=document.scrollingElement||document.documentElement;
+  const oldMax=Math.max(0,root.scrollHeight-root.clientHeight),oldTop=root.scrollTop;
+  const ratio=oldMax>0?Math.max(0,Math.min(1,oldTop/oldMax)):0;
+  readingFontSize=next;
+  try{localStorage.setItem("ts_viewer_reading_font_size",String(readingFontSize))}catch(_){}
+  if($("inlineLyricsText"))$("inlineLyricsText").style.fontSize=readingFontSize+"px";
+  updateZoomControls();
+  const max=Math.max(0,root.scrollHeight-root.clientHeight);
+  window.scrollTo(0,oldTop<=2?0:Math.round(max*ratio));
+}
+function changeContextZoom(delta){
+  if($("list").classList.contains("lyrics-focused"))changeReadingZoom(delta);
+  else changePlaylistZoom(delta);
 }
 function changePlaylistZoom(delta){
   const next=Math.max(-5,Math.min(2,playlistZoom+delta));
@@ -677,7 +705,7 @@ function renderRichLyrics(target,text,formats){
 function fillInlineText(text,notice,state){
   const {content,emptyMessage}=lyricsForDisplay(state);
   renderRichLyrics(text,content||emptyMessage,content?state.formats:null);
-  text.style.fontSize=effectiveLyricsFontSize()+"px";
+  text.style.fontSize=readingFontSize+"px";
   text.classList.toggle("is-empty",!content);
   notice.hidden=!state.hasLocal;
 }
@@ -729,6 +757,7 @@ function applyLyricsFocus(){
   const following=locked&&entry.nextId?renderedSongEntries.get(entry.nextId):null;
   list.classList.toggle("lyrics-focused",locked);
   document.body.classList.toggle("lyrics-reading",locked);
+  updateZoomControls();
   updateFooterClearance();
   for(const child of list.children){
     const visible=!locked||child===entry.row||child.id==="selectedSongDetails"||child===following?.row||child.dataset.songFor===entry.id;
@@ -895,6 +924,7 @@ function render(payload,cached=false){
     renderedSongEntries=new Map();lastSignature="";
     $("list").classList.remove("lyrics-focused");
     document.body.classList.remove("lyrics-reading");
+    updateZoomControls();
     updateFooterClearance();
     $("list").innerHTML='<div class="empty">'+(activePlaylist==="progress"?"La playlist EN COURS est vide ou indisponible.":activePlaylist==="fred"?"La playlist WITH FRED est indisponible.":"Aucune playlist publiée.")+'</div>';
     $("playlistName").textContent=activePlaylist==="progress"?"EN COURS":activePlaylist==="fred"?"WITH FRED":"Aucune playlist";
@@ -1014,6 +1044,7 @@ async function sync(){
       $("list").classList.remove("lyrics-focused");
       document.body.classList.remove("lyrics-reading");
       renderedSongEntries=new Map();lastSignature="";
+      updateZoomControls();
       updateFooterClearance();
       $("list").innerHTML='<div class="empty">Connexion Internet impossible.<br>'+String(e.message||e)+'</div>';
       $("status").textContent="Connexion impossible · serveur cloud inaccessible";
@@ -1052,8 +1083,8 @@ for(const [id,kind] of [["formatBold","bold"],["formatBox","box"],["formatHighli
 $("toggleLyricsPreview").onclick=()=>setLyricsPreview(!previewLyrics);
 $("lyricsSmaller").onclick=()=>updateLyricsSize(-2);
 $("lyricsLarger").onclick=()=>updateLyricsSize(2);
-$("playlistZoomMinus").onclick=()=>changePlaylistZoom(-1);
-$("playlistZoomPlus").onclick=()=>changePlaylistZoom(1);
+$("playlistZoomMinus").onclick=()=>changeContextZoom(-1);
+$("playlistZoomPlus").onclick=()=>changeContextZoom(1);
 applyPlaylistZoom();
 window.addEventListener("resize",updateFooterClearance);
 if(typeof ResizeObserver==="function")new ResizeObserver(updateFooterClearance).observe($("viewerFooter"));
