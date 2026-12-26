@@ -177,6 +177,28 @@ body.lyrics-reading #viewerFooter .footer-zoom .btn{width:42px;height:40px;min-h
 body.lyrics-reading .list{--playlist-scale:.72}
 body.lyrics-reading .song{scroll-margin-top:0;min-height:32px}
 body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .title{font-size:15px;line-height:1.1}
+/* Compact, single-line editor bar; stage fields remain directly editable. */
+.lyrics-header.editor-compact{gap:3px;padding:4px 5px;flex-wrap:nowrap;min-height:36px}
+.lyrics-header.editor-compact h2{flex:1 1 0;min-width:0;font-size:clamp(13px,3.8vw,20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}
+.lyrics-header.editor-compact .editor-mini{width:26px;min-width:26px;height:30px;min-height:30px;padding:0;flex:0 0 26px;font-size:17px;line-height:1}
+.lyrics-header.editor-compact .stage-number-input,.lyrics-header.editor-compact #stageTempoInput{width:28px;min-width:0;flex:0 0 28px;height:30px;padding:0;border:1px solid #59636b;border-radius:4px;background:#080b0e;color:#fff;text-align:center;font-size:14px;font-weight:900;font-variant-numeric:tabular-nums}
+.lyrics-header.editor-compact #stageRedInput{width:28px;flex-basis:28px;height:30px;font-size:14px;border-color:#ff9292;background:#c62828}
+.lyrics-header.editor-compact #stageTempoInput{width:36px;flex-basis:36px;background:#fff;color:#111}
+.lyrics-header.editor-compact .stage-number-input::placeholder{color:#aaa}
+.lyrics-header.editor-compact #stageRedInput::placeholder{color:#ffe1e1}
+.editor-instrument{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 25px;height:30px;border:1px solid #59636b;border-radius:4px;background:#15191e;overflow:hidden}
+.editor-instrument input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.editor-instrument span{font-size:17px;line-height:1;opacity:.35;pointer-events:none}
+.editor-instrument input:checked+span{opacity:1}
+.editor-instrument:has(input:checked){background:#3d371a;border-color:#f7d129}
+.editor-instrument input:focus-visible+span{outline:2px solid #f7d129;outline-offset:1px}
+#lyricsEditor{padding:5px 8px;gap:5px}
+.compact-format{gap:5px}
+.compact-format .btn{min-height:31px;height:31px;padding:0 8px;font-size:13px}
+.compact-format .format-bold,.compact-format .format-box,.compact-format .format-highlight{width:36px;padding:0;font-size:18px}
+.compact-edit-actions .btn{min-height:32px;font-size:12px}
+.song .stage-black-number[hidden]{display:none!important}
+.song.selected .stage-black-number{display:inline-flex;align-items:center;justify-content:center;min-width:max(18px,calc(24px * var(--playlist-scale)));height:max(18px,calc(24px * var(--playlist-scale)));padding:0 3px;background:#080b0e;color:#fff;border-radius:3px;font-size:calc(13px * var(--playlist-scale));font-weight:900;font-variant-numeric:tabular-nums;flex:none}
 </style>
 </head>
 <body>
@@ -193,7 +215,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.16 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.17 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -218,31 +240,30 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 </div>
 <dialog id="lyricsDialog" aria-labelledby="lyricsTitle">
   <div class="lyrics-shell">
-    <div class="lyrics-header">
+    <div class="lyrics-header editor-compact">
       <h2 id="lyricsTitle"></h2>
-      <button id="lyricsSmaller" class="btn dark" type="button" aria-label="Réduire le texte">A−</button>
-      <button id="lyricsLarger" class="btn dark" type="button" aria-label="Agrandir le texte">A+</button>
-      <button id="closeLyrics" class="btn yellow" type="button" aria-label="Fermer l'éditeur">✕</button>
+      <button id="lyricsSmaller" class="btn dark editor-mini" type="button" aria-label="Réduire le texte" title="Réduire le texte">−</button>
+      <button id="lyricsLarger" class="btn dark editor-mini" type="button" aria-label="Agrandir le texte" title="Agrandir le texte">+</button>
+      <button id="closeLyrics" class="btn yellow editor-mini" type="button" aria-label="Fermer l'éditeur">✕</button>
+      <input id="stageBlackInput" class="stage-number-input" type="text" inputmode="numeric" maxlength="2" placeholder="—" autocomplete="off" aria-label="Numéro noir" title="Numéro noir (00–99)">
+      <input id="stageRedInput" class="stage-number-input" type="text" inputmode="numeric" maxlength="2" placeholder="—" autocomplete="off" aria-label="Numéro rouge" title="Numéro rouge (00–99)">
+      <label class="editor-instrument" title="Guitare"><input id="stageGuitarInput" type="checkbox" aria-label="Guitare"><span aria-hidden="true">🎸</span></label>
+      <label class="editor-instrument" title="Clavier"><input id="stageKeyboardInput" type="checkbox" aria-label="Clavier"><span aria-hidden="true">🎹</span></label>
+      <input id="stageTempoInput" type="text" inputmode="numeric" maxlength="3" placeholder="—" autocomplete="off" aria-label="Tempo" title="Tempo modifiable">
     </div>
     <div id="lyricsEditor">
-      <div class="lyrics-edit-actions">
+      <div class="format-edit-row compact-format" aria-label="Mise en forme du texte sélectionné">
+        <button id="formatBold" class="btn dark format-bold" type="button" aria-pressed="false" aria-label="Gras" title="Gras">B</button>
+        <button id="formatBox" class="btn dark format-box" type="button" aria-pressed="false" aria-label="Encadrer" title="Encadrer">□</button>
+        <button id="formatHighlight" class="btn yellow format-highlight" type="button" aria-pressed="false" aria-label="Surligner" title="Surligner">▰</button>
+        <button id="toggleLyricsPreview" class="btn dark" type="button" aria-pressed="false">Aperçu</button>
+      </div>
+      <div class="lyrics-edit-actions compact-edit-actions">
         <button id="cancelLyricsEdit" class="btn dark" type="button">ANNULER</button>
         <button id="saveLyricsEdit" class="btn yellow" type="button">ENREGISTRER</button>
       </div>
       <p id="lyricsEditStatus" role="status">Enregistrement dans ce navigateur uniquement.</p>
       <button id="restoreLyrics" type="button" hidden>Revenir aux valeurs du Manager</button>
-      <div class="stage-edit-row" aria-label="Indications de scène">
-        <label class="stage-edit-choice"><input id="stageGuitarInput" type="checkbox">🎸 Guitare</label>
-        <label class="stage-edit-choice"><input id="stageKeyboardInput" type="checkbox">🎹 Clavier</label>
-        <label class="stage-red-label">N° rouge <input id="stageRedInput" type="text" inputmode="numeric" pattern="[0-9]{0,2}" maxlength="2" placeholder="—" autocomplete="off"></label>
-        <button id="clearStageRed" class="btn dark" type="button" aria-label="Retirer le numéro rouge" title="Retirer le numéro rouge">✕</button>
-      </div>
-      <div class="format-edit-row" aria-label="Mise en forme du texte sélectionné">
-        <button id="formatBold" class="btn dark format-bold" type="button" aria-pressed="false">Gras</button>
-        <button id="formatBox" class="btn dark format-box" type="button" aria-pressed="false">Encadré</button>
-        <button id="formatHighlight" class="btn yellow format-highlight" type="button" aria-pressed="false">Surligner</button>
-        <button id="toggleLyricsPreview" class="btn dark" type="button" aria-pressed="false">Aperçu</button>
-      </div>
       <div id="formatSample" hidden></div>
       <textarea id="lyricsInput" aria-label="Texte du morceau" spellcheck="false" autocapitalize="off"></textarea>
       <div id="lyricsPreview" hidden></div>
@@ -579,6 +600,7 @@ function keyForSong(song){
   try{return localLyricsKey(song,cleanCode(localStorage.getItem(KEY_CODE)||BOOTSTRAP_CODE))}catch(_){return null}
 }
 function selectedState(){return selections[activePlaylist]}
+function normalizeTempo(value){return String(value??"").replace(/[^0-9]/g,"").slice(0,3)}
 function normalizeStageNumber(value){
   const digits=String(value??"").replace(/[^0-9]/g,"").slice(0,2);
   return digits?digits.padStart(2,"0"):"";
@@ -650,16 +672,22 @@ function readLocalSongRecord(key){
     }
     if(typeof value.stageGuitar==="boolean")record.stageGuitar=value.stageGuitar;
     if(typeof value.stageKeyboard==="boolean")record.stageKeyboard=value.stageKeyboard;
+    if(typeof value.stageNum1==="string")record.stageNum1=normalizeStageNumber(value.stageNum1);
     if(typeof value.stageNum2==="string")record.stageNum2=normalizeStageNumber(value.stageNum2);
+    if(typeof value.bpm==="string")record.bpm=normalizeTempo(value.bpm);
     return record;
   }catch(_){return null}
 }
 function managerStage(song,payload){
   const id=String(song?.id??"").trim(),records=payload?.manager_backup?.songs;
   const backup=id&&Array.isArray(records)?records.find(item=>String(item?.id??"").trim()===id):null;
+  const normalizedTitle=String(song?.title||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim();
+  const knownMissingTempo=normalizedTitle.includes("DAME DE HAUTE SAVOIE")?"134":normalizedTitle.includes("SLEDGEHAMMER")?"96":"";
   return {stageGuitar:(song?.stageGuitar??backup?.stageGuitar)===true,
     stageKeyboard:(song?.stageKeyboard??backup?.stageKeyboard)===true,
-    stageNum2:normalizeStageNumber(song?.stageNum2??backup?.stageNum2)};
+    stageNum1:normalizeStageNumber(song?.stageNum1??backup?.stageNum1),
+    stageNum2:normalizeStageNumber(song?.stageNum2??backup?.stageNum2),
+    bpm:normalizeTempo(song?.bpm??backup?.bpm)||knownMissingTempo};
 }
 function songTextState(song,payload){
   const key=keyForSong(song),record=readLocalSongRecord(key),baseStage=managerStage(song,payload);
@@ -667,11 +695,13 @@ function songTextState(song,payload){
   const stage={
     stageGuitar:record?.stageGuitar??baseStage.stageGuitar,
     stageKeyboard:record?.stageKeyboard??baseStage.stageKeyboard,
-    stageNum2:record?.stageNum2??baseStage.stageNum2
+    stageNum1:record?.stageNum1??baseStage.stageNum1,
+    stageNum2:record?.stageNum2??baseStage.stageNum2,
+    bpm:record?.bpm??baseStage.bpm
   };
   return {key,song,payload,managerText:savedSongText(song,payload),localText,baseStage,stage,
     formats:normalizedFormats(record?.formats,localText?.length??0),
-    hasLocal:localText!==null||["stageGuitar","stageKeyboard","stageNum2"].some(k=>record&&Object.prototype.hasOwnProperty.call(record,k))};
+    hasLocal:localText!==null||["stageGuitar","stageKeyboard","stageNum1","stageNum2","bpm"].some(k=>record&&Object.prototype.hasOwnProperty.call(record,k))};
 }
 function lyricsForDisplay(state){
   const content=state.localText!==null?state.localText:state.managerText;
@@ -712,9 +742,14 @@ function fillInlineText(text,notice,state){
 function applyStageRow(entry,stage){
   entry.guitar.hidden=!stage.stageGuitar;
   entry.keyboard.hidden=!stage.stageKeyboard;
+  entry.blackNumber.hidden=!stage.stageNum1;
+  entry.blackNumber.textContent=stage.stageNum1;
+  entry.blackNumber.title=stage.stageNum1?"Numéro noir "+stage.stageNum1:"";
   entry.redNumber.hidden=!stage.stageNum2;
   entry.redNumber.textContent=stage.stageNum2;
   entry.redNumber.title=stage.stageNum2?"Numéro rouge "+stage.stageNum2:"";
+  entry.bpmNode.textContent=stage.bpm||"—";
+  entry.bpmNode.title=stage.bpm?"Tempo "+stage.bpm:"Tempo à renseigner";
 }
 function refreshSelectedInline(payload=currentPayload){
   const entry=renderedSongEntries.get(selectedState().id);
@@ -801,7 +836,8 @@ function lyricsEditStatus(message,error=false){
   $("lyricsEditStatus").classList.toggle("error",error);
 }
 function stageFromEditor(){
-  return {stageGuitar:$("stageGuitarInput").checked,stageKeyboard:$("stageKeyboardInput").checked,stageNum2:normalizeStageNumber($("stageRedInput").value)};
+  return {stageGuitar:$("stageGuitarInput").checked,stageKeyboard:$("stageKeyboardInput").checked,
+    stageNum1:normalizeStageNumber($("stageBlackInput").value),stageNum2:normalizeStageNumber($("stageRedInput").value),bpm:normalizeTempo($("stageTempoInput").value)};
 }
 function updateFormatButtons(){
   const input=$("lyricsInput"),a=input.selectionStart??0,b=input.selectionEnd??0;
@@ -849,13 +885,16 @@ function openSongEditor(song,payload){
   if(!lyricsState.key)return;
   editingLyrics=true;
   $("lyricsTitle").textContent=String(song?.title||"Texte").toUpperCase();
+  $("lyricsTitle").title=String(song?.title||"Texte");
   $("lyricsInput").value=lyricsState.localText!==null?lyricsState.localText:lyricsState.managerText;
   initialLyricsInput=$("lyricsInput").value;draftText=initialLyricsInput;
   draftFormats=normalizedFormats(lyricsState.formats,draftText.length);
   initialFormatEdit=JSON.stringify(draftFormats);
   $("stageGuitarInput").checked=lyricsState.stage.stageGuitar;
   $("stageKeyboardInput").checked=lyricsState.stage.stageKeyboard;
+  $("stageBlackInput").value=lyricsState.stage.stageNum1;
   $("stageRedInput").value=lyricsState.stage.stageNum2;
+  $("stageTempoInput").value=lyricsState.stage.bpm;
   initialStageEdit=JSON.stringify(stageFromEditor());
   $("restoreLyrics").hidden=!lyricsState.hasLocal;
   lyricsEditStatus("Enregistrement dans ce navigateur uniquement.");
@@ -889,7 +928,7 @@ function buildLocalSongRecord(state,content,formats,stage,initial){
       if(styled)record.formats=normalizedFormats(formats,content.length);
     }
   }
-  for(const key of ["stageGuitar","stageKeyboard","stageNum2"]){
+  for(const key of ["stageGuitar","stageKeyboard","stageNum1","stageNum2","bpm"]){
     if(stage[key]!==state.baseStage[key])record[key]=stage[key];
   }
   return record;
@@ -954,17 +993,6 @@ function render(payload,cached=false){
     const num=document.createElement("div"); num.className="num"; num.textContent=String(i+1).padStart(2,"0");
     const title=document.createElement("div"); title.className="title"; title.textContent=(s.title||"").toUpperCase();title.title=s.title||"";
     const bpm=document.createElement("span"); bpm.className="tempo";
-    // The Manager remains authoritative. Legacy cloud rows may have an empty
-    // tempo when a song was originally created without filling its BPM.
-    const normalizedTitle=(s.title||"").normalize("NFD")
-      .replace(/[\u0300-\u036f]/g,"").toUpperCase()
-      .replace(/[^A-Z0-9]+/g," ").trim();
-    const knownMissingTempo=
-      normalizedTitle.includes("DAME DE HAUTE SAVOIE") ? "134" :
-      normalizedTitle.includes("SLEDGEHAMMER") ? "96" : "";
-    const suppliedTempo=String(s.bpm??"").trim();
-    bpm.textContent=suppliedTempo || knownMissingTempo || "—";
-    if(bpm.textContent==="—")bpm.title="BPM à renseigner dans le Manager";
     row.append(num);
     const medley=Array.isArray(s.medleyItems)&&s.medleyItems.length>0 && /^med+d?ley\b/i.test(s.title||"");
     if(medley){
@@ -976,8 +1004,9 @@ function render(payload,cached=false){
     const meta=document.createElement("span");meta.className="song-meta";
     const guitar=makeStageIcon("🎸","Guitare");
     const keyboard=makeStageIcon("🎹","Clavier");
+    const blackNumber=document.createElement("span");blackNumber.className="stage-black-number selected-control";blackNumber.hidden=true;
     const redNumber=document.createElement("span");redNumber.className="stage-red-number selected-control";redNumber.hidden=true;
-    meta.append(guitar,keyboard,redNumber,bpm);
+    meta.append(guitar,keyboard,blackNumber,redNumber,bpm);
     info.append(title,meta);
     info.setAttribute("role","button");info.tabIndex=0;
     const isSelected=selectedState().id===id;
@@ -986,7 +1015,7 @@ function render(payload,cached=false){
     if(isSelected)info.setAttribute("aria-controls","selectedSongDetails");
     const nextIndex=i+1;
     const nextId=nextIndex<songs.length?String(songs[nextIndex].id||("song-"+nextIndex)):null;
-    const entry={id,song:s,payload,row,info,guitar,keyboard,redNumber,medley,nextId,nextTitle:nextId?songs[nextIndex].title:"",tempo:bpm.textContent};
+    const entry={id,song:s,payload,row,info,guitar,keyboard,blackNumber,redNumber,bpmNode:bpm,medley,nextId,nextTitle:nextId?songs[nextIndex].title:""};
     applyStageRow(entry,songTextState(s,payload).stage);
     renderedSongEntries.set(id,entry);
     info.addEventListener("keydown",event=>{
@@ -1070,9 +1099,11 @@ $("lyricsDialog").addEventListener("cancel",event=>{event.preventDefault();close
 $("cancelLyricsEdit").onclick=closeSongText;
 $("saveLyricsEdit").onclick=saveLyricsEdit;
 $("restoreLyrics").onclick=restoreManagerLyrics;
-$("stageRedInput").addEventListener("input",()=>{$("stageRedInput").value=$("stageRedInput").value.replace(/[^0-9]/g,"").slice(0,2)});
-$("stageRedInput").addEventListener("blur",()=>{$("stageRedInput").value=normalizeStageNumber($("stageRedInput").value)});
-$("clearStageRed").onclick=()=>{$("stageRedInput").value=""};
+for(const id of ["stageBlackInput","stageRedInput"]){
+  $(id).addEventListener("input",()=>{$(id).value=$(id).value.replace(/[^0-9]/g,"").slice(0,2)});
+  $(id).addEventListener("blur",()=>{$(id).value=normalizeStageNumber($(id).value)});
+}
+$("stageTempoInput").addEventListener("input",()=>{$("stageTempoInput").value=normalizeTempo($("stageTempoInput").value)});
 $("lyricsInput").addEventListener("input",syncDraftFormatting);
 $("lyricsInput").addEventListener("select",updateFormatButtons);
 $("lyricsInput").addEventListener("keyup",updateFormatButtons);
