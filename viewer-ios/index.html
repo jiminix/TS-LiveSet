@@ -121,7 +121,7 @@ button,input{font:inherit}
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer><div class="footer-playlist"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.09 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer><div class="footer-playlist"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.10 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -466,7 +466,7 @@ function buildSelectedDetails(entry){
   pencil.disabled=!keyForSong(entry.song);pencil.onclick=()=>openSongEditor(entry.song,currentPayload||entry.payload);
   const guitar=makeStageIcon("🎸","Guitare",entry.song.stageGuitar===true);
   const keyboard=makeStageIcon("🎹","Clavier",entry.song.stageKeyboard===true);
-  const tempo=document.createElement("span");tempo.className="stage-tempo";tempo.textContent="♩ "+entry.tempo+" BPM";tempo.title="Tempo";
+  const tempo=document.createElement("span");tempo.className="stage-tempo";tempo.textContent="♩ "+entry.tempo;tempo.title="Tempo";
   const toggle=document.createElement("button");toggle.type="button";toggle.className="btn dark collapse-song";
   const open=selectedState().open;
   toggle.textContent=open?"▴":"▾";toggle.setAttribute("aria-label",open?"Replier le texte":"Déplier le texte");
