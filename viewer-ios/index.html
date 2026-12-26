@@ -127,33 +127,14 @@ button,input{font:inherit}
 #clearStageRed{min-width:30px;min-height:32px;padding:0 6px}
 .format-edit-row .btn{min-height:36px;font-size:13px;flex:none}
 .format-edit-row .format-bold{font-weight:900}
-.format-edit-row .format-box{border:0}
 .format-edit-row .format-highlight{background:#f7d129;color:#111}
 .format-edit-row .btn[aria-pressed=true]{box-shadow:inset 0 0 0 2px #f7d129}
 .format-edit-row .btn:disabled{opacity:.45}
 #formatSample{white-space:pre-wrap;overflow-wrap:anywhere;max-height:88px;overflow:auto;padding:5px 8px;border-left:3px solid #f7d129;font:inherit;font-size:16px;flex:none}
-#lyricsPreview,#frameDrawingSurface{width:100%;flex:1;min-height:110px;overflow:auto;user-select:text;-webkit-user-select:text;white-space:pre-wrap;overflow-wrap:anywhere;background:#0d1115;border:1px solid #59636b;border-radius:8px;padding:12px;line-height:1.32}
-#lyricsPreview[hidden],#lyricsInput[hidden],#formatSample[hidden],#frameDrawingSurface[hidden],#frameDrawingControls[hidden],#frameDrawingControls [hidden],#frameSelectionRect[hidden]{display:none!important}
-#frameDrawingSurface{user-select:none;-webkit-user-select:none;touch-action:none;cursor:crosshair;overscroll-behavior:contain}
-#frameDrawingSurface.frame-scroll{touch-action:pan-y;cursor:auto}
-#frameDrawingSurface .lyric-box{cursor:pointer}
-#frameDrawingControls{display:flex;flex-wrap:wrap;align-items:center;gap:4px;flex:none}
-#frameDrawingControls .btn{min-height:28px;padding:2px 6px;font-size:12px}
-#frameDrawingControls .btn[aria-pressed=true]{background:#f7d129;color:#111}
-#formatBox.frame-mode-active{background:#f7d129;color:#111}
-#frameSelectionRect{position:fixed;z-index:35;pointer-events:none;border:2px dashed #f7d129;background:rgba(247,209,41,.16);border-radius:3px}
+#lyricsPreview{width:100%;flex:1;min-height:110px;overflow:auto;user-select:text;-webkit-user-select:text;white-space:pre-wrap;overflow-wrap:anywhere;background:#0d1115;border:1px solid #59636b;border-radius:8px;padding:12px;line-height:1.32}
+#lyricsPreview[hidden],#lyricsInput[hidden],#formatSample[hidden]{display:none!important}
 .lyric-bold{font-weight:900}
-.lyric-highlight{background:#f7d129;color:#111;border-radius:2px}
-.lyric-box{display:inline-block;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;vertical-align:baseline;border:1.5px solid #f7d129;border-radius:3px;padding:1px 5px}
-.lyric-box.box-aligned{display:block;width:fit-content;max-width:100%}
-.lyric-box.box-align-left{margin-left:0;margin-right:auto}
-.lyric-box.box-align-center{margin-left:auto;margin-right:auto}
-.lyric-box.box-align-right{margin-left:auto;margin-right:0}
-#boxAlignControls{display:flex;align-items:center;gap:4px;flex:none}
-#boxAlignControls[hidden]{display:none!important}
-#boxAlignControls .btn{min-height:28px;padding:2px 9px;font-size:12px}
-#boxAlignControls .btn[aria-pressed=true]{background:#f7d129;color:#111;box-shadow:none}
-
+.lyric-highlight{background:#f7d129;color:#111;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #lyricsInput{display:block;width:100%;flex:1;min-height:110px;resize:none;background:#0d1115;color:#fff;border:1px solid #59636b;border-radius:8px;padding:12px;font:inherit;font-size:24px;line-height:1.32}
 #lyricsInput:focus{outline:2px solid #f7d129;outline-offset:0}
 .lyrics-edit-actions{display:flex;gap:8px;flex-wrap:wrap;flex:none}
@@ -212,28 +193,24 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 .acoustic-guitar-icon{display:inline-block;width:1.16em;height:1.16em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20transform%3D%22rotate(32%2012%2012)%22%3E%3Cpath%20d%3D%22M10%2010C7%209%206%2012%208.5%2014.5C4%2016%205%2022%2012%2022S20%2016%2015.5%2014.5C18%2012%2017%209%2014%2010Z%22%20fill%3D%22%23e1a351%22%20stroke%3D%22%2357361d%22%20stroke-width%3D%221%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%222.5%22%20width%3D%222%22%20height%3D%2213%22%20rx%3D%22.7%22%20fill%3D%22%23996332%22%20stroke%3D%22%2357361d%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M10.5%201h3v3h-3z%22%20fill%3D%22%23bc8148%22%20stroke%3D%22%2357361d%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2215.3%22%20r%3D%222.1%22%20fill%3D%22%23372518%22%2F%3E%3Cpath%20d%3D%22M10%2018.8h4%22%20stroke%3D%22%2357361d%22%20stroke-width%3D%221.3%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;flex:none}
 #selectionToolbar{position:fixed;z-index:40;display:flex;width:max-content;max-width:calc(100vw - 12px);padding:4px;gap:4px;background:#202830;border:1px solid #68747e;border-radius:9px;box-shadow:0 3px 14px #0009;visibility:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #selectionToolbar[hidden],#selectionToolbar [hidden]{display:none!important}
-#frameRemoveMenu{position:fixed;z-index:41;display:flex;align-items:center;gap:4px;width:max-content;max-width:calc(100vw - 12px);padding:4px;background:#202830;border:1px solid #68747e;border-radius:9px;box-shadow:0 3px 14px #0009;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-#frameRemoveMenu[hidden]{display:none!important}
-#frameRemoveMenu .btn{min-height:40px;padding:0 10px;font-size:13px;white-space:nowrap}
-#lyricsPreview .lyric-box,#formatSample .lyric-box{cursor:context-menu}
 #selectionToolbar .selection-actions{display:flex;align-items:center;gap:4px}
 #selectionToolbar .btn{min-width:40px;height:40px;padding:0 8px;font-size:14px}
 #selectionToolbar .float-format{width:42px;font-size:20px;padding:0}
 #selectionToolbar .float-bold{font-weight:900}
 #selectionToolbar .btn[aria-pressed=true]{box-shadow:inset 0 0 0 2px #f7d129}
 #selectionToolbar .btn.yellow[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff}
-#selectionToolbar #floatCancelAlign{min-width:32px;padding:0 4px}
 @media(max-width:320px){#selectionToolbar .selection-actions{gap:2px}#selectionToolbar .btn{padding:0 5px}}
 .lyrics-text-frame{display:flex;flex-direction:column;flex:1;min-width:0;min-height:145px;gap:0;overflow:hidden;border:1px solid #59636b;border-radius:8px;background:#0d1115}
 .lyrics-text-frame>.compact-format{gap:3px;flex-wrap:nowrap;padding:1px 3px 0;background:#202830;border-bottom:1px solid #59636b}
-.lyrics-text-frame>#lyricsInput,.lyrics-text-frame>#lyricsPreview,.lyrics-text-frame>#frameDrawingSurface{border:0;border-radius:0;margin:0}
+.lyrics-text-frame>#lyricsInput,.lyrics-text-frame>#lyricsPreview{border:0;border-radius:0;margin:0}
 .lyrics-text-frame>#lyricsInput:focus{outline:none;box-shadow:inset 0 0 0 2px #f7d129}
 .compact-format .btn{min-height:31px;height:31px;padding:0 6px;font-size:12px}
-.compact-format .editor-mini,.compact-format .format-bold,.compact-format .format-box,.compact-format .format-highlight{width:28px;min-width:0;padding:0;font-size:17px}
+.compact-format .editor-mini,.compact-format .format-bold,.compact-format .format-highlight{width:28px;min-width:0;padding:0;font-size:17px}
 .compact-format #undoLyricsEdit{margin-left:auto;width:auto;min-width:52px;padding:0 6px;font-size:12px;white-space:nowrap}
 .compact-format #undoLyricsEdit:disabled{opacity:.42;cursor:default}
 .compact-format #saveLyricsEdit{font-size:16px}
-@media(max-width:320px){.lyrics-text-frame>.compact-format{gap:2px;padding:1px 1px 0}.compact-format .editor-mini,.compact-format .format-bold,.compact-format .format-box,.compact-format .format-highlight{width:26px}.compact-format #toggleLyricsPreview{padding:0 4px}}
+.compact-format #formatHighlight[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff}
+@media(max-width:320px){.lyrics-text-frame>.compact-format{gap:2px;padding:1px 1px 0}.compact-format .editor-mini,.compact-format .format-bold,.compact-format .format-highlight{width:26px}.compact-format #toggleLyricsPreview{padding:0 4px}}
 .song .stage-black-number[hidden]{display:none!important}
 .song.selected .stage-black-number{display:inline-flex;align-items:center;justify-content:center;min-width:max(18px,calc(24px * var(--playlist-scale)));height:max(18px,calc(24px * var(--playlist-scale)));padding:0 3px;background:#080b0e;color:#fff;border-radius:3px;font-size:calc(13px * var(--playlist-scale));font-weight:900;font-variant-numeric:tabular-nums;flex:none}
 </style>
@@ -252,7 +229,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.24 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.25 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -288,20 +265,6 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
       <input id="stageTempoInput" type="text" inputmode="numeric" maxlength="3" placeholder="—" autocomplete="off" aria-label="Tempo" title="Tempo modifiable">
     </div>
     <div id="lyricsEditor">
-      <div id="boxAlignControls" role="group" aria-label="Alignement de l'encadré" hidden>
-        <button id="boxAlignLeft" class="btn dark" type="button" aria-pressed="false" title="Aligner l'encadré à gauche">Gauche</button>
-        <button id="boxAlignCenter" class="btn dark" type="button" aria-pressed="false" title="Centrer l'encadré">Centre</button>
-        <button id="boxAlignRight" class="btn dark" type="button" aria-pressed="false" title="Aligner l'encadré à droite">Droite</button>
-      </div>
-      <div id="frameDrawingControls" role="group" aria-label="Mode cadre" hidden>
-        <button id="drawAlignLeft" class="btn dark" type="button" aria-pressed="true">Gauche</button>
-        <button id="drawAlignCenter" class="btn dark" type="button" aria-pressed="false">Centre</button>
-        <button id="drawAlignRight" class="btn dark" type="button" aria-pressed="false">Droite</button>
-        <button id="frameScrollBtn" class="btn dark" type="button" aria-pressed="false" title="Défiler dans le texte">Défiler</button>
-        <button id="frameRemoveSelection" class="btn dark" type="button" hidden>Retirer</button>
-        <button id="frameClearSelection" class="btn dark" type="button" aria-label="Annuler la sélection" title="Annuler la sélection" hidden>✕</button>
-        <button id="frameExitBtn" class="btn dark" type="button" title="Revenir à la saisie du texte">Texte</button>
-      </div>
       <p id="lyricsEditStatus" role="status" hidden></p>
       <div id="formatSample" hidden></div>
       <div class="lyrics-text-frame">
@@ -309,36 +272,21 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
           <button id="lyricsSmaller" class="btn dark editor-mini" type="button" aria-label="Réduire le texte" title="Réduire le texte">−</button>
           <button id="lyricsLarger" class="btn dark editor-mini" type="button" aria-label="Agrandir le texte" title="Agrandir le texte">+</button>
           <button id="formatBold" class="btn dark format-bold" type="button" aria-pressed="false" aria-label="Gras" title="Gras">B</button>
-          <button id="formatBox" class="btn dark format-box" type="button" aria-pressed="false" aria-label="Encadrer" title="Encadrer">□</button>
-          <button id="formatHighlight" class="btn yellow format-highlight" type="button" aria-pressed="false" aria-label="Surligner" title="Surligner"></button>
+          <button id="formatHighlight" class="btn yellow format-highlight" type="button" aria-pressed="false" aria-label="Surligner le fond" title="Surligner le fond"></button>
           <button id="toggleLyricsPreview" class="btn dark" type="button" aria-pressed="false">Aperçu</button>
           <button id="undoLyricsEdit" class="btn dark" type="button" aria-label="Annuler la dernière action (Undo)" title="Annuler la dernière action" disabled>↶ Undo</button>
           <button id="saveLyricsEdit" class="btn yellow editor-mini" type="button" aria-label="Enregistrer (Save)" title="Save">💾</button>
         </div>
         <textarea id="lyricsInput" aria-label="Texte du morceau" spellcheck="false" autocapitalize="off"></textarea>
         <div id="lyricsPreview" hidden></div>
-        <div id="frameDrawingSurface" aria-label="Texte avec les cadres visibles" hidden></div>
       </div>
     </div>
   </div>
   <div id="selectionToolbar" role="toolbar" aria-label="Mise en forme de la sélection" hidden>
-    <div id="selectionFormatActions" class="selection-actions">
+    <div class="selection-actions">
       <button id="floatBold" class="btn dark float-format float-bold" type="button" aria-label="Gras" aria-pressed="false" title="Gras">B</button>
-      <button id="floatBox" class="btn dark float-format" type="button" aria-label="Encadrer et choisir l'alignement" aria-pressed="false" title="Encadrer">□</button>
-      <button id="floatHighlight" class="btn yellow float-format" type="button" aria-label="Surligner" aria-pressed="false" title="Surligner"></button>
+      <button id="floatHighlight" class="btn yellow float-format" type="button" aria-label="Surligner le fond" aria-pressed="false" title="Surligner le fond"></button>
     </div>
-    <div id="selectionAlignActions" class="selection-actions" role="group" aria-label="Aligner le cadre" hidden>
-      <button id="floatAlignLeft" class="btn dark" type="button" aria-pressed="false">Gauche</button>
-      <button id="floatAlignCenter" class="btn dark" type="button" aria-pressed="false">Centre</button>
-      <button id="floatAlignRight" class="btn dark" type="button" aria-pressed="false">Droite</button>
-      <button id="floatRemoveBox" class="btn dark" type="button" title="Retirer le cadre" aria-label="Retirer le cadre" hidden>□−</button>
-      <button id="floatCancelAlign" class="btn dark" type="button" title="Retour" aria-label="Retour">✕</button>
-    </div>
-  </div>
-  <div id="frameSelectionRect" aria-hidden="true" hidden></div>
-  <div id="frameRemoveMenu" role="toolbar" aria-label="Actions sur le cadre" hidden>
-    <button id="removeWholeFrame" class="btn dark" type="button" aria-label="Retirer le cadre sans supprimer le texte">Retirer le cadre</button>
-    <button id="cancelFrameRemoval" class="btn dark" type="button" title="Annuler" aria-label="Annuler">✕</button>
   </div>
 </dialog>
 <script src="https://www.youtube.com/iframe_api" async></script>
@@ -367,12 +315,10 @@ let initialLyricsInput="";
 let initialStageEdit=null;
 let initialFormatEdit="";
 let draftText="";
-let draftFormats={bold:[],box:[],highlight:[],boxAlign:[]};
+let draftFormats={bold:[],highlight:[]};
 let previewLyrics=false;
 let draftUndoHistory=[],lastDraftSnapshot=null;
-let floatingSelection=null,floatingMode="format",floatingPress=null,floatingFrame=0,floatPressTimer=0;
-let frameHold=null,frameRemoval=null;
-let frameMode=false,framePending=null,frameDrag=null,frameScrollMode=false,frameAlignment="left";
+let floatingSelection=null,floatingPress=null,floatingFrame=0,floatPressTimer=0;
 try{const stored=Number(localStorage.getItem("ts_viewer_lyrics_size"));if(stored>=14&&stored<=48)lyricsFontSize=stored}catch(_){};
 let readingFontSize=lyricsFontSize;
 try{const stored=Number(localStorage.getItem("ts_viewer_reading_font_size"));if(stored>=14&&stored<=48)readingFontSize=stored}catch(_){};
@@ -611,13 +557,10 @@ function applyLyricsFontSize(){
   if($("inlineLyricsText"))$("inlineLyricsText").style.fontSize=readingFontSize+"px";
   $("lyricsInput").style.fontSize=size;
   $("lyricsPreview").style.fontSize=size;
-  $("frameDrawingSurface").style.fontSize=size;
 }
 function updateLyricsSize(delta=0){
   lyricsFontSize=Math.max(14,Math.min(48,lyricsFontSize+delta));
   applyLyricsFontSize();
-  closeFrameRemoval();
-  if(frameMode){frameDrag=null;positionFrameSelection();}
   scheduleFloatingPosition();
   try{localStorage.setItem("ts_viewer_lyrics_size",String(lyricsFontSize))}catch(_){}
 }
@@ -684,7 +627,7 @@ function normalizeStageNumber(value){
   const digits=String(value??"").replace(/[^0-9]/g,"").slice(0,2);
   return digits?digits.padStart(2,"0"):"";
 }
-const FORMAT_KINDS=["bold","box","highlight"];
+const FORMAT_KINDS=["bold","highlight"];
 function normalizeRanges(ranges,length){
   if(!Array.isArray(ranges)||length<=0)return [];
   const sorted=ranges.slice(0,3000).flatMap(r=>{
@@ -700,50 +643,19 @@ function normalizeRanges(ranges,length){
   }
   return out;
 }
-const BOX_ALIGNMENTS=["left","center","right"];
-function normalizeBoxAlign(value,boxes,length){
-  if(!Array.isArray(value)||!boxes.length)return [];
-  const ranges=value.slice(0,3000).flatMap(r=>{
-    if(!Array.isArray(r)||!Number.isInteger(r[0])||!Number.isInteger(r[1])||!BOX_ALIGNMENTS.includes(r[2]))return [];
-    const a=Math.max(0,Math.min(length,r[0])),b=Math.max(0,Math.min(length,r[1]));
-    return b>a?[[a,b,r[2]]]:[];
-  }).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
-  // Use the alignment of the greatest overlapping old range when a frame is
-  // expanded, split, or merged; keep unaligned legacy frames inline.
-  return boxes.flatMap(([a,b])=>{
-    let best=0,alignment=null;
-    for(const [s,e,value] of ranges){
-      if(s>=b)break;
-      const overlap=Math.min(b,e)-Math.max(a,s);
-      if(overlap>best){best=overlap;alignment=value;}
-    }
-    return alignment?[[a,b,alignment]]:[];
-  });
-}
 function normalizedFormats(value,length){
-  const formats=Object.fromEntries(FORMAT_KINDS.map(kind=>[kind,normalizeRanges(value?.[kind],length)]));
-  formats.boxAlign=normalizeBoxAlign(value?.boxAlign,formats.box,length);
-  return formats;
-}
-function boxesForSelection(boxes,a,b){
-  if(a===b){
-    const box=boxes.find(([s,e])=>s<=a&&a<e)||boxes.find(([,e])=>e===a);
-    return box?[box]:[];
-  }
-  return boxes.filter(([s,e])=>e>a&&s<b);
-}
-function setBoxAlignment(formats,boxes,alignment,length){
-  const ids=new Set(boxes.map(([a,b])=>a+":"+b));
-  return normalizeBoxAlign([
-    ...formats.boxAlign.filter(([a,b])=>!ids.has(a+":"+b)),
-    ...boxes.map(([a,b])=>[a,b,alignment])
-  ],formats.box,length);
+  // Legacy framed passages become ordinary yellow highlights on read.
+  // Never alter the underlying text or bold ranges.
+  const bold=normalizeRanges(value?.bold,length);
+  const highlight=normalizeRanges([
+    ...normalizeRanges(value?.highlight,length),
+    ...normalizeRanges(value?.box,length)
+  ],length);
+  return {bold,highlight};
 }
 function croppedFormats(formats,a,b){
-  const crop=ranges=>ranges.flatMap(([s,e,...rest])=>e>a&&s<b?[[Math.max(a,s)-a,Math.min(b,e)-a,...rest]]:[]);
-  const result=Object.fromEntries(FORMAT_KINDS.map(k=>[k,crop(formats[k])]));
-  result.boxAlign=crop(formats.boxAlign||[]);
-  return normalizedFormats(result,b-a);
+  const crop=ranges=>ranges.flatMap(([s,e])=>e>a&&s<b?[[Math.max(a,s)-a,Math.min(b,e)-a]]:[]);
+  return normalizedFormats(Object.fromEntries(FORMAT_KINDS.map(k=>[k,crop(formats[k])])),b-a);
 }
 function hasFormatting(formats){return FORMAT_KINDS.some(kind=>formats?.[kind]?.length)}
 function coveredRange(ranges,start,end){return start<end&&ranges.some(([a,b])=>a<=start&&b>=end)}
@@ -778,7 +690,6 @@ function adjustFormatsForText(oldText,newText,formats){
   };
   const existing=normalizedFormats(formats,oldText.length),result={};
   for(const kind of FORMAT_KINDS)result[kind]=shiftRanges(existing[kind]);
-  result.boxAlign=shiftRanges(existing.boxAlign);
   return normalizedFormats(result,newText.length);
 }
 function readLocalSongRecord(key){
@@ -843,26 +754,14 @@ function renderRichLyrics(target,text,formats){
   for(const kind of FORMAT_KINDS)for(const [a,b] of normalized[kind]){breaks.add(a);breaks.add(b)}
   const positions=[...breaks].sort((a,b)=>a-b);
   const fragment=document.createDocumentFragment();
-  let activeBox=null;
-  const boxAlignByStart=new Map(normalized.boxAlign.map(([a,,alignment])=>[a,alignment]));
-  const boxEndByStart=new Map(normalized.box);
   for(let i=0;i<positions.length-1;i++){
     const a=positions[i],b=positions[i+1];
     if(a===b)continue;
-    const boxed=coveredRange(normalized.box,a,b),bold=coveredRange(normalized.bold,a,b),highlight=coveredRange(normalized.highlight,a,b);
-    if(boxed&&!activeBox){
-      activeBox=document.createElement("span");
-      const alignment=boxAlignByStart.get(a);
-      activeBox.className="lyric-box"+(alignment?" box-aligned box-align-"+alignment:"");
-      activeBox.dataset.boxStart=String(a);activeBox.dataset.boxEnd=String(boxEndByStart.get(a));
-      fragment.append(activeBox);
-    }
-    if(!boxed)activeBox=null;
-    const parent=activeBox||fragment;
+    const bold=coveredRange(normalized.bold,a,b),highlight=coveredRange(normalized.highlight,a,b);
     if(bold||highlight){
       const span=document.createElement("span");span.className=[bold?"lyric-bold":"",highlight?"lyric-highlight":""].filter(Boolean).join(" ");
-      span.textContent=text.slice(a,b);parent.append(span);
-    }else parent.append(document.createTextNode(text.slice(a,b)));
+      span.textContent=text.slice(a,b);fragment.append(span);
+    }else fragment.append(document.createTextNode(text.slice(a,b)));
   }
   target.replaceChildren(fragment);
 }
@@ -1001,7 +900,6 @@ function recordDraftUndo(){
 }
 function undoLyricsEdit(){
   if(!editingLyrics)return;
-  closeFrameRemoval();
   syncDraftFormatting();
   const previous=draftUndoHistory.pop();
   if(!previous)return;
@@ -1009,27 +907,24 @@ function undoLyricsEdit(){
   draftText=state.text;draftFormats=normalizedFormats(state.formats,draftText.length);
   input.value=draftText;
   setEditorStage(state.stage);
-  if(!previewLyrics&&!frameMode){input.focus({preventScroll:true});input.setSelectionRange(previous.start,previous.end);}
-  if(frameMode){clearFrameSelection();renderFrameDrawing();}
+  if(!previewLyrics){input.focus({preventScroll:true});input.setSelectionRange(previous.start,previous.end);}
   if(previewLyrics){
     renderRichLyrics($("lyricsPreview"),draftText||"Texte vide",draftText?draftFormats:null);
     if(previous.source==="preview"&&previous.start<previous.end&&previous.end<=draftText.length){
       restorePreviewSelection({start:previous.start,end:previous.end,value:draftText,source:"preview"});
     }
   }
-  floatingMode="format";
   $("formatSample").hidden=true;
   lastDraftSnapshot=draftSnapshot();
   $("undoLyricsEdit").disabled=!draftUndoHistory.length;
   lyricsEditStatus("Dernière action annulée.");
   updateFormatButtons();
 }
-const FLOAT_FORMAT_BUTTONS=[["floatBold","bold"],["floatBox","box"],["floatHighlight","highlight"]];
-const FLOAT_ALIGN_BUTTONS=[["floatAlignLeft","left"],["floatAlignCenter","center"],["floatAlignRight","right"]];
+const FLOAT_FORMAT_BUTTONS=[["floatBold","bold"],["floatHighlight","highlight"]];
 function clearFloatingSelection(){
   const toolbar=$("selectionToolbar");
   toolbar.hidden=true;toolbar.style.visibility="hidden";
-  floatingSelection=null;floatingMode="format";floatingPress=null;
+  floatingSelection=null;floatingPress=null;
   if(floatingFrame){cancelAnimationFrame(floatingFrame);floatingFrame=0;}
   if(floatPressTimer){clearTimeout(floatPressTimer);floatPressTimer=0;}
 }
@@ -1132,7 +1027,6 @@ function scheduleFloatingPosition(){
   if(!floatingFrame&&editingLyrics&&floatingSelection)floatingFrame=requestAnimationFrame(positionFloatingSelection);
 }
 function refreshFloatingSelection(){
-  if(frameRemoval||frameMode){clearFloatingSelection();return;}
   const toolbar=$("selectionToolbar"),input=$("lyricsInput"),active=document.activeElement;
   if(!editingLyrics){clearFloatingSelection();return;}
   if(floatingPress){scheduleFloatingPosition();return;}
@@ -1144,16 +1038,8 @@ function refreshFloatingSelection(){
   }
   if(!selection){clearFloatingSelection();return;}
   const a=selection.start,b=selection.end;
-  if(!floatingSelection||floatingSelection.start!==a||floatingSelection.end!==b||floatingSelection.value!==selection.value||floatingSelection.source!==selection.source)floatingMode="format";
   floatingSelection=selection;
-  const align=floatingMode==="align";
-  $("selectionFormatActions").hidden=align;
-  $("selectionAlignActions").hidden=!align;
-  const isBoxed=coveredRange(draftFormats.box,a,b);
-  $("floatRemoveBox").hidden=!isBoxed;
-  const boxes=boxesForSelection(draftFormats.box,a,b),alignByStart=new Map((draftFormats.boxAlign||[]).map(([s,,v])=>[s,v]));
   for(const [id,kind] of FLOAT_FORMAT_BUTTONS)$(id).setAttribute("aria-pressed",String(coveredRange(draftFormats[kind],a,b)));
-  for(const [id,value] of FLOAT_ALIGN_BUTTONS)$(id).setAttribute("aria-pressed",String(isBoxed&&boxes.length>0&&boxes.every(([s])=>alignByStart.get(s)===value)));
   toolbar.hidden=false;
   scheduleFloatingPosition();
 }
@@ -1168,346 +1054,40 @@ function restoreFloatingSelection(selection){
   floatingSelection=selection;
   return true;
 }
-function showFloatingBoxChoices(selection=null){
-  if(selection&&!restoreFloatingSelection(selection))return;
-  const input=$("lyricsInput");
-  if(!editingLyrics)return;
-  if(!previewLyrics){
-    if(input.selectionStart===input.selectionEnd){lyricsEditStatus("Sélectionne d'abord le passage de texte à encadrer.");return;}
-    input.focus({preventScroll:true});
-  }
-  refreshFloatingSelection();
-  if(!floatingSelection)return;
-  floatingMode="align";refreshFloatingSelection();
-}
-function applyFloatingFormat(action,selection){
-  if(!editingLyrics||!selection||!restoreFloatingSelection(selection))return;
-  if(!BOX_ALIGNMENTS.includes(action)&&!["bold","highlight","removeBox"].includes(action))return;
+function applyFloatingFormat(kind,selection){
+  if(!editingLyrics||!selection||!FORMAT_KINDS.includes(kind)||!restoreFloatingSelection(selection))return;
   syncDraftFormatting();
   const a=selection.start,b=selection.end;
   if(a===b||selection.value!==draftText)return;
-  let sampleStart=a,sampleEnd=b,message="";
-  if(BOX_ALIGNMENTS.includes(action)){
-    // Create or align in one transaction, so one Undo restores the previous state.
-    if(!coveredRange(draftFormats.box,a,b)){
-      draftFormats.box=normalizeRanges([...draftFormats.box,[a,b]],draftText.length);
-      draftFormats=normalizedFormats(draftFormats,draftText.length);
-    }
-    const boxes=boxesForSelection(draftFormats.box,a,b);
-    draftFormats.boxAlign=setBoxAlignment(draftFormats,boxes,action,draftText.length);
-    sampleStart=boxes[0][0];sampleEnd=boxes[boxes.length-1][1];
-    message="Encadré aligné "+({left:"à gauche",center:"au centre",right:"à droite"}[action])+".";
-  }else{
-    const kind=action==="removeBox"?"box":action,wasApplied=coveredRange(draftFormats[kind],a,b);
-    if(action==="removeBox"&&!wasApplied)return;
-    draftFormats[kind]=toggleFormatRange(draftFormats[kind],a,b,draftText.length);
-    draftFormats=normalizedFormats(draftFormats,draftText.length);
-    message=({bold:"Gras",box:"Encadré",highlight:"Surlignage"}[kind])+(wasApplied?" retiré.":" appliqué.");
-  }
+  const wasApplied=coveredRange(draftFormats[kind],a,b);
+  draftFormats[kind]=toggleFormatRange(draftFormats[kind],a,b,draftText.length);
   recordDraftUndo();
   if(previewLyrics){
     renderRichLyrics($("lyricsPreview"),draftText,draftFormats);
     $("formatSample").hidden=true;
-  }else showFormatSample(sampleStart,sampleEnd);
-  lyricsEditStatus(message);
-  floatingMode="format";
+  }else showFormatSample(a,b);
+  lyricsEditStatus(({bold:"Gras",highlight:"Surlignage"}[kind])+(wasApplied?" retiré.":" appliqué."));
   restoreFloatingSelection(selection);updateFormatButtons();
 }
 function floatingAction(action){
   const selection=floatingPress||floatingSelection;
   floatingPress=null;if(floatPressTimer){clearTimeout(floatPressTimer);floatPressTimer=0;}
-  if(!restoreFloatingSelection(selection)){clearFloatingSelection();return;}
-  if(action==="box")showFloatingBoxChoices(selection);
-  else if(action==="cancel"){floatingMode="format";refreshFloatingSelection();}
-  else applyFloatingFormat(action,selection);
-}
-const DRAW_ALIGN_BUTTONS=[["drawAlignLeft","left"],["drawAlignCenter","center"],["drawAlignRight","right"]];
-function drawBounds(x1,y1,x2,y2,field,padding=3){
-  const left=Math.max(field.left,Math.min(x1,x2)-padding),right=Math.min(field.right,Math.max(x1,x2)+padding);
-  const top=Math.max(field.top,Math.min(y1,y2)-padding),bottom=Math.min(field.bottom,Math.max(y1,y2)+padding);
-  return right>left&&bottom>top?{left,right,top,bottom}:null;
-}
-function rectIntersects(rect,area){
-  return rect.right>area.left&&rect.left<area.right&&rect.bottom>area.top&&rect.top<area.bottom&&rect.right>rect.left;
-}
-function rectangleTextOffsets(root,area){
-  if(!area)return null;
-  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),range=document.createRange();
-  let offset=0,first=Infinity,last=-1,node;
-  while((node=walker.nextNode())){
-    const base=offset,length=node.length;offset+=length;
-    if(!length)continue;
-    // Inspect whole text runs first; only subdivide runs that intersect
-    // the rectangle, not every character in a long song.
-    const visit=(a,b)=>{
-      range.setStart(node,a);range.setEnd(node,b);
-      const rects=Array.from(range.getClientRects()).filter(r=>r.right>r.left&&r.bottom>r.top);
-      if(!rects.some(r=>rectIntersects(r,area)))return;
-      if(b-a===1||rects.every(r=>r.left>=area.left&&r.right<=area.right&&r.top>=area.top&&r.bottom<=area.bottom)){
-        first=Math.min(first,base+a);last=Math.max(last,base+b);return;
-      }
-      const m=Math.floor((a+b)/2);visit(a,m);visit(m,b);
-    };
-    visit(0,length);
-  }
-  if(!Number.isFinite(first)||last<=first)return null;
-  const text=root.textContent;
-  // Line breaks have no visible glyph; exclude any at the outer edges.
-  while(first<last&&/[\r\n]/.test(text[first]))first++;
-  while(last>first&&/[\r\n]/.test(text[last-1]))last--;
-  // Do not split UTF-16 surrogate pairs at the selection boundaries.
-  if(first>0&&text.charCodeAt(first)>=0xdc00&&text.charCodeAt(first)<=0xdfff)first--;
-  if(last<text.length&&text.charCodeAt(last)>=0xdc00&&text.charCodeAt(last)<=0xdfff)last++;
-  return text.slice(first,last).trim()?{start:first,end:last}:null;
-}
-function frameRange(start,end){
-  const root=$("frameDrawingSurface"),walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-  let offset=0,a=null,b=null,node;
-  while((node=walker.nextNode())){
-    const next=offset+node.length;
-    if(!a&&start>=offset&&start<next)a=[node,start-offset];
-    if(!b&&end>offset&&end<=next)b=[node,end-offset];
-    if(a&&b)break;
-    offset=next;
-  }
-  if(!a||!b)return null;
-  const range=document.createRange();range.setStart(...a);range.setEnd(...b);return range;
-}
-function paintFrameSelection(rect){
-  const overlay=$("frameSelectionRect");
-  if(!rect||!frameMode){overlay.hidden=true;return;}
-  overlay.hidden=false;
-  Object.assign(overlay.style,{left:rect.left+"px",top:rect.top+"px",width:Math.max(1,rect.right-rect.left)+"px",height:Math.max(1,rect.bottom-rect.top)+"px"});
-}
-function frameVisibleBounds(){
-  const field=$("frameDrawingSurface").getBoundingClientRect(),vp=floatingViewport();
-  return {left:Math.max(field.left,vp.left),right:Math.min(field.right,vp.right),top:Math.max(field.top,vp.top),bottom:Math.min(field.bottom,vp.bottom)};
-}
-function positionFrameSelection(){
-  if(!frameMode||!framePending||frameDrag){if(!frameDrag)paintFrameSelection(null);return;}
-  const range=frameRange(framePending.start,framePending.end),field=frameVisibleBounds();
-  const rects=range?Array.from(range.getClientRects()).filter(r=>rectIntersects(r,field)):[];
-  if(!rects.length){paintFrameSelection(null);return;}
-  paintFrameSelection({
-    left:Math.max(field.left,Math.min(...rects.map(r=>r.left))-3),right:Math.min(field.right,Math.max(...rects.map(r=>r.right))+3),
-    top:Math.max(field.top,Math.min(...rects.map(r=>r.top))-3),bottom:Math.min(field.bottom,Math.max(...rects.map(r=>r.bottom))+3)
-  });
-}
-function updateFrameDrawingControls(){
-  $("frameDrawingControls").hidden=!frameMode;
-  $("frameDrawingSurface").classList.toggle("frame-scroll",frameScrollMode);
-  $("frameScrollBtn").textContent=frameScrollMode?"Tracer":"Défiler";
-  $("frameScrollBtn").setAttribute("aria-pressed",String(frameScrollMode));
-  $("frameClearSelection").hidden=!framePending;
-  $("frameRemoveSelection").hidden=!framePending?.existing;
-  for(const [id,alignment] of DRAW_ALIGN_BUTTONS)$(id).setAttribute("aria-pressed",String(frameAlignment===alignment));
-  const boxButton=$("formatBox");
-  boxButton.classList.toggle("frame-mode-active",frameMode);
-  boxButton.title=frameMode?(framePending?"Valider le cadre":"Quitter le mode cadre"):"Tracer un cadre";
-  boxButton.setAttribute("aria-label",boxButton.title);
-}
-function clearFrameSelection(){
-  framePending=null;frameDrag=null;paintFrameSelection(null);updateFrameDrawingControls();
-}
-function renderFrameDrawing(){
-  if(!frameMode)return;
-  renderRichLyrics($("frameDrawingSurface"),draftText||"Texte vide",draftText?draftFormats:null);
-  positionFrameSelection();
-}
-function stopFrameDrawing(){
-  frameMode=false;frameScrollMode=false;frameAlignment="left";
-  clearFrameSelection();$("frameDrawingSurface").hidden=true;
-}
-function enterFrameDrawing(){
-  if(!editingLyrics)return;
-  syncDraftFormatting();
-  const input=$("lyricsInput"),previousScroll=previewLyrics?$("lyricsPreview").scrollTop:input.scrollTop;
-  if(previewLyrics&&readPreviewSelection())window.getSelection()?.removeAllRanges();
-  closeFrameRemoval();clearFloatingSelection();
-  previewLyrics=false;frameMode=true;frameScrollMode=false;frameAlignment="left";
-  input.blur();input.hidden=true;$("lyricsPreview").hidden=true;$("formatSample").hidden=true;
-  $("toggleLyricsPreview").textContent="Aperçu";$("toggleLyricsPreview").setAttribute("aria-pressed","false");
-  $("frameDrawingSurface").hidden=false;
-  clearFrameSelection();renderFrameDrawing();
-  $("frameDrawingSurface").scrollTop=previousScroll;
-  lyricsEditStatus("Trace un rectangle, puis appuie sur □ pour valider.");
-  updateFormatButtons();
-}
-function selectDrawnFrame(start,end,existing=false){
-  if(!frameMode||!Number.isInteger(start)||!Number.isInteger(end)||start<0||end>draftText.length||end<=start||!draftText.slice(start,end).trim())return false;
-  framePending={start,end,existing};
-  if(existing){
-    frameAlignment=draftFormats.boxAlign.find(([a,b])=>a===start&&b===end)?.[2]||"left";
-  }
-  updateFrameDrawingControls();positionFrameSelection();
-  lyricsEditStatus(existing?"Choisis l'alignement ou Retirer, puis □ pour valider l'alignement.":"Appuie sur □ pour valider le cadre.");
-  return true;
-}
-function beginFrameDraw(event){
-  if(!frameMode||frameScrollMode||event.button!==0||event.isPrimary===false||!draftText)return;
-  const surface=$("frameDrawingSurface");
-  event.preventDefault();
-  const box=event.target?.closest?.(".lyric-box");
-  frameDrag={id:event.pointerId,x:event.clientX,y:event.clientY,box};
-  framePending=null;updateFrameDrawingControls();paintFrameSelection(null);
-  try{surface.setPointerCapture(event.pointerId)}catch(_){}
-}
-function moveFrameDraw(event){
-  if(!frameDrag||event.pointerId!==frameDrag.id)return;
-  event.preventDefault();
-  paintFrameSelection(drawBounds(frameDrag.x,frameDrag.y,event.clientX,event.clientY,frameVisibleBounds()));
-}
-function endFrameDraw(event){
-  if(!frameDrag||event.pointerId!==frameDrag.id)return;
-  event.preventDefault();
-  const drag=frameDrag;frameDrag=null;
-  try{$("frameDrawingSurface").releasePointerCapture(event.pointerId)}catch(_){}
-  if(Math.hypot(event.clientX-drag.x,event.clientY-drag.y)<8){
-    const box=drag.box;
-    const a=Number(box?.dataset.boxStart),b=Number(box?.dataset.boxEnd);
-    if(box&&draftFormats.box.some(([s,e])=>s===a&&e===b)&&selectDrawnFrame(a,b,true))return;
-    clearFrameSelection();return;
-  }
-  const area=drawBounds(drag.x,drag.y,event.clientX,event.clientY,frameVisibleBounds(),5);
-  const range=rectangleTextOffsets($("frameDrawingSurface"),area);
-  if(!range||!selectDrawnFrame(range.start,range.end,false)){
-    clearFrameSelection();lyricsEditStatus("Trace le rectangle autour du texte à encadrer.");
-  }
-}
-function validateDrawnFrame(){
-  if(!frameMode||!framePending)return;
-  const {start:a,end:b}=framePending;
-  syncDraftFormatting();
-  if(!coveredRange(draftFormats.box,a,b))draftFormats.box=normalizeRanges([...draftFormats.box,[a,b]],draftText.length);
-  draftFormats=normalizedFormats(draftFormats,draftText.length);
-  const boxes=boxesForSelection(draftFormats.box,a,b);
-  draftFormats.boxAlign=setBoxAlignment(draftFormats,boxes,frameAlignment,draftText.length);
-  recordDraftUndo();
-  clearFrameSelection();renderFrameDrawing();
-  lyricsEditStatus("Cadre validé.");
-  updateFormatButtons();
-}
-function removeDrawnFrame(){
-  if(!frameMode||!framePending?.existing)return;
-  const {start,end}=framePending;
-  syncDraftFormatting();
-  draftFormats.box=draftFormats.box.filter(([a,b])=>a!==start||b!==end);
-  draftFormats=normalizedFormats(draftFormats,draftText.length);
-  recordDraftUndo();
-  clearFrameSelection();renderFrameDrawing();lyricsEditStatus("Cadre retiré.");updateFormatButtons();
-}
-function leaveFrameDrawing(){
-  if(framePending&&!framePending.existing){lyricsEditStatus("Valide avec □ ou annule la sélection avec ✕.");return;}
-  const scroll=$("frameDrawingSurface").scrollTop,selection=framePending?.existing?{...framePending}:null;
-  clearFrameSelection();
-  setLyricsPreview(false);
-  const input=$("lyricsInput");input.scrollTop=scroll;
-  if(selection){input.setSelectionRange(selection.start,selection.end);updateFormatButtons();}
-}
-function toggleFrameDrawing(){
-  if(!frameMode)enterFrameDrawing();
-  else if(framePending)validateDrawnFrame();
-  else leaveFrameDrawing();
+  if(!selection){clearFloatingSelection();return;}
+  applyFloatingFormat(action,selection);
 }
 function updateFormatButtons(){
-  const input=$("lyricsInput"),a=input.selectionStart??0,b=input.selectionEnd??0;
-  for(const [id,kind] of [["formatBold","bold"],["formatBox","box"],["formatHighlight","highlight"]]){
-    $(id).disabled=kind!=="box"&&(previewLyrics||frameMode);
-    $(id).setAttribute("aria-pressed",String(kind==="box"?(frameMode||(!previewLyrics&&coveredRange(draftFormats[kind],a,b))):!frameMode&&!previewLyrics&&coveredRange(draftFormats[kind],a,b)));
+  const input=$("lyricsInput"),selection=previewLyrics?readPreviewSelection():null;
+  const a=previewLyrics?(selection?.start??0):(input.selectionStart??0),b=previewLyrics?(selection?.end??0):(input.selectionEnd??0);
+  for(const [id,kind] of [["formatBold","bold"],["formatHighlight","highlight"]]){
+    $(id).disabled=false;
+    $(id).setAttribute("aria-pressed",String(coveredRange(draftFormats[kind],a,b)));
   }
-  const boxes=boxesForSelection(draftFormats.box,a,b),visible=editingLyrics&&!previewLyrics&&!frameMode&&boxes.length>0;
-  $("boxAlignControls").hidden=!visible;
-  const alignByStart=new Map((draftFormats.boxAlign||[]).map(([s,,align])=>[s,align]));
-  for(const [id,alignment] of [["boxAlignLeft","left"],["boxAlignCenter","center"],["boxAlignRight","right"]]){
-    $(id).disabled=!visible;
-    $(id).setAttribute("aria-pressed",String(visible&&boxes.every(([s])=>alignByStart.get(s)===alignment)));
-  }
-  updateFrameDrawingControls();
   refreshFloatingSelection();
 }
 function showFormatSample(a,b){
-  const sample=$("formatSample");sample.dataset.sourceStart=String(a);sample.dataset.sourceEnd=String(b);
+  const sample=$("formatSample");
   renderRichLyrics(sample,draftText.slice(a,b),croppedFormats(draftFormats,a,b));
   sample.hidden=false;
-}
-function stopFrameHold(){
-  if(frameHold)clearTimeout(frameHold.timer);
-  frameHold=null;
-}
-function closeFrameRemoval(){
-  stopFrameHold();
-  frameRemoval=null;
-  $("frameRemoveMenu").hidden=true;
-}
-function locateDraftFrame(host,box){
-  if(!editingLyrics||!box||!host.contains(box)||host.hidden)return null;
-  if((host===$("lyricsPreview"))!==previewLyrics)return null;
-  const start=Number(box.dataset.boxStart),end=Number(box.dataset.boxEnd);
-  if(!Number.isInteger(start)||!Number.isInteger(end)||start<0||end<=start||end>host.textContent.length)return null;
-  if(host===$("lyricsPreview")&&host.textContent!==draftText)return null;
-  const sampleStart=host===$("formatSample")?Number(host.dataset.sourceStart):0;
-  if(!Number.isInteger(sampleStart)||sampleStart<0||host.textContent!==draftText.slice(sampleStart,sampleStart+host.textContent.length))return null;
-  const a=sampleStart+start,b=sampleStart+end;
-  const frame=draftFormats.box.find(([s,e])=>s<=a&&e>=b);
-  return frame?{start:frame[0],end:frame[1],value:draftText,preview:previewLyrics}:null;
-}
-function showFrameRemoval(host,box){
-  stopFrameHold();
-  const target=locateDraftFrame(host,box);
-  if(!target)return;
-  frameRemoval=target;
-  clearFloatingSelection();
-  if(previewLyrics&&readPreviewSelection())window.getSelection()?.removeAllRanges();
-  const menu=$("frameRemoveMenu");
-  menu.hidden=false;
-  const anchor=box.getBoundingClientRect(),field=host.getBoundingClientRect();
-  const pos=chooseFloatingPosition([anchor],field,floatingViewport(),menu.offsetWidth,menu.offsetHeight);
-  if(!pos){closeFrameRemoval();return;}
-  menu.style.left=pos.left+"px";menu.style.top=pos.top+"px";
-}
-function startFrameHold(host,box,x,y,identifier,kind){
-  if(!locateDraftFrame(host,box))return;
-  stopFrameHold();
-  const hold={host,box,x,y,identifier,kind,timer:0};
-  hold.timer=setTimeout(()=>{
-    if(frameHold===hold&&box.isConnected)showFrameRemoval(host,box);
-    else stopFrameHold();
-  },550);
-  frameHold=hold;
-}
-function checkFrameHold(x,y,identifier,kind){
-  if(frameHold&&frameHold.kind===kind&&frameHold.identifier===identifier&&Math.hypot(x-frameHold.x,y-frameHold.y)>10)stopFrameHold();
-}
-function finishFrameHold(identifier,kind){
-  if(frameHold&&frameHold.kind===kind&&frameHold.identifier===identifier)stopFrameHold();
-}
-function removeWholeFrame(){
-  const target=frameRemoval;
-  closeFrameRemoval();
-  if(!editingLyrics||!target||target.preview!==previewLyrics||target.value!==$("lyricsInput").value)return;
-  syncDraftFormatting();
-  if(target.value!==draftText||!draftFormats.box.some(([a,b])=>a===target.start&&b===target.end))return;
-  // Remove only this box range; text, bold, highlight and other boxes stay intact.
-  draftFormats.box=draftFormats.box.filter(([a,b])=>a!==target.start||b!==target.end);
-  draftFormats=normalizedFormats(draftFormats,draftText.length);
-  recordDraftUndo();
-  if(previewLyrics){
-    renderRichLyrics($("lyricsPreview"),draftText,draftFormats);
-    $("formatSample").hidden=true;
-  }else showFormatSample(target.start,target.end);
-  lyricsEditStatus("Cadre retiré.");
-  updateFormatButtons();
-}
-function applyBoxAlignment(alignment){
-  if(!editingLyrics||previewLyrics||!BOX_ALIGNMENTS.includes(alignment))return;
-  syncDraftFormatting();
-  const input=$("lyricsInput"),a=input.selectionStart??0,b=input.selectionEnd??0,boxes=boxesForSelection(draftFormats.box,a,b);
-  if(!boxes.length)return;
-  draftFormats.boxAlign=setBoxAlignment(draftFormats,boxes,alignment,draftText.length);
-  recordDraftUndo();
-  showFormatSample(boxes[0][0],boxes[boxes.length-1][1]);
-  lyricsEditStatus("Encadré aligné "+({left:"à gauche",center:"au centre",right:"à droite"}[alignment])+".");
-  input.focus({preventScroll:true});input.setSelectionRange(a,b);updateFormatButtons();
 }
 function syncDraftFormatting(){
   const value=$("lyricsInput").value;
@@ -1518,30 +1098,15 @@ function syncDraftFormatting(){
   updateFormatButtons();
 }
 function applySelectionFormat(kind){
-  if(!editingLyrics||previewLyrics||!FORMAT_KINDS.includes(kind))return;
-  syncDraftFormatting();
-  const input=$("lyricsInput"),a=input.selectionStart??0,b=input.selectionEnd??0;
-  if(a===b){lyricsEditStatus("Sélectionne d'abord le passage de texte à mettre en forme.");return}
-  const wasApplied=coveredRange(draftFormats[kind],a,b);
-  draftFormats[kind]=toggleFormatRange(draftFormats[kind],a,b,draftText.length);
-  if(kind==="box"){
-    draftFormats=normalizedFormats(draftFormats,draftText.length);
-    if(!wasApplied){
-      const aligned=new Set(draftFormats.boxAlign.map(([s])=>s));
-      const newBoxes=boxesForSelection(draftFormats.box,a,b).filter(([s])=>!aligned.has(s));
-      draftFormats.boxAlign=setBoxAlignment(draftFormats,newBoxes,"left",draftText.length);
-    }
-  }
-  recordDraftUndo();
-  showFormatSample(a,b);
-  const label={bold:"Gras",box:"Encadré",highlight:"Surlignage"}[kind];
-  lyricsEditStatus(label+(wasApplied?" retiré.":" appliqué."));
-  input.focus({preventScroll:true});input.setSelectionRange(a,b);updateFormatButtons();
+  if(!editingLyrics||!FORMAT_KINDS.includes(kind))return;
+  const input=$("lyricsInput");
+  const selection=previewLyrics?readPreviewSelection():{
+    start:input.selectionStart??0,end:input.selectionEnd??0,value:input.value,source:"input",backward:input.selectionDirection==="backward"
+  };
+  if(!selection||selection.start===selection.end){lyricsEditStatus("Sélectionne d'abord le passage de texte à mettre en forme.");return;}
+  applyFloatingFormat(kind,selection);
 }
 function setLyricsPreview(open){
-  if(frameMode&&framePending){lyricsEditStatus("Valide le cadre avec □ ou annule la sélection avec ✕.");return;}
-  stopFrameDrawing();
-  closeFrameRemoval();
   if(open)syncDraftFormatting();
   if(!open&&previewLyrics&&readPreviewSelection())window.getSelection()?.removeAllRanges();
   clearFloatingSelection();
@@ -1560,8 +1125,6 @@ function openSongEditor(song,payload){
   lyricsState=songTextState(song,payload);
   if(!lyricsState.key)return;
   editingLyrics=true;
-  stopFrameDrawing();
-  closeFrameRemoval();
   clearFloatingSelection();
   $("lyricsTitle").textContent=String(song?.title||"Texte").toUpperCase();
   $("lyricsTitle").title=String(song?.title||"Texte");
@@ -1581,8 +1144,6 @@ function openSongEditor(song,payload){
 function finishLyricsEdit(){
   if(previewLyrics&&readPreviewSelection())window.getSelection()?.removeAllRanges();
   editingLyrics=false;
-  stopFrameDrawing();
-  closeFrameRemoval();
   clearFloatingSelection();
   $("lyricsDialog").close();
   $("lyricsInput").value="";
@@ -1614,7 +1175,6 @@ function buildLocalSongRecord(state,content,formats,stage,initial){
 }
 function saveLyricsEdit(){
   if(!editingLyrics||!lyricsState?.key)return;
-  if(frameMode&&framePending){lyricsEditStatus("Valide le rectangle avec □ ou annule-le avec ✕ avant de sauvegarder.");return;}
   syncDraftFormatting();
   const record=buildLocalSongRecord(lyricsState,draftText,draftFormats,stageFromEditor(),initialLyricsInput);
   try{localStorage.setItem(lyricsState.key+":record",JSON.stringify(record))}catch(_){
@@ -1795,15 +1355,11 @@ $("lyricsInput").addEventListener("select",updateFormatButtons);
 $("lyricsInput").addEventListener("keyup",updateFormatButtons);
 $("lyricsInput").addEventListener("click",updateFormatButtons);
 $("lyricsInput").addEventListener("selectionchange",updateFormatButtons);
-for(const [id,kind] of [["formatBold","bold"],["formatBox","box"],["formatHighlight","highlight"]]){
+for(const [id,kind] of [["formatBold","bold"],["formatHighlight","highlight"]]){
   $(id).addEventListener("pointerdown",event=>event.preventDefault());
-  $(id).onclick=()=>kind==="box"?toggleFrameDrawing():applySelectionFormat(kind);
+  $(id).onclick=()=>applySelectionFormat(kind);
 }
-for(const [id,alignment] of [["boxAlignLeft","left"],["boxAlignCenter","center"],["boxAlignRight","right"]]){
-  $(id).addEventListener("pointerdown",event=>event.preventDefault());
-  $(id).onclick=()=>applyBoxAlignment(alignment);
-}
-for(const [id,action] of [...FLOAT_FORMAT_BUTTONS,...FLOAT_ALIGN_BUTTONS,["floatRemoveBox","removeBox"],["floatCancelAlign","cancel"]]){
+for(const [id,action] of FLOAT_FORMAT_BUTTONS){
   const button=$(id);
   button.addEventListener("pointerdown",event=>{
     if(!floatingSelection)return;
@@ -1825,37 +1381,8 @@ $("lyricsPreview").addEventListener("pointerup",()=>setTimeout(()=>{if(editingLy
 $("lyricsPreview").addEventListener("touchend",()=>setTimeout(()=>{if(editingLyrics&&previewLyrics)updateFormatButtons();},100),{passive:true});
 $("lyricsPreview").addEventListener("keyup",()=>{if(editingLyrics&&previewLyrics)updateFormatButtons();});
 $("lyricsPreview").addEventListener("scroll",scheduleFloatingPosition,{passive:true});
-for(const host of [$("lyricsPreview"),$("formatSample")]){
-  const frameAt=event=>event.target?.closest?.(".lyric-box");
-  host.addEventListener("pointerdown",event=>{
-    if(event.pointerType==="touch"||event.button!==0||event.isPrimary===false)return;
-    const box=frameAt(event);if(box)startFrameHold(host,box,event.clientX,event.clientY,event.pointerId,"pointer");
-  });
-  host.addEventListener("touchstart",event=>{
-    const touch=event.changedTouches[0],box=frameAt(event);
-    if(event.touches.length===1&&touch&&box)startFrameHold(host,box,touch.clientX,touch.clientY,touch.identifier,"touch");
-    else stopFrameHold();
-  },{passive:true});
-  host.addEventListener("contextmenu",event=>{
-    const box=frameAt(event);
-    if(box&&locateDraftFrame(host,box)){event.preventDefault();showFrameRemoval(host,box);}
-  });
-  host.addEventListener("scroll",closeFrameRemoval,{passive:true});
-}
-document.addEventListener("pointermove",event=>checkFrameHold(event.clientX,event.clientY,event.pointerId,"pointer"),{passive:true});
-for(const type of ["pointerup","pointercancel"])document.addEventListener(type,event=>finishFrameHold(event.pointerId,"pointer"),{passive:true});
-document.addEventListener("touchmove",event=>{for(const t of event.changedTouches)checkFrameHold(t.clientX,t.clientY,t.identifier,"touch");},{passive:true});
-for(const type of ["touchend","touchcancel"])document.addEventListener(type,event=>{for(const t of event.changedTouches)finishFrameHold(t.identifier,"touch");},{passive:true});
-$("lyricsDialog").addEventListener("pointerdown",event=>{if(frameRemoval&&!$("frameRemoveMenu").contains(event.target))closeFrameRemoval();},true);
-$("lyricsEditor").addEventListener("scroll",closeFrameRemoval,{passive:true});
-window.addEventListener("resize",closeFrameRemoval,{passive:true});
-window.visualViewport?.addEventListener("resize",closeFrameRemoval,{passive:true});
-window.visualViewport?.addEventListener("scroll",closeFrameRemoval,{passive:true});
-for(const id of ["removeWholeFrame","cancelFrameRemoval"])$(id).addEventListener("pointerdown",event=>event.preventDefault());
-$("removeWholeFrame").onclick=removeWholeFrame;
-$("cancelFrameRemoval").onclick=closeFrameRemoval;
 $("lyricsDialog").addEventListener("focusin",event=>{
-  if(editingLyrics&&previewLyrics&&!$("lyricsPreview").contains(event.target)&&!$("selectionToolbar").contains(event.target)&&!$("frameRemoveMenu").contains(event.target)){
+  if(editingLyrics&&previewLyrics&&!$("lyricsPreview").contains(event.target)&&!$("selectionToolbar").contains(event.target)){
     if(readPreviewSelection())window.getSelection()?.removeAllRanges();
     clearFloatingSelection();
   }
@@ -1864,21 +1391,6 @@ $("lyricsEditor").addEventListener("scroll",scheduleFloatingPosition,{passive:tr
 window.addEventListener("resize",scheduleFloatingPosition,{passive:true});
 window.visualViewport?.addEventListener("resize",scheduleFloatingPosition,{passive:true});
 window.visualViewport?.addEventListener("scroll",scheduleFloatingPosition,{passive:true});
-for(const [id,alignment] of DRAW_ALIGN_BUTTONS)$(id).onclick=()=>{frameAlignment=alignment;updateFrameDrawingControls();};
-$("frameScrollBtn").onclick=()=>{if(frameMode){frameScrollMode=!frameScrollMode;frameDrag=null;updateFrameDrawingControls();positionFrameSelection();}};
-$("frameRemoveSelection").onclick=removeDrawnFrame;
-$("frameClearSelection").onclick=()=>{clearFrameSelection();lyricsEditStatus("Trace un rectangle, puis appuie sur □ pour valider.");};
-$("frameExitBtn").onclick=leaveFrameDrawing;
-$("frameDrawingSurface").addEventListener("pointerdown",beginFrameDraw);
-$("frameDrawingSurface").addEventListener("pointermove",moveFrameDraw);
-$("frameDrawingSurface").addEventListener("pointerup",endFrameDraw);
-$("frameDrawingSurface").addEventListener("pointercancel",()=>{frameDrag=null;positionFrameSelection();});
-$("frameDrawingSurface").addEventListener("contextmenu",event=>{if(frameMode&&!frameScrollMode)event.preventDefault();});
-$("frameDrawingSurface").addEventListener("scroll",positionFrameSelection,{passive:true});
-$("lyricsEditor").addEventListener("scroll",positionFrameSelection,{passive:true});
-window.addEventListener("resize",positionFrameSelection,{passive:true});
-window.visualViewport?.addEventListener("resize",positionFrameSelection,{passive:true});
-window.visualViewport?.addEventListener("scroll",positionFrameSelection,{passive:true});
 $("toggleLyricsPreview").onclick=()=>setLyricsPreview(!previewLyrics);
 $("lyricsSmaller").onclick=()=>updateLyricsSize(-2);
 $("lyricsLarger").onclick=()=>updateLyricsSize(2);
