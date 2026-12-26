@@ -123,3 +123,8 @@ Selon le README : GitHub Actions génère `app-debug.apk` lors des pushes sur `m
 ### 2026-12-26 — Aperçu Manager V1.15
 - En lecture du texte déplié, les bandeaux hauts (actions/connexion) et bas (nom, compteur, version, statut) sont masqués. Les mêmes boutons −/+ deviennent flottants en bas à gauche ; largeur/hauteur du pied recalculées pour que la dernière ligne reste visible. Défilement toujours borné au titre sélectionné et au suivant. Repli du texte restaure les bandeaux et la playlist. Aucun changement de veille du téléphone.
 - viewer-ios/index.html (67cbc8ed74996eda9301c8c7a9811b8be70e8784), viewer-ios/sw.js (b9b88b5375c57ba16580c2378c6e996f72615c14, cache v120). Tests simulés du basculement lecture/liste, classes de visibilité et mesure du pied OK. Rendu tactile réel à valider. Aucun changement Android ; futur Manager uniquement.
+
+### 2026-12-26 — Aperçu Manager V1.16
+- En lecture, les boutons flottants −/+ agissent exclusivement sur la taille du texte déplié (14..48 px, mémorisée séparément). La taille de l'éditeur et le zoom normal de la playlist ne changent pas. Le zoom conserve la progression du défilement limité.
+- Les lignes sélectionnée et suivante restent compactes (titre 15 px, échelle locale 0,72), indépendamment du zoom précédent. En repliant, le zoom de playlist antérieur revient intact et les boutons reprennent leur fonction normale.
+- viewer-ios/index.html (509f9c4726f83c10c559ee2a674f25cd2c0b0aa5), viewer-ios/sw.js (35d08f0fe116bf0469e922af61f429bbb81fe673, cache v121). Tests simulés de séparation du zoom de lecture/playlist/éditeur, bornes et étiquettes OK. Test visuel réel à confirmer. Aucun changement Android ; futur Manager uniquement.
