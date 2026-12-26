@@ -64,3 +64,10 @@ Selon le README : GitHub Actions génère `app-debug.apk` lors des pushes sur `m
 - Les titres OUT restent grisés et leur statut reste intact ; le bouton lecture des titres disposant d'un lien YouTube est rendu visuellement actif, et le lecteur tente de démarrer à l'ouverture pour ces titres. Aucun changement de données, de sélection Live ou des applications Android.
 - Modifications : viewer-ios/index.html (f5e0785a9664bfadc9b0d42b7251390983cc0cef), viewer-ios/sw.js (13607b8475672efe74b8952ce88e8ac00be37d40, cache v109).
 - Contrôle statique ; lecture réelle sur appareil et déploiement V1.04 à confirmer. Un lien YouTube valide et autorisant la lecture intégrée est nécessaire.
+
+### 2026-12-26 — Viewer web V1.05
+- Playlist principale : sélection unique d'un titre par clic ou clavier, surbrillance jaune, y compris un contour sur les titres OUT sans retirer leur gris. La sélection est locale à la page et demeure pendant les rendus de synchronisation ; elle n'est pas persistée après rechargement complet.
+- Les commandes de lecture et d'expansion du medley ne modifient pas la sélection. Aucun changement de données, de statuts OUT, de synchronisation, de version Android ou d'APK demandé.
+- Modifications : viewer-ios/index.html (d5316d2542db6411ca72dc4ed0ea9e85fc9dd56c), viewer-ios/sw.js (67df6e41fef973b0090751bfde25b92ec5e22782, cache v110).
+- Contrôles effectués : syntaxe JavaScript et test simulé de la sélection, changement de titre, respect de la playlist principale et maintien de la classe disabled. Déploiement web en cours lors du contrôle ; test sur téléphone non effectué. Le workflow APK automatique du dépôt est en attente ; aucun numéro de version Android modifié.
+- Projet MIDI à confirmer avec Meryl : une seule playlist, trois PC indépendants par titre, VC Touch canal 7, Fractal AX8 canal 8, Alesis Strike MultiPad canal 1. Séparer lecture et changement de preset. Prévoir sélection des sorties BLE-MIDI, indication de connexion, test de transmission et convention PC 0–127/1–128. La transmission MIDI n'est pas implémentée à ce stade. Tester d'abord l'interface web, puis intégrer au prochain APK final.
