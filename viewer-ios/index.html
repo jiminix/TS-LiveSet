@@ -127,7 +127,7 @@ button,input{font:inherit}
 #clearStageRed{min-width:30px;min-height:32px;padding:0 6px}
 .format-edit-row .btn{min-height:36px;font-size:13px;flex:none}
 .format-edit-row .format-bold{font-weight:900}
-.format-edit-row .format-box{border:1px solid #fff}
+.format-edit-row .format-box{border:0}
 .format-edit-row .format-highlight{background:#f7d129;color:#111}
 .format-edit-row .btn[aria-pressed=true]{box-shadow:inset 0 0 0 2px #f7d129}
 .format-edit-row .btn:disabled{opacity:.45}
@@ -137,6 +137,14 @@ button,input{font:inherit}
 .lyric-bold{font-weight:900}
 .lyric-highlight{background:#f7d129;color:#111;border-radius:2px}
 .lyric-box{display:inline-block;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;vertical-align:baseline;border:1.5px solid #f7d129;border-radius:3px;padding:1px 5px}
+.lyric-box.box-aligned{display:block;width:fit-content;max-width:100%}
+.lyric-box.box-align-left{margin-left:0;margin-right:auto}
+.lyric-box.box-align-center{margin-left:auto;margin-right:auto}
+.lyric-box.box-align-right{margin-left:auto;margin-right:0}
+#boxAlignControls{display:flex;align-items:center;gap:4px;flex:none}
+#boxAlignControls[hidden]{display:none!important}
+#boxAlignControls .btn{min-height:28px;padding:2px 9px;font-size:12px}
+#boxAlignControls .btn[aria-pressed=true]{background:#f7d129;color:#111;box-shadow:none}
 
 #lyricsInput{display:block;width:100%;flex:1;min-height:110px;resize:none;background:#0d1115;color:#fff;border:1px solid #59636b;border-radius:8px;padding:12px;font:inherit;font-size:24px;line-height:1.32}
 #lyricsInput:focus{outline:2px solid #f7d129;outline-offset:0}
@@ -219,7 +227,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.18 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.19 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -260,10 +268,15 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
         <button id="lyricsLarger" class="btn dark editor-mini" type="button" aria-label="Agrandir le texte" title="Agrandir le texte">+</button>
         <button id="formatBold" class="btn dark format-bold" type="button" aria-pressed="false" aria-label="Gras" title="Gras">B</button>
         <button id="formatBox" class="btn dark format-box" type="button" aria-pressed="false" aria-label="Encadrer" title="Encadrer">□</button>
-        <button id="formatHighlight" class="btn yellow format-highlight" type="button" aria-pressed="false" aria-label="Surligner" title="Surligner">▰</button>
+        <button id="formatHighlight" class="btn yellow format-highlight" type="button" aria-pressed="false" aria-label="Surligner" title="Surligner"></button>
         <button id="toggleLyricsPreview" class="btn dark" type="button" aria-pressed="false">Aperçu</button>
         <button id="undoLyricsEdit" class="btn dark editor-mini" type="button" aria-label="Annuler la dernière modification (Undo)" title="Undo" disabled>↶</button>
         <button id="saveLyricsEdit" class="btn yellow editor-mini" type="button" aria-label="Enregistrer (Save)" title="Save">💾</button>
+      </div>
+      <div id="boxAlignControls" role="group" aria-label="Alignement de l'encadré" hidden>
+        <button id="boxAlignLeft" class="btn dark" type="button" aria-pressed="false" title="Aligner l'encadré à gauche">Gauche</button>
+        <button id="boxAlignCenter" class="btn dark" type="button" aria-pressed="false" title="Centrer l'encadré">Centre</button>
+        <button id="boxAlignRight" class="btn dark" type="button" aria-pressed="false" title="Aligner l'encadré à droite">Droite</button>
       </div>
       <p id="lyricsEditStatus" role="status">Enregistrement dans ce navigateur uniquement.</p>
       <button id="restoreLyrics" type="button" hidden>Revenir aux valeurs du Manager</button>
@@ -299,7 +312,7 @@ let initialLyricsInput="";
 let initialStageEdit=null;
 let initialFormatEdit="";
 let draftText="";
-let draftFormats={bold:[],box:[],highlight:[]};
+let draftFormats={bold:[],box:[],highlight:[],boxAlign:[]};
 let previewLyrics=false;
 let draftUndoHistory=[],lastDraftSnapshot=null;
 try{const stored=Number(localStorage.getItem("ts_viewer_lyrics_size"));if(stored>=14&&stored<=48)lyricsFontSize=stored}catch(_){};
@@ -625,8 +638,50 @@ function normalizeRanges(ranges,length){
   }
   return out;
 }
+const BOX_ALIGNMENTS=["left","center","right"];
+function normalizeBoxAlign(value,boxes,length){
+  if(!Array.isArray(value)||!boxes.length)return [];
+  const ranges=value.slice(0,3000).flatMap(r=>{
+    if(!Array.isArray(r)||!Number.isInteger(r[0])||!Number.isInteger(r[1])||!BOX_ALIGNMENTS.includes(r[2]))return [];
+    const a=Math.max(0,Math.min(length,r[0])),b=Math.max(0,Math.min(length,r[1]));
+    return b>a?[[a,b,r[2]]]:[];
+  }).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  // Use the alignment of the greatest overlapping old range when a frame is
+  // expanded, split, or merged; keep unaligned legacy frames inline.
+  return boxes.flatMap(([a,b])=>{
+    let best=0,alignment=null;
+    for(const [s,e,value] of ranges){
+      if(s>=b)break;
+      const overlap=Math.min(b,e)-Math.max(a,s);
+      if(overlap>best){best=overlap;alignment=value;}
+    }
+    return alignment?[[a,b,alignment]]:[];
+  });
+}
 function normalizedFormats(value,length){
-  return Object.fromEntries(FORMAT_KINDS.map(kind=>[kind,normalizeRanges(value?.[kind],length)]));
+  const formats=Object.fromEntries(FORMAT_KINDS.map(kind=>[kind,normalizeRanges(value?.[kind],length)]));
+  formats.boxAlign=normalizeBoxAlign(value?.boxAlign,formats.box,length);
+  return formats;
+}
+function boxesForSelection(boxes,a,b){
+  if(a===b){
+    const box=boxes.find(([s,e])=>s<=a&&a<e)||boxes.find(([,e])=>e===a);
+    return box?[box]:[];
+  }
+  return boxes.filter(([s,e])=>e>a&&s<b);
+}
+function setBoxAlignment(formats,boxes,alignment,length){
+  const ids=new Set(boxes.map(([a,b])=>a+":"+b));
+  return normalizeBoxAlign([
+    ...formats.boxAlign.filter(([a,b])=>!ids.has(a+":"+b)),
+    ...boxes.map(([a,b])=>[a,b,alignment])
+  ],formats.box,length);
+}
+function croppedFormats(formats,a,b){
+  const crop=ranges=>ranges.flatMap(([s,e,...rest])=>e>a&&s<b?[[Math.max(a,s)-a,Math.min(b,e)-a,...rest]]:[]);
+  const result=Object.fromEntries(FORMAT_KINDS.map(k=>[k,crop(formats[k])]));
+  result.boxAlign=crop(formats.boxAlign||[]);
+  return normalizedFormats(result,b-a);
 }
 function hasFormatting(formats){return FORMAT_KINDS.some(kind=>formats?.[kind]?.length)}
 function coveredRange(ranges,start,end){return start<end&&ranges.some(([a,b])=>a<=start&&b>=end)}
@@ -650,17 +705,19 @@ function adjustFormatsForText(oldText,newText,formats){
   let suffix=0;
   while(suffix<oldText.length-prefix&&suffix<newText.length-prefix&&oldText[oldText.length-1-suffix]===newText[newText.length-1-suffix])suffix++;
   const oldEnd=oldText.length-suffix,newEnd=newText.length-suffix,delta=newEnd-oldEnd;
-  const result={};
-  for(const kind of FORMAT_KINDS){
+  const shiftRanges=ranges=>{
     const shifted=[];
-    for(const [a,b] of normalizeRanges(formats?.[kind],oldText.length)){
-      if(a<prefix)shifted.push([a,Math.min(b,prefix)]);
-      if(b>oldEnd)shifted.push([Math.max(a,oldEnd)+delta,b+delta]);
-      if(newEnd>prefix&&(oldEnd>prefix?a<oldEnd&&b>prefix:a<prefix&&b>prefix))shifted.push([prefix,newEnd]);
+    for(const [a,b,...rest] of ranges){
+      if(a<prefix)shifted.push([a,Math.min(b,prefix),...rest]);
+      if(b>oldEnd)shifted.push([Math.max(a,oldEnd)+delta,b+delta,...rest]);
+      if(newEnd>prefix&&(oldEnd>prefix?a<oldEnd&&b>prefix:a<prefix&&b>prefix))shifted.push([prefix,newEnd,...rest]);
     }
-    result[kind]=normalizeRanges(shifted,newText.length);
-  }
-  return result;
+    return shifted;
+  };
+  const existing=normalizedFormats(formats,oldText.length),result={};
+  for(const kind of FORMAT_KINDS)result[kind]=shiftRanges(existing[kind]);
+  result.boxAlign=shiftRanges(existing.boxAlign);
+  return normalizedFormats(result,newText.length);
 }
 function readLocalSongRecord(key){
   if(!key)return null;
@@ -725,11 +782,17 @@ function renderRichLyrics(target,text,formats){
   const positions=[...breaks].sort((a,b)=>a-b);
   const fragment=document.createDocumentFragment();
   let activeBox=null;
+  const boxAlignByStart=new Map(normalized.boxAlign.map(([a,,alignment])=>[a,alignment]));
   for(let i=0;i<positions.length-1;i++){
     const a=positions[i],b=positions[i+1];
     if(a===b)continue;
     const boxed=coveredRange(normalized.box,a,b),bold=coveredRange(normalized.bold,a,b),highlight=coveredRange(normalized.highlight,a,b);
-    if(boxed&&!activeBox){activeBox=document.createElement("span");activeBox.className="lyric-box";fragment.append(activeBox)}
+    if(boxed&&!activeBox){
+      activeBox=document.createElement("span");
+      const alignment=boxAlignByStart.get(a);
+      activeBox.className="lyric-box"+(alignment?" box-aligned box-align-"+alignment:"");
+      fragment.append(activeBox);
+    }
     if(!boxed)activeBox=null;
     const parent=activeBox||fragment;
     if(bold||highlight){
@@ -893,6 +956,28 @@ function updateFormatButtons(){
     $(id).disabled=previewLyrics;
     $(id).setAttribute("aria-pressed",String(coveredRange(draftFormats[kind],a,b)));
   }
+  const boxes=boxesForSelection(draftFormats.box,a,b),visible=editingLyrics&&!previewLyrics&&boxes.length>0;
+  $("boxAlignControls").hidden=!visible;
+  const alignByStart=new Map((draftFormats.boxAlign||[]).map(([s,,align])=>[s,align]));
+  for(const [id,alignment] of [["boxAlignLeft","left"],["boxAlignCenter","center"],["boxAlignRight","right"]]){
+    $(id).disabled=!visible;
+    $(id).setAttribute("aria-pressed",String(visible&&boxes.every(([s])=>alignByStart.get(s)===alignment)));
+  }
+}
+function showFormatSample(a,b){
+  renderRichLyrics($("formatSample"),draftText.slice(a,b),croppedFormats(draftFormats,a,b));
+  $("formatSample").hidden=false;
+}
+function applyBoxAlignment(alignment){
+  if(!editingLyrics||previewLyrics||!BOX_ALIGNMENTS.includes(alignment))return;
+  syncDraftFormatting();
+  const input=$("lyricsInput"),a=input.selectionStart??0,b=input.selectionEnd??0,boxes=boxesForSelection(draftFormats.box,a,b);
+  if(!boxes.length)return;
+  draftFormats.boxAlign=setBoxAlignment(draftFormats,boxes,alignment,draftText.length);
+  recordDraftUndo();
+  showFormatSample(boxes[0][0],boxes[boxes.length-1][1]);
+  lyricsEditStatus("Encadré aligné "+({left:"à gauche",center:"au centre",right:"à droite"}[alignment])+".");
+  input.focus({preventScroll:true});input.setSelectionRange(a,b);updateFormatButtons();
 }
 function syncDraftFormatting(){
   const value=$("lyricsInput").value;
@@ -909,10 +994,16 @@ function applySelectionFormat(kind){
   if(a===b){lyricsEditStatus("Sélectionne d'abord le passage de texte à mettre en forme.");return}
   const wasApplied=coveredRange(draftFormats[kind],a,b);
   draftFormats[kind]=toggleFormatRange(draftFormats[kind],a,b,draftText.length);
+  if(kind==="box"){
+    draftFormats=normalizedFormats(draftFormats,draftText.length);
+    if(!wasApplied){
+      const aligned=new Set(draftFormats.boxAlign.map(([s])=>s));
+      const newBoxes=boxesForSelection(draftFormats.box,a,b).filter(([s])=>!aligned.has(s));
+      draftFormats.boxAlign=setBoxAlignment(draftFormats,newBoxes,"left",draftText.length);
+    }
+  }
   recordDraftUndo();
-  const sampleFormats=Object.fromEntries(FORMAT_KINDS.map(k=>[k,draftFormats[k].flatMap(([s,e])=>e>a&&s<b?[[Math.max(a,s)-a,Math.min(b,e)-a]]:[])]));
-  renderRichLyrics($("formatSample"),draftText.slice(a,b),sampleFormats);
-  $("formatSample").hidden=false;
+  showFormatSample(a,b);
   const label={bold:"Gras",box:"Encadré",highlight:"Surlignage"}[kind];
   lyricsEditStatus(label+(wasApplied?" retiré.":" appliqué."));
   input.focus({preventScroll:true});input.setSelectionRange(a,b);updateFormatButtons();
@@ -1166,9 +1257,15 @@ $("lyricsDialog").addEventListener("keydown",event=>{
 $("lyricsInput").addEventListener("input",syncDraftFormatting);
 $("lyricsInput").addEventListener("select",updateFormatButtons);
 $("lyricsInput").addEventListener("keyup",updateFormatButtons);
+$("lyricsInput").addEventListener("click",updateFormatButtons);
+$("lyricsInput").addEventListener("selectionchange",updateFormatButtons);
 for(const [id,kind] of [["formatBold","bold"],["formatBox","box"],["formatHighlight","highlight"]]){
   $(id).addEventListener("pointerdown",event=>event.preventDefault());
   $(id).onclick=()=>applySelectionFormat(kind);
+}
+for(const [id,alignment] of [["boxAlignLeft","left"],["boxAlignCenter","center"],["boxAlignRight","right"]]){
+  $(id).addEventListener("pointerdown",event=>event.preventDefault());
+  $(id).onclick=()=>applyBoxAlignment(alignment);
 }
 $("toggleLyricsPreview").onclick=()=>setLyricsPreview(!previewLyrics);
 $("lyricsSmaller").onclick=()=>updateLyricsSize(-2);
