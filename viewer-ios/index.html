@@ -77,6 +77,15 @@ button,input{font:inherit}
 .modal-actions .btn{flex:1}
 .footer-playlist{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;flex:0 0 33%}.footer-playlist .playname{font-size:13px;max-width:100%}.footer-playlist .count{font-size:12px}.footer-details{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;flex:1;font-size:10px}.footer-details strong{font-size:11px;white-space:nowrap}.footer-details .footer-version{font-size:10px}footer{display:flex;align-items:stretch;gap:8px;min-height:49px;position:fixed;left:0;right:0;bottom:0;padding:3px 8px calc(3px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid #3a444d;text-align:center;font-size:10px;color:#b9c0c5;z-index:9}
 @media (max-width:380px){.playname{font-size:18px}.title{font-size:21px}.btn{padding:4px 9px}}
+#lyricsDialog{width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;margin:0;padding:0;border:0;background:#10151a;color:#fff;overflow:hidden}
+#lyricsDialog::backdrop{background:#10151a}
+.lyrics-shell{height:100%;display:flex;flex-direction:column;min-height:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.lyrics-header{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
+.lyrics-header h2{flex:1;min-width:0;margin:0;font-size:clamp(17px,4.5vw,25px);line-height:1.15;overflow-wrap:anywhere;color:#f7d129}
+.lyrics-header .btn{min-width:40px;height:40px;flex:none;padding:0 6px}
+.lyrics-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+#lyricsText{max-width:1000px;margin:0 auto;padding:14px 14px 60px;font:inherit;font-size:24px;line-height:1.32;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+#lyricsText.is-empty{font-size:18px!important;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -93,7 +102,7 @@ button,input{font:inherit}
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer><div class="footer-playlist"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.06 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer><div class="footer-playlist"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.07 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -116,6 +125,17 @@ button,input{font:inherit}
     <div id="playerStatus" class="player-status">Lecture YouTube</div>
   </div>
 </div>
+<dialog id="lyricsDialog" aria-labelledby="lyricsTitle">
+  <div class="lyrics-shell">
+    <div class="lyrics-header">
+      <h2 id="lyricsTitle"></h2>
+      <button id="lyricsSmaller" class="btn dark" type="button" aria-label="Réduire le texte">A−</button>
+      <button id="lyricsLarger" class="btn dark" type="button" aria-label="Agrandir le texte">A+</button>
+      <button id="closeLyrics" class="btn yellow" type="button" aria-label="Fermer le texte">✕</button>
+    </div>
+    <div id="lyricsScroll" class="lyrics-content"><div id="lyricsText"></div></div>
+  </div>
+</dialog>
 <script src="https://www.youtube.com/iframe_api" async></script>
 <script src="./firebase-config.js"></script>
 <script>
@@ -132,6 +152,8 @@ const KEY_CACHE="ts_viewer_cache";
 const KEY_CACHE_CODE="ts_viewer_cache_code";
 let activePlaylist="main";
 let selectedMainSongId=null;
+let lyricsFontSize=24;
+try{const stored=Number(localStorage.getItem("ts_viewer_lyrics_size"));if(stored>=14&&stored<=48)lyricsFontSize=stored}catch(_){};
 let expanded=new Set();
 let busy=false;
 let lastSignature="";
@@ -340,6 +362,37 @@ function mergeBackupMedia(payload,songs){
     return url?{...song,mediaUrl:url}:song;
   });
 }
+function savedSongText(song,payload){
+  const records=payload?.manager_backup?.songs;
+  const id=String(song?.id??"").trim();
+  const backup=id&&Array.isArray(records)?records.find(item=>String(item?.id??"").trim()===id):null;
+  const lyrics=typeof song?.lyrics==="string"?song.lyrics:typeof backup?.lyrics==="string"?backup.lyrics:"";
+  if(lyrics.trim())return lyrics;
+  // Medleys can have independently stored text for each part.
+  const parts=Array.isArray(song?.medleyLyrics)?song.medleyLyrics:backup?.medleyLyrics;
+  const titles=Array.isArray(song?.medleyItems)?song.medleyItems:backup?.medleyItems;
+  if(Array.isArray(parts))return parts.flatMap((part,i)=>{
+    if(typeof part!=="string"||!part.trim())return [];
+    const heading=Array.isArray(titles)&&typeof titles[i]==="string"?titles[i].trim():"";
+    return [heading?heading+"\n"+part:part];
+  }).join("\n\n");
+  return "";
+}
+function updateLyricsSize(delta=0){
+  lyricsFontSize=Math.max(14,Math.min(48,lyricsFontSize+delta));
+  $("lyricsText").style.fontSize=lyricsFontSize+"px";
+  try{localStorage.setItem("ts_viewer_lyrics_size",String(lyricsFontSize))}catch(_){}
+}
+function openSongText(song,payload){
+  const dialog=$("lyricsDialog");
+  const content=savedSongText(song,currentPayload||payload);
+  $("lyricsTitle").textContent=String(song?.title||"Texte").toUpperCase();
+  $("lyricsText").textContent=content||"Aucun texte synchronisé pour ce morceau. Vérifie ses paroles et la sauvegarde globale dans le Manager.";
+  $("lyricsText").classList.toggle("is-empty",!content);
+  updateLyricsSize();
+  if(!dialog.open)dialog.showModal();
+  $("lyricsScroll").scrollTop=0;
+}
 function selectMainSong(id){
   if(activePlaylist!=="main")return;
   selectedMainSongId=id;
@@ -379,10 +432,11 @@ function render(payload,cached=false){
     row.className="song"+(s.disabled?" disabled":"");
     if(activePlaylist==="main"){
       row.dataset.songId=id;
-      row.classList.add("selectable");
       row.classList.toggle("selected",selectedMainSongId===id);
-      row.addEventListener("click",event=>{if(!event.target.closest("button"))selectMainSong(id)});
     }
+    row.classList.add("selectable");
+    const activateSong=()=>{selectMainSong(id);openSongText(s,payload)};
+    row.addEventListener("click",event=>{if(!event.target.closest("button"))activateSong()});
     const num=document.createElement("div"); num.className="num"; num.textContent=String(i+1).padStart(2,"0");
     const title=document.createElement("div"); title.className="title"; title.textContent=(s.title||"").toUpperCase();
     const bpm=document.createElement("span"); bpm.className="tempo";
@@ -408,13 +462,12 @@ function render(payload,cached=false){
     const meta=document.createElement("span");meta.className="song-meta";
     meta.append(bpm);
     info.append(title,meta);
-    if(activePlaylist==="main"){
-      info.setAttribute("role","button");info.tabIndex=0;
-      info.setAttribute("aria-pressed",String(selectedMainSongId===id));
-      info.addEventListener("keydown",event=>{
-        if(event.key==="Enter"||event.key===" "){event.preventDefault();selectMainSong(id)}
-      });
-    }
+    info.setAttribute("role","button");info.tabIndex=0;
+    info.setAttribute("aria-haspopup","dialog");
+    if(activePlaylist==="main")info.setAttribute("aria-pressed",String(selectedMainSongId===id));
+    info.addEventListener("keydown",event=>{
+      if(event.key==="Enter"||event.key===" "){event.preventDefault();activateSong()}
+    });
     row.append(info);
     const mediaUrl=effectiveMediaUrl(s);
     if(youtubeId(mediaUrl)){
@@ -478,6 +531,9 @@ function openCode(){
   $("codeInput").value=localStorage.getItem(KEY_CODE)||BOOTSTRAP_CODE;
   $("modal").classList.add("show"); setTimeout(()=>$("codeInput").focus(),50);
 }
+$("closeLyrics").onclick=()=>$("lyricsDialog").close();
+$("lyricsSmaller").onclick=()=>updateLyricsSize(-2);
+$("lyricsLarger").onclick=()=>updateLyricsSize(2);
 $("closePlayer").onclick=closePlayer;
 $("playerModal").addEventListener("click",e=>{if(e.target===$("playerModal"))closePlayer()});
 $("progressBtn").onclick=()=>switchPlaylist("progress");
