@@ -99,3 +99,7 @@ Selon le README : GitHub Actions génère `app-debug.apk` lors des pushes sur `m
 ### 2026-12-26 — Aperçu Manager V1.10
 - Tempo du titre sélectionné : icône ♩ et valeur numérique uniquement, sans suffixe BPM. Aucun autre changement.
 - viewer-ios/index.html (4e5e9a8b9a32ed33c60be6dba22007e97d0015a5), viewer-ios/sw.js (a56c2b8a1dd16314cd25c13f60e52b73d35d5fb5, cache v115). Aucun changement Android ; vérification statique OK, déploiement web à confirmer.
+
+### 2026-12-26 — Aperçu Manager V1.11
+- Ligne sélectionnée sur une seule rangée : numéro, lecture, titre, guitare, clavier, tempo (valeur seule), crayon. Suivant ⏭ placé après le texte déplié, sélectionne et affiche le titre immédiatement suivant, même s'il est grisé (confirmé par Meryl). Défilement jusqu'au titre ; bouton désactivé sur le dernier titre. Le crayon est seul à ouvrir l'éditeur. Le titre reste sur une ligne, avec ellipse si écran étroit. Bouton de lecture désactivé si aucun lien ; bascule medley reportée sous le texte pour le morceau sélectionné.
+- viewer-ios/index.html (df4ef7c1aed998d3b4877445d3abb02a116c9a22), viewer-ios/sw.js (6aa24d9d465abd8b4410ade0a3a01dad00a3b3e3, cache v116). Tests JS simulés de l'ordre des éléments, édition, lecture indépendante, suivant grisé, repli et dernier titre OK. Test tactile/visuel réel et déploiement à confirmer. Aucun changement Android ; futur Manager uniquement.
