@@ -137,8 +137,8 @@ button,input{font:inherit}
 .lyric-bold{font-weight:900}
 .lyric-italic{font-style:italic}
 .lyric-highlight{background:#f7d129;color:#111;border-radius:0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-#inlineLyricsText,#lyricsPreview,#formatSample{position:relative}
-.lyric-highlight-fill{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;user-select:none;-webkit-user-select:none}
+#inlineLyricsText,#lyricsPreview,#formatSample{position:relative;isolation:isolate}
+.lyric-highlight-fill{position:absolute;z-index:-1;left:0;top:0;width:0;height:0;pointer-events:none;user-select:none;-webkit-user-select:none}
 .lyric-highlight-fill>span{position:absolute;display:block;background:#f7d129;pointer-events:none}
 #lyricsInput{display:block;width:100%;flex:1;min-height:110px;resize:none;background:#0d1115;color:#fff;border:1px solid #59636b;border-radius:8px;padding:12px;font:inherit;font-size:24px;line-height:1.32}
 #lyricsInput:focus{outline:2px solid #f7d129;outline-offset:0}
@@ -216,7 +216,15 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 .compact-format #undoLyricsEdit:disabled{opacity:.42;cursor:default}
 .compact-format #saveLyricsEdit{font-size:16px}
 .compact-format #formatHighlight[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff}
-@media(max-width:320px){.lyrics-text-frame>.compact-format{gap:2px;padding:1px 1px 0}.compact-format .editor-mini,.compact-format .format-bold,.compact-format .format-italic,.compact-format .format-highlight{width:26px}.compact-format #toggleLyricsPreview{padding:0 4px}}
+.compact-format #formatCase{width:32px;padding:0;font-size:13px}
+#selectionToolbar .float-case{font-size:15px}
+#selectionToolbar #floatResize{font-size:12px;padding:0 6px}
+#selectionToolbar .resize-actions{gap:3px}
+#selectionToolbar .resize-actions .btn{min-width:28px;width:28px;padding:0;font-size:17px}
+#selectionToolbar .resize-label{font-size:11px;color:#fff;white-space:nowrap}
+#selectionToolbar .resize-actions .btn:disabled{opacity:.35}
+@media(max-width:360px){.compact-format #formatCase{width:27px;font-size:12px}.compact-format #undoLyricsEdit{min-width:45px;padding:0 3px}}
+@media(max-width:360px){.lyrics-text-frame>.compact-format{gap:2px;padding:1px 1px 0}.compact-format .editor-mini,.compact-format .format-bold,.compact-format .format-italic,.compact-format .format-highlight{width:26px}.compact-format #toggleLyricsPreview{padding:0 4px}}
 .song .stage-black-number[hidden]{display:none!important}
 .song.selected .stage-black-number{display:inline-flex;align-items:center;justify-content:center;min-width:max(18px,calc(24px * var(--playlist-scale)));height:max(18px,calc(24px * var(--playlist-scale)));padding:0 3px;background:#080b0e;color:#fff;border-radius:3px;font-size:calc(13px * var(--playlist-scale));font-weight:900;font-variant-numeric:tabular-nums;flex:none}
 </style>
@@ -235,7 +243,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.27 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.28 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -280,6 +288,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
           <button id="formatBold" class="btn dark format-bold" type="button" aria-pressed="false" aria-label="Gras" title="Gras">B</button>
           <button id="formatItalic" class="btn dark format-italic" type="button" aria-pressed="false" aria-label="Italique" title="Italique">I</button>
           <button id="formatHighlight" class="btn yellow format-highlight" type="button" aria-pressed="false" aria-label="Surligner le fond" title="Surligner le fond"></button>
+          <button id="formatCase" class="btn dark" type="button" aria-label="Basculer minuscule/majuscule" title="min/MAJ">aA</button>
           <button id="toggleLyricsPreview" class="btn dark" type="button" aria-pressed="false">Aperçu</button>
           <button id="undoLyricsEdit" class="btn dark" type="button" aria-label="Annuler la dernière action (Undo)" title="Annuler la dernière action" disabled>↶ Undo</button>
           <button id="saveLyricsEdit" class="btn yellow editor-mini" type="button" aria-label="Enregistrer (Save)" title="Save">💾</button>
@@ -290,10 +299,21 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
     </div>
   </div>
   <div id="selectionToolbar" role="toolbar" aria-label="Mise en forme de la sélection" hidden>
-    <div class="selection-actions">
+    <div id="selectionNormalActions" class="selection-actions">
       <button id="floatBold" class="btn dark float-format float-bold" type="button" aria-label="Gras" aria-pressed="false" title="Gras">B</button>
       <button id="floatItalic" class="btn dark float-format float-italic" type="button" aria-label="Italique" aria-pressed="false" title="Italique">I</button>
       <button id="floatHighlight" class="btn yellow float-format" type="button" aria-label="Surligner le fond" aria-pressed="false" title="Surligner le fond"></button>
+      <button id="floatCase" class="btn dark float-format float-case" type="button" aria-label="Basculer minuscule/majuscule" title="min/MAJ">aA</button>
+      <button id="floatResize" class="btn dark" type="button" title="Modifier la taille du surlignage" hidden>Taille</button>
+    </div>
+    <div id="selectionResizeActions" class="selection-actions resize-actions" role="group" aria-label="Modifier la taille du surlignage" hidden>
+      <span class="resize-label">Haut</span>
+      <button id="resizeTopGrow" class="btn dark" type="button" title="Étendre vers le haut" aria-label="Étendre vers le haut">+</button>
+      <button id="resizeTopShrink" class="btn dark" type="button" title="Réduire par le haut" aria-label="Réduire par le haut">−</button>
+      <span class="resize-label">Bas</span>
+      <button id="resizeBottomGrow" class="btn dark" type="button" title="Étendre vers le bas" aria-label="Étendre vers le bas">+</button>
+      <button id="resizeBottomShrink" class="btn dark" type="button" title="Réduire par le bas" aria-label="Réduire par le bas">−</button>
+      <button id="resizeDone" class="btn yellow" type="button" title="Terminer" aria-label="Terminer">✓</button>
     </div>
   </div>
 </dialog>
@@ -326,7 +346,7 @@ let draftText="";
 let draftFormats={bold:[],italic:[],highlight:[]};
 let previewLyrics=false;
 let draftUndoHistory=[],lastDraftSnapshot=null;
-let floatingSelection=null,floatingPress=null,floatingFrame=0,floatPressTimer=0;
+let floatingSelection=null,floatingPress=null,floatingFrame=0,floatPressTimer=0,highlightResize=null;
 let highlightFillObserver=null;
 const highlightFillTargets=new Map();
 try{const stored=Number(localStorage.getItem("ts_viewer_lyrics_size"));if(stored>=14&&stored<=48)lyricsFontSize=stored}catch(_){};
@@ -759,33 +779,45 @@ function lyricsForDisplay(state){
 }
 // Extend a highlighted visual line only when the final visible text run is
 // highlighted. Earlier unselected words remain untouched.
-function highlightTailRects(runs,rightEdge){
-  const valid=runs.filter(r=>r.right>r.left&&r.bottom>r.top).map(r=>({...r,center:(r.top+r.bottom)/2,height:r.bottom-r.top}))
+function highlightBackgroundRects(runs,rightEdge,lineHeight,topLimit=0,bottomLimit=Infinity){
+  const valid=runs.filter(r=>r.bottom>r.top&&(r.right>r.left||r.highlighted)).map(r=>({...r,center:(r.top+r.bottom)/2,height:r.bottom-r.top}))
     .sort((a,b)=>a.center-b.center||a.left-b.left);
   const lines=[];
   for(const run of valid){
     const previous=lines[lines.length-1];
     let line=previous;
     if(!previous||Math.abs(run.center-previous.center)>Math.max(2,Math.min(run.height,previous.height)*.45)){
-      line={center:run.center,height:run.height,last:run};lines.push(line);
+      line={center:run.center,height:run.height,last:run,runs:[]};lines.push(line);
     }else if(run.right>line.last.right+.25||(Math.abs(run.right-line.last.right)<=.25&&!run.highlighted)){
       line.last=run;
     }
+    line.runs.push(run);
   }
-  return lines.flatMap(({last})=>last.highlighted&&rightEdge-last.right>.5?[{
-    left:last.right,top:last.top,width:rightEdge-last.right,height:last.bottom-last.top
-  }]:[]);
+  return lines.flatMap((line,index)=>{
+    const lh=Math.max(line.height,lineHeight||0),prev=lines[index-1],next=lines[index+1];
+    let top=line.center-lh/2,bottom=line.center+lh/2;
+    if(prev&&line.center-prev.center<lh*1.4)top=Math.min(top,(line.center+prev.center)/2-.5);
+    if(next&&next.center-line.center<lh*1.4)bottom=Math.max(bottom,(line.center+next.center)/2+.5);
+    top=Math.max(topLimit,top);bottom=Math.min(bottomLimit,bottom);
+    if(bottom<=top)return [];
+    return line.runs.flatMap(run=>{
+      if(!run.highlighted)return [];
+      const right=run===line.last?Math.max(run.right,rightEdge):run.right;
+      return right>run.left?[{left:run.left,top,width:right-run.left,height:bottom-top,start:run.start,end:run.end}]:[];
+    });
+  });
 }
 function updateHighlightFill(target){
   if(!target?.isConnected||!target.clientWidth||!target.clientHeight)return;
   const previous=target.querySelector(".lyric-highlight-fill");
-  if(!target.querySelector(".lyric-highlight")){previous?.remove();return;}
+  if(!target.querySelector(".lyric-highlight")){target._highlightBands=[];previous?.remove();return;}
   const bounds=target.getBoundingClientRect(),style=getComputedStyle(target);
   const rightEdge=target.clientWidth-(parseFloat(style.paddingRight)||0),runs=[];
   const walker=document.createTreeWalker(target,NodeFilter.SHOW_TEXT),range=document.createRange();
   let node;
   while((node=walker.nextNode())){
     const value=node.nodeValue||"",highlighted=node.parentElement?.classList.contains("lyric-highlight")===true;
+    const startOfHighlight=highlighted?Number(node.parentElement.dataset.highlightStart):null,endOfHighlight=highlighted?Number(node.parentElement.dataset.highlightEnd):null;
     if(!value)continue;
     // Ignore blank characters outside a highlight, so a trailing line break
     // or unselected trailing whitespace cannot interrupt the yellow extension.
@@ -797,10 +829,11 @@ function updateHighlightFill(target){
       runs.push({left:rect.left-bounds.left-target.clientLeft+target.scrollLeft,
         right:rect.right-bounds.left-target.clientLeft+target.scrollLeft,
         top:rect.top-bounds.top-target.clientTop+target.scrollTop,
-        bottom:rect.bottom-bounds.top-target.clientTop+target.scrollTop,highlighted});
+        bottom:rect.bottom-bounds.top-target.clientTop+target.scrollTop,highlighted,start:startOfHighlight,end:endOfHighlight});
     }
   }
-  const tails=highlightTailRects(runs,rightEdge);
+  const tails=highlightBackgroundRects(runs,rightEdge,parseFloat(style.lineHeight)||0,parseFloat(style.paddingTop)||0,target.scrollHeight-(parseFloat(style.paddingBottom)||0));
+  target._highlightBands=tails;
   // A decorative layer has no text nodes, so selection offsets, copy/paste,
   // Undo and the stored formatting ranges are unchanged.
   if(!tails.length){previous?.remove();return;}
@@ -809,7 +842,7 @@ function updateHighlightFill(target){
   const fragment=document.createDocumentFragment();
   for(const rect of tails){
     const band=document.createElement("span");
-    Object.assign(band.style,{left:(rect.left-.35)+"px",top:rect.top+"px",width:(rect.width+.35)+"px",height:rect.height+"px"});
+    Object.assign(band.style,{left:rect.left+"px",top:rect.top+"px",width:rect.width+"px",height:rect.height+"px"});
     fragment.append(band);
   }
   layer.replaceChildren(fragment);
@@ -852,6 +885,10 @@ function renderRichLyrics(target,text,formats){
     const bold=coveredRange(normalized.bold,a,b),italic=coveredRange(normalized.italic,a,b),highlight=coveredRange(normalized.highlight,a,b);
     if(bold||italic||highlight){
       const span=document.createElement("span");span.className=[bold?"lyric-bold":"",italic?"lyric-italic":"",highlight?"lyric-highlight":""].filter(Boolean).join(" ");
+      if(highlight){
+        const full=normalized.highlight.find(([s,e])=>s<=a&&e>=b);
+        if(full){span.dataset.highlightStart=String(full[0]);span.dataset.highlightEnd=String(full[1]);}
+      }
       span.textContent=text.slice(a,b);fragment.append(span);
     }else fragment.append(document.createTextNode(text.slice(a,b)));
   }
@@ -993,6 +1030,7 @@ function recordDraftUndo(){
 }
 function undoLyricsEdit(){
   if(!editingLyrics)return;
+  highlightResize=null;
   syncDraftFormatting();
   const previous=draftUndoHistory.pop();
   if(!previous)return;
@@ -1017,7 +1055,7 @@ const FLOAT_FORMAT_BUTTONS=[["floatBold","bold"],["floatItalic","italic"],["floa
 function clearFloatingSelection(){
   const toolbar=$("selectionToolbar");
   toolbar.hidden=true;toolbar.style.visibility="hidden";
-  floatingSelection=null;floatingPress=null;
+  floatingSelection=null;floatingPress=null;highlightResize=null;
   if(floatingFrame){cancelAnimationFrame(floatingFrame);floatingFrame=0;}
   if(floatPressTimer){clearTimeout(floatPressTimer);floatPressTimer=0;}
 }
@@ -1132,6 +1170,11 @@ function refreshFloatingSelection(){
   if(!selection){clearFloatingSelection();return;}
   const a=selection.start,b=selection.end;
   floatingSelection=selection;
+  if(highlightResize&&(highlightResize.value!==selection.value||highlightResize.start!==a||highlightResize.end!==b||highlightResize.source!==selection.source))highlightResize=null;
+  $("selectionNormalActions").hidden=Boolean(highlightResize);
+  $("selectionResizeActions").hidden=!highlightResize;
+  $("floatResize").hidden=!findSelectionHighlight(selection);
+  if(highlightResize)updateResizeButtons();
   for(const [id,kind] of FLOAT_FORMAT_BUTTONS)$(id).setAttribute("aria-pressed",String(coveredRange(draftFormats[kind],a,b)));
   toolbar.hidden=false;
   scheduleFloatingPosition();
@@ -1146,6 +1189,110 @@ function restoreFloatingSelection(selection){
   }
   floatingSelection=selection;
   return true;
+}
+function findSelectionHighlight(selection){
+  if(!selection)return null;
+  const matches=draftFormats.highlight.filter(([a,b])=>a<selection.end&&b>selection.start);
+  return matches.length===1?matches[0]:null;
+}
+function selectionForHighlight(start,end,source){
+  return {start,end,value:draftText,source,backward:false};
+}
+function selectHighlightAtPreviewTap(event){
+  if(!editingLyrics||!previewLyrics||readPreviewSelection()||event.button>0)return;
+  const preview=$("lyricsPreview"),span=event.target?.closest?.(".lyric-highlight");
+  let a=Number(span?.dataset.highlightStart),b=Number(span?.dataset.highlightEnd);
+  if(!span){
+    const bounds=preview.getBoundingClientRect(),x=event.clientX-bounds.left-preview.clientLeft+preview.scrollLeft,y=event.clientY-bounds.top-preview.clientTop+preview.scrollTop;
+    const band=(preview._highlightBands||[]).find(r=>x>=r.left&&x<=r.left+r.width&&y>=r.top&&y<=r.top+r.height);
+    a=band?.start;b=band?.end;
+  }
+  if(!draftFormats.highlight.some(([s,e])=>s===a&&e===b))return;
+  highlightResize=null;
+  restoreFloatingSelection(selectionForHighlight(a,b,"preview"));updateFormatButtons();
+}
+const lineBeginning=(text,p)=>p<=0?0:text.lastIndexOf("\n",p-1)+1;
+const lineEnding=(text,p)=>{const n=text.indexOf("\n",p);return n<0?text.length:n;};
+function resizedHighlight(text,start,end,action){
+  let a=start,b=end;
+  if(action==="topGrow"){
+    const current=lineBeginning(text,a);
+    a=a>current?current:current>0?lineBeginning(text,current-1):a;
+  }else if(action==="topShrink"){
+    const newline=text.indexOf("\n",a);
+    if(newline>=0&&newline+1<b)a=newline+1;
+  }else if(action==="bottomGrow"){
+    if(b<text.length)b=text[b]==="\n"?lineEnding(text,b+1):lineEnding(text,b);
+  }else if(action==="bottomShrink"){
+    let tail=b;
+    while(tail>a&&text[tail-1]==="\n")tail--;
+    const newline=text.lastIndexOf("\n",tail-1);
+    if(newline>a)b=newline;
+  }
+  return b>a&&text.slice(a,b).trim()?{start:a,end:b}:{start,end};
+}
+const RESIZE_ACTIONS=[["resizeTopGrow","topGrow"],["resizeTopShrink","topShrink"],["resizeBottomGrow","bottomGrow"],["resizeBottomShrink","bottomShrink"]];
+function updateResizeButtons(){
+  if(!highlightResize)return;
+  for(const [id,action] of RESIZE_ACTIONS){
+    const next=resizedHighlight(draftText,highlightResize.start,highlightResize.end,action);
+    $(id).disabled=next.start===highlightResize.start&&next.end===highlightResize.end;
+  }
+}
+function beginHighlightResize(selection){
+  const full=findSelectionHighlight(selection);
+  if(!full)return;
+  const selected=selectionForHighlight(full[0],full[1],selection.source);
+  if(!restoreFloatingSelection(selected))return;
+  highlightResize=selected;updateFormatButtons();
+}
+function resizeSelectedHighlight(action){
+  const old=highlightResize;
+  if(!old||old.value!==draftText)return;
+  syncDraftFormatting();
+  if(!draftFormats.highlight.some(([a,b])=>a===old.start&&b===old.end))return;
+  const next=resizedHighlight(draftText,old.start,old.end,action);
+  if(next.start===old.start&&next.end===old.end)return;
+  draftFormats.highlight=normalizeRanges([
+    ...draftFormats.highlight.filter(([a,b])=>a!==old.start||b!==old.end),[next.start,next.end]
+  ],draftText.length);
+  const full=draftFormats.highlight.find(([a,b])=>a<=next.start&&b>=next.end);
+  recordDraftUndo();
+  if(previewLyrics)renderRichLyrics($("lyricsPreview"),draftText,draftFormats);
+  else showFormatSample(full[0],full[1]);
+  const selection=selectionForHighlight(full[0],full[1],old.source);
+  restoreFloatingSelection(selection);highlightResize=selection;updateFormatButtons();
+  lyricsEditStatus("Taille du surlignage modifiée.");
+}
+function caseSelection(text,formats,start,end){
+  const value=text.slice(start,end),upper=value.toLocaleUpperCase("fr"),lower=value.toLocaleLowerCase("fr");
+  const mode=value===upper?"lower":"upper",replacement=mode==="lower"?lower:upper;
+  const transform=s=>mode==="lower"?s.toLocaleLowerCase("fr"):s.toLocaleUpperCase("fr");
+  const offsets=[0];let oldPos=0,newPos=0;
+  for(const char of value){
+    const size=transform(char).length;
+    for(let i=1;i<=char.length;i++)offsets[oldPos+i]=newPos+Math.round(i*size/char.length);
+    oldPos+=char.length;newPos+=size;
+  }
+  if(newPos!==replacement.length)for(let i=0;i<=value.length;i++)offsets[i]=transform(value.slice(0,i)).length;
+  const delta=replacement.length-value.length;
+  const map=p=>p<=start?p:p>=end?p+delta:start+offsets[p-start];
+  const result=text.slice(0,start)+replacement+text.slice(end);
+  const shifted=Object.fromEntries(FORMAT_KINDS.map(k=>[k,formats[k].map(([a,b])=>[map(a),map(b)])]));
+  return {text:result,formats:normalizedFormats(shifted,result.length),start,end:start+replacement.length,mode};
+}
+function applyCaseSelection(selection){
+  if(!editingLyrics||!selection||!restoreFloatingSelection(selection))return;
+  syncDraftFormatting();
+  const result=caseSelection(draftText,draftFormats,selection.start,selection.end);
+  if(result.text===draftText){lyricsEditStatus("Aucune lettre à modifier.");return;}
+  draftText=result.text;draftFormats=result.formats;
+  $("lyricsInput").value=draftText;
+  const updated={...selection,start:result.start,end:result.end,value:draftText};
+  if(previewLyrics)renderRichLyrics($("lyricsPreview"),draftText,draftFormats);
+  else showFormatSample(result.start,result.end);
+  restoreFloatingSelection(updated);recordDraftUndo();updateFormatButtons();
+  lyricsEditStatus(result.mode==="upper"?"Passage en majuscules.":"Passage en minuscules.");
 }
 function applyFloatingFormat(kind,selection){
   if(!editingLyrics||!selection||!FORMAT_KINDS.includes(kind)||!restoreFloatingSelection(selection))return;
@@ -1166,7 +1313,11 @@ function floatingAction(action){
   const selection=floatingPress||floatingSelection;
   floatingPress=null;if(floatPressTimer){clearTimeout(floatPressTimer);floatPressTimer=0;}
   if(!selection){clearFloatingSelection();return;}
-  applyFloatingFormat(action,selection);
+  if(action==="case"){highlightResize=null;applyCaseSelection(selection);}
+  else if(action==="resize")beginHighlightResize(selection);
+  else if(action==="resizeDone"){highlightResize=null;updateFormatButtons();}
+  else if(RESIZE_ACTIONS.some(([,value])=>value===action))resizeSelectedHighlight(action);
+  else{highlightResize=null;applyFloatingFormat(action,selection);}
 }
 function updateFormatButtons(){
   const input=$("lyricsInput"),selection=previewLyrics?readPreviewSelection():null;
@@ -1192,13 +1343,14 @@ function syncDraftFormatting(){
   updateFormatButtons();
 }
 function applySelectionFormat(kind){
-  if(!editingLyrics||!FORMAT_KINDS.includes(kind))return;
+  if(!editingLyrics||(!FORMAT_KINDS.includes(kind)&&kind!=="case"))return;
   const input=$("lyricsInput");
   const selection=previewLyrics?readPreviewSelection():{
     start:input.selectionStart??0,end:input.selectionEnd??0,value:input.value,source:"input",backward:input.selectionDirection==="backward"
   };
   if(!selection||selection.start===selection.end){lyricsEditStatus("Sélectionne d'abord le passage de texte à mettre en forme.");return;}
-  applyFloatingFormat(kind,selection);
+  highlightResize=null;
+  if(kind==="case")applyCaseSelection(selection);else applyFloatingFormat(kind,selection);
 }
 function setLyricsPreview(open){
   if(open)syncDraftFormatting();
@@ -1453,7 +1605,9 @@ for(const [id,kind] of [["formatBold","bold"],["formatItalic","italic"],["format
   $(id).addEventListener("pointerdown",event=>event.preventDefault());
   $(id).onclick=()=>applySelectionFormat(kind);
 }
-for(const [id,action] of FLOAT_FORMAT_BUTTONS){
+$("formatCase").addEventListener("pointerdown",event=>event.preventDefault());
+$("formatCase").onclick=()=>applySelectionFormat("case");
+for(const [id,action] of [...FLOAT_FORMAT_BUTTONS,["floatCase","case"],["floatResize","resize"],...RESIZE_ACTIONS,["resizeDone","resizeDone"]]){
   const button=$(id);
   button.addEventListener("pointerdown",event=>{
     if(!floatingSelection)return;
@@ -1475,6 +1629,7 @@ $("lyricsPreview").addEventListener("pointerup",()=>setTimeout(()=>{if(editingLy
 $("lyricsPreview").addEventListener("touchend",()=>setTimeout(()=>{if(editingLyrics&&previewLyrics)updateFormatButtons();},100),{passive:true});
 $("lyricsPreview").addEventListener("keyup",()=>{if(editingLyrics&&previewLyrics)updateFormatButtons();});
 $("lyricsPreview").addEventListener("scroll",scheduleFloatingPosition,{passive:true});
+$("lyricsPreview").addEventListener("click",selectHighlightAtPreviewTap);
 $("lyricsDialog").addEventListener("focusin",event=>{
   if(editingLyrics&&previewLyrics&&!$("lyricsPreview").contains(event.target)&&!$("selectionToolbar").contains(event.target)){
     if(readPreviewSelection())window.getSelection()?.removeAllRanges();
