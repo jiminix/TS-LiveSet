@@ -114,7 +114,7 @@ button,input{font:inherit}
 .inline-actions .btn{min-width:48px;min-height:44px}
 .inline-actions .medley-inline{font-size:13px;margin-right:auto}
 .inline-lyrics{min-width:0;padding:10px 12px 15px}
-.inline-lyrics[hidden],#inlineLocalNotice[hidden],#restoreLyrics[hidden]{display:none!important}
+.inline-lyrics[hidden],#inlineLocalNotice[hidden]{display:none!important}
 #inlineLocalNotice{font-size:12px;color:var(--muted);margin:0 0 8px}
 #inlineLyricsText{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.32;color:#fff}
 #inlineLyricsText.is-empty{font-size:15px!important;color:var(--muted)}
@@ -150,8 +150,8 @@ button,input{font:inherit}
 #lyricsInput:focus{outline:2px solid #f7d129;outline-offset:0}
 .lyrics-edit-actions{display:flex;gap:8px;flex-wrap:wrap;flex:none}
 .lyrics-edit-actions .btn{min-height:44px;flex:1}
-#restoreLyrics{color:var(--muted);background:transparent;text-decoration:underline;font-size:13px;border:0;text-align:left;padding:5px;flex:none}
 #lyricsEditStatus{color:var(--muted);font-size:12px;margin:0;flex:none}
+#lyricsEditStatus[hidden]{display:none!important}
 #lyricsEditStatus.error{color:#ffb4a9}
 /* Keep the one-line layout and touch controls proportional to the Manager zoom. */
 .song{min-height:max(32px,calc(43px * var(--playlist-scale)));gap:max(2px,calc(5px * var(--playlist-scale)));padding-top:max(2px,calc(4px * var(--playlist-scale)));padding-bottom:max(2px,calc(4px * var(--playlist-scale)))}
@@ -205,7 +205,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 .compact-format{gap:3px;flex-wrap:nowrap}
 .compact-format .btn{min-height:31px;height:31px;padding:0 6px;font-size:12px}
 .compact-format .editor-mini,.compact-format .format-bold,.compact-format .format-box,.compact-format .format-highlight{width:28px;min-width:0;padding:0;font-size:17px}
-.compact-format #undoLyricsEdit{margin-left:auto}
+.compact-format #undoLyricsEdit{margin-left:auto;width:auto;min-width:52px;padding:0 6px;font-size:12px;white-space:nowrap}
 .compact-format #undoLyricsEdit:disabled{opacity:.42;cursor:default}
 .compact-format #saveLyricsEdit{font-size:16px}
 @media(max-width:320px){.compact-format{gap:2px}.compact-format .editor-mini,.compact-format .format-bold,.compact-format .format-box,.compact-format .format-highlight{width:26px}.compact-format #toggleLyricsPreview{padding:0 4px}}
@@ -227,7 +227,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.19 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.20 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -270,7 +270,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
         <button id="formatBox" class="btn dark format-box" type="button" aria-pressed="false" aria-label="Encadrer" title="Encadrer">□</button>
         <button id="formatHighlight" class="btn yellow format-highlight" type="button" aria-pressed="false" aria-label="Surligner" title="Surligner"></button>
         <button id="toggleLyricsPreview" class="btn dark" type="button" aria-pressed="false">Aperçu</button>
-        <button id="undoLyricsEdit" class="btn dark editor-mini" type="button" aria-label="Annuler la dernière modification (Undo)" title="Undo" disabled>↶</button>
+        <button id="undoLyricsEdit" class="btn dark" type="button" aria-label="Annuler la dernière action (Undo)" title="Annuler la dernière action" disabled>↶ Undo</button>
         <button id="saveLyricsEdit" class="btn yellow editor-mini" type="button" aria-label="Enregistrer (Save)" title="Save">💾</button>
       </div>
       <div id="boxAlignControls" role="group" aria-label="Alignement de l'encadré" hidden>
@@ -278,8 +278,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
         <button id="boxAlignCenter" class="btn dark" type="button" aria-pressed="false" title="Centrer l'encadré">Centre</button>
         <button id="boxAlignRight" class="btn dark" type="button" aria-pressed="false" title="Aligner l'encadré à droite">Droite</button>
       </div>
-      <p id="lyricsEditStatus" role="status">Enregistrement dans ce navigateur uniquement.</p>
-      <button id="restoreLyrics" type="button" hidden>Revenir aux valeurs du Manager</button>
+      <p id="lyricsEditStatus" role="status" hidden></p>
       <div id="formatSample" hidden></div>
       <textarea id="lyricsInput" aria-label="Texte du morceau" spellcheck="false" autocapitalize="off"></textarea>
       <div id="lyricsPreview" hidden></div>
@@ -902,9 +901,11 @@ function selectSong(id,fromNext=false){
     if(displacement)window.scrollBy(0,displacement);
   }
 }
-function lyricsEditStatus(message,error=false){
-  $("lyricsEditStatus").textContent=message;
-  $("lyricsEditStatus").classList.toggle("error",error);
+function lyricsEditStatus(message="",error=false){
+  const status=$("lyricsEditStatus");
+  status.textContent=message;
+  status.hidden=!message;
+  status.classList.toggle("error",error);
 }
 function stageFromEditor(){
   return {stageGuitar:$("stageGuitarInput").checked,stageAcoustic:$("stageAcousticInput").checked,stageKeyboard:$("stageKeyboardInput").checked,
@@ -947,7 +948,7 @@ function undoLyricsEdit(){
   $("formatSample").hidden=true;
   lastDraftSnapshot=draftSnapshot();
   $("undoLyricsEdit").disabled=!draftUndoHistory.length;
-  lyricsEditStatus("Dernière modification annulée.");
+  lyricsEditStatus("Dernière action annulée.");
   updateFormatButtons();
 }
 function updateFormatButtons(){
@@ -1033,8 +1034,7 @@ function openSongEditor(song,payload){
   initialFormatEdit=JSON.stringify(draftFormats);
   setEditorStage(lyricsState.stage);
   initialStageEdit=JSON.stringify(stageFromEditor());
-  $("restoreLyrics").hidden=!lyricsState.hasLocal;
-  lyricsEditStatus("Enregistrement dans ce navigateur uniquement.");
+  lyricsEditStatus();
   updateLyricsSize();
   const dialog=$("lyricsDialog");
   if(!dialog.open)dialog.showModal();
@@ -1079,12 +1079,6 @@ function saveLyricsEdit(){
     lyricsEditStatus("Enregistrement impossible dans ce navigateur. Ton texte reste dans l'éditeur.",true);
     return;
   }
-  finishLyricsEdit();
-}
-function restoreManagerLyrics(){
-  if(!lyricsState?.key||!lyricsState.hasLocal)return;
-  if(!window.confirm("Supprimer les modifications locales de texte, de mise en forme et d'indications de scène ?"))return;
-  try{localStorage.setItem(lyricsState.key+":record","{}")}catch(_){lyricsEditStatus("Impossible de supprimer la modification locale.",true);return}
   finishLyricsEdit();
 }
 function closeSongText(){
@@ -1235,9 +1229,9 @@ function openCode(){
 }
 $("closeLyrics").onclick=closeSongText;
 $("lyricsDialog").addEventListener("cancel",event=>{event.preventDefault();closeSongText()});
+$("undoLyricsEdit").addEventListener("pointerdown",event=>event.preventDefault());
 $("undoLyricsEdit").onclick=undoLyricsEdit;
 $("saveLyricsEdit").onclick=saveLyricsEdit;
-$("restoreLyrics").onclick=restoreManagerLyrics;
 for(const id of ["stageBlackInput","stageRedInput"]){
   $(id).addEventListener("input",()=>{$(id).value=$(id).value.replace(/[^0-9]/g,"").slice(0,2)});
   $(id).addEventListener("blur",()=>{$(id).value=normalizeStageNumber($(id).value)});
