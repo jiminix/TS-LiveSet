@@ -136,6 +136,14 @@ button,input{font:inherit}
 .btn.highlight-swatch[data-color="highlightOrange"]{background:#ffad52;color:#111}
 .btn.highlight-swatch[data-color="highlightGray"]{background:#7e8389;color:#111}
 .btn.highlight-swatch[data-color="highlightMauve"]{background:#c8a9ee;color:#111}
+.btn.highlight-swatch[data-color="highlightMedleyCyan"]{background:#4cc9f0;color:#111}
+.btn.highlight-swatch[data-color="highlightMedleyOrange"]{background:#ffab54;color:#111}
+.btn.highlight-swatch[data-color="highlightMedleyPink"]{background:#df8ceb;color:#111}
+.btn.highlight-swatch[data-color="highlightMedleyMint"]{background:#69d6a5;color:#111}
+.btn.highlight-swatch[data-color="highlightMedleyYellow"]{background:#f4d45c;color:#111}
+.btn.highlight-swatch[data-color="highlightMedleyCoral"]{background:#f47781;color:#111}
+.btn.highlight-swatch[data-color="highlightMedleyBlue"]{background:#859bff;color:#111}
+.btn.highlight-swatch[data-color="highlightMedleyGreen"]{background:#a6d86e;color:#111}
 .btn.highlight-swatch[aria-pressed=true]{box-shadow:inset 0 0 0 2px #111,inset 0 0 0 4px #fff!important}
 .format-edit-row .btn[aria-pressed=true]{box-shadow:inset 0 0 0 2px #f7d129}
 .format-edit-row .btn:disabled{opacity:.45}
@@ -225,8 +233,8 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 #selectionToolbar .selection-actions{display:flex;align-items:center;gap:4px}
 #selectionNormalActions{flex-direction:column;align-items:stretch!important}
 #selectionToolbar .selection-top{display:flex;align-items:center;gap:4px;justify-content:center}
-#selectionToolbar .highlight-palette{justify-content:center;gap:4px}
-#selectionToolbar .highlight-swatch{flex:1;min-width:40px}
+#selectionToolbar .highlight-palette{display:grid;grid-template-columns:repeat(6,minmax(28px,1fr));justify-content:center;gap:4px;width:100%}
+#selectionToolbar .highlight-palette .highlight-swatch{width:100%;min-width:0;height:34px;flex:none}
 #selectionToolbar .btn{min-width:40px;height:40px;padding:0 8px;font-size:14px}
 #selectionToolbar .float-format{width:42px;font-size:20px;padding:0}
 #selectionToolbar .float-bold{font-weight:900}
@@ -243,7 +251,9 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 .compact-format #undoLyricsEdit{margin-left:auto;width:auto;min-width:52px;padding:0 6px;font-size:12px;white-space:nowrap}
 .compact-format #undoLyricsEdit:disabled{opacity:.42;cursor:default}
 .compact-format #saveLyricsEdit{font-size:16px}
-.compact-format .highlight-palette .highlight-swatch{width:21px;min-width:0;height:31px;padding:0}
+.compact-format .highlight-palette{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;order:1;flex:0 0 100%;min-width:0}
+.compact-format .highlight-palette .highlight-swatch{width:100%;min-width:0;height:25px;min-height:25px;padding:0}
+@media(min-width:800px){.compact-format .highlight-palette{order:0;flex:0 1 270px;min-width:220px}.compact-format .highlight-palette .highlight-swatch{height:31px;min-height:31px}}
 .compact-format #formatCase{width:32px;padding:0;font-size:13px}
 .compact-format #formatDivider{width:30px;padding:0;font-size:17px}
 #selectionToolbar #floatDivider{font-size:19px}
@@ -273,7 +283,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.38 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.39 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -318,7 +328,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
           <button id="lyricsLarger" class="btn dark editor-mini" type="button" aria-label="Agrandir le texte" title="Agrandir le texte">+</button>
           <button id="formatBold" class="btn dark format-bold" type="button" aria-pressed="false" aria-label="Gras" title="Gras">B</button>
           <button id="formatItalic" class="btn dark format-italic" type="button" aria-pressed="false" aria-label="Italique" title="Italique">I</button>
-          <div class="highlight-palette" role="group" aria-label="Couleurs de surlignage"><button id="formatHighlight" class="btn format-highlight highlight-swatch" type="button" data-color="highlight" aria-pressed="false" aria-label="Surligner en jaune" title="Jaune"></button><button id="formatOrange" class="btn format-highlight highlight-swatch" type="button" data-color="highlightOrange" aria-pressed="false" aria-label="Surligner en orange" title="Orange"></button><button id="formatGray" class="btn format-highlight highlight-swatch" type="button" data-color="highlightGray" aria-pressed="false" aria-label="Surligner en gris" title="Gris"></button><button id="formatMauve" class="btn format-highlight highlight-swatch" type="button" data-color="highlightMauve" aria-pressed="false" aria-label="Surligner en mauve" title="Mauve"></button></div>
+          <div class="highlight-palette" role="group" aria-label="Couleurs de surlignage"><button id="formatHighlight" class="btn format-highlight highlight-swatch" type="button" data-color="highlight" aria-pressed="false" aria-label="Surligner en jaune" title="Jaune"></button><button id="formatOrange" class="btn format-highlight highlight-swatch" type="button" data-color="highlightOrange" aria-pressed="false" aria-label="Surligner en orange" title="Orange"></button><button id="formatGray" class="btn format-highlight highlight-swatch" type="button" data-color="highlightGray" aria-pressed="false" aria-label="Surligner en gris" title="Gris"></button><button id="formatMauve" class="btn format-highlight highlight-swatch" type="button" data-color="highlightMauve" aria-pressed="false" aria-label="Surligner en mauve" title="Mauve"></button><button id="formatMedleyCyan" class="btn format-highlight highlight-swatch" type="button" data-color="highlightMedleyCyan" aria-pressed="false" aria-label="Surligner en cyan" title="Cyan"></button><button id="formatMedleyOrange" class="btn format-highlight highlight-swatch" type="button" data-color="highlightMedleyOrange" aria-pressed="false" aria-label="Surligner en orange medley" title="Orange medley"></button><button id="formatMedleyPink" class="btn format-highlight highlight-swatch" type="button" data-color="highlightMedleyPink" aria-pressed="false" aria-label="Surligner en rose mauve" title="Rose mauve"></button><button id="formatMedleyMint" class="btn format-highlight highlight-swatch" type="button" data-color="highlightMedleyMint" aria-pressed="false" aria-label="Surligner en vert menthe" title="Vert menthe"></button><button id="formatMedleyYellow" class="btn format-highlight highlight-swatch" type="button" data-color="highlightMedleyYellow" aria-pressed="false" aria-label="Surligner en jaune doré" title="Jaune doré"></button><button id="formatMedleyCoral" class="btn format-highlight highlight-swatch" type="button" data-color="highlightMedleyCoral" aria-pressed="false" aria-label="Surligner en corail" title="Corail"></button><button id="formatMedleyBlue" class="btn format-highlight highlight-swatch" type="button" data-color="highlightMedleyBlue" aria-pressed="false" aria-label="Surligner en bleu pervenche" title="Bleu pervenche"></button><button id="formatMedleyGreen" class="btn format-highlight highlight-swatch" type="button" data-color="highlightMedleyGreen" aria-pressed="false" aria-label="Surligner en vert pomme" title="Vert pomme"></button></div>
           <button id="formatCase" class="btn dark" type="button" aria-label="Basculer minuscule/majuscule" title="min/MAJ">aA</button>
           <button id="formatDivider" class="btn dark" type="button" aria-label="Insérer une ligne en pointillés" title="Séparateur">┄</button>
           <button id="toggleLyricsPreview" class="btn dark" type="button" aria-pressed="false">Aperçu</button>
@@ -339,7 +349,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
       <button id="floatDivider" class="btn dark float-format" type="button" aria-label="Insérer une ligne en pointillés" title="Séparateur">┄</button>
       <button id="floatResize" class="btn dark" type="button" title="Modifier la taille du surlignage" hidden>Taille</button>
       </div>
-      <div class="highlight-palette" role="group" aria-label="Couleurs de surlignage"><button id="floatHighlight" class="btn float-format highlight-swatch" type="button" data-color="highlight" aria-pressed="false" aria-label="Surligner en jaune" title="Jaune"></button><button id="floatOrange" class="btn float-format highlight-swatch" type="button" data-color="highlightOrange" aria-pressed="false" aria-label="Surligner en orange" title="Orange"></button><button id="floatGray" class="btn float-format highlight-swatch" type="button" data-color="highlightGray" aria-pressed="false" aria-label="Surligner en gris" title="Gris"></button><button id="floatMauve" class="btn float-format highlight-swatch" type="button" data-color="highlightMauve" aria-pressed="false" aria-label="Surligner en mauve" title="Mauve"></button></div>
+      <div class="highlight-palette" role="group" aria-label="Couleurs de surlignage"><button id="floatHighlight" class="btn float-format highlight-swatch" type="button" data-color="highlight" aria-pressed="false" aria-label="Surligner en jaune" title="Jaune"></button><button id="floatOrange" class="btn float-format highlight-swatch" type="button" data-color="highlightOrange" aria-pressed="false" aria-label="Surligner en orange" title="Orange"></button><button id="floatGray" class="btn float-format highlight-swatch" type="button" data-color="highlightGray" aria-pressed="false" aria-label="Surligner en gris" title="Gris"></button><button id="floatMauve" class="btn float-format highlight-swatch" type="button" data-color="highlightMauve" aria-pressed="false" aria-label="Surligner en mauve" title="Mauve"></button><button id="floatMedleyCyan" class="btn float-format highlight-swatch" type="button" data-color="highlightMedleyCyan" aria-pressed="false" aria-label="Surligner en cyan" title="Cyan"></button><button id="floatMedleyOrange" class="btn float-format highlight-swatch" type="button" data-color="highlightMedleyOrange" aria-pressed="false" aria-label="Surligner en orange medley" title="Orange medley"></button><button id="floatMedleyPink" class="btn float-format highlight-swatch" type="button" data-color="highlightMedleyPink" aria-pressed="false" aria-label="Surligner en rose mauve" title="Rose mauve"></button><button id="floatMedleyMint" class="btn float-format highlight-swatch" type="button" data-color="highlightMedleyMint" aria-pressed="false" aria-label="Surligner en vert menthe" title="Vert menthe"></button><button id="floatMedleyYellow" class="btn float-format highlight-swatch" type="button" data-color="highlightMedleyYellow" aria-pressed="false" aria-label="Surligner en jaune doré" title="Jaune doré"></button><button id="floatMedleyCoral" class="btn float-format highlight-swatch" type="button" data-color="highlightMedleyCoral" aria-pressed="false" aria-label="Surligner en corail" title="Corail"></button><button id="floatMedleyBlue" class="btn float-format highlight-swatch" type="button" data-color="highlightMedleyBlue" aria-pressed="false" aria-label="Surligner en bleu pervenche" title="Bleu pervenche"></button><button id="floatMedleyGreen" class="btn float-format highlight-swatch" type="button" data-color="highlightMedleyGreen" aria-pressed="false" aria-label="Surligner en vert pomme" title="Vert pomme"></button></div>
     </div>
     <div id="selectionResizeActions" class="selection-actions resize-actions" role="group" aria-label="Modifier la taille du surlignage" hidden>
       <span class="resize-label">Haut</span>
@@ -380,7 +390,7 @@ let initialLyricsInput="";
 let initialStageEdit=null;
 let initialFormatEdit="";
 let draftText="";
-let draftFormats={bold:[],italic:[],highlight:[],highlightOrange:[],highlightGray:[],highlightMauve:[]};
+let draftFormats={bold:[],italic:[],highlight:[],highlightOrange:[],highlightGray:[],highlightMauve:[],highlightMedleyCyan:[],highlightMedleyOrange:[],highlightMedleyPink:[],highlightMedleyMint:[],highlightMedleyYellow:[],highlightMedleyCoral:[],highlightMedleyBlue:[],highlightMedleyGreen:[]};
 let previewLyrics=false;
 let draftUndoHistory=[],lastDraftSnapshot=null;
 let floatingSelection=null,floatingPress=null,floatingFrame=0,floatPressTimer=0,highlightResize=null;
@@ -761,10 +771,10 @@ function normalizeStageNote(value){
   const note=String(value??"").trim().replace(/#/g,"♯");
   return STAGE_NOTES.includes(note)?note:"";
 }
-const HIGHLIGHT_COLORS={"highlight":"#f7d129","highlightOrange":"#ffad52","highlightGray":"#7e8389","highlightMauve":"#c8a9ee"};
+const HIGHLIGHT_COLORS={"highlight":"#f7d129","highlightOrange":"#ffad52","highlightGray":"#7e8389","highlightMauve":"#c8a9ee","highlightMedleyCyan":MEDLEY_COLORS[0],"highlightMedleyOrange":MEDLEY_COLORS[1],"highlightMedleyPink":MEDLEY_COLORS[2],"highlightMedleyMint":MEDLEY_COLORS[3],"highlightMedleyYellow":MEDLEY_COLORS[4],"highlightMedleyCoral":MEDLEY_COLORS[5],"highlightMedleyBlue":MEDLEY_COLORS[6],"highlightMedleyGreen":MEDLEY_COLORS[7]};
 const HIGHLIGHT_KINDS=Object.keys(HIGHLIGHT_COLORS);
 const FORMAT_KINDS=["bold","italic",...HIGHLIGHT_KINDS];
-const FORMAT_BUTTONS=[["formatBold","bold"],["formatItalic","italic"],["formatHighlight","highlight"],["formatOrange","highlightOrange"],["formatGray","highlightGray"],["formatMauve","highlightMauve"]];
+const FORMAT_BUTTONS=[["formatBold","bold"],["formatItalic","italic"],["formatHighlight","highlight"],["formatOrange","highlightOrange"],["formatGray","highlightGray"],["formatMauve","highlightMauve"],["formatMedleyCyan","highlightMedleyCyan"],["formatMedleyOrange","highlightMedleyOrange"],["formatMedleyPink","highlightMedleyPink"],["formatMedleyMint","highlightMedleyMint"],["formatMedleyYellow","highlightMedleyYellow"],["formatMedleyCoral","highlightMedleyCoral"],["formatMedleyBlue","highlightMedleyBlue"],["formatMedleyGreen","highlightMedleyGreen"]];
 function normalizeRanges(ranges,length){
   if(!Array.isArray(ranges)||length<=0)return [];
   const sorted=ranges.slice(0,3000).flatMap(r=>{
@@ -1377,7 +1387,7 @@ function undoLyricsEdit(){
   lyricsEditStatus("Dernière action annulée.");
   updateFormatButtons();
 }
-const FLOAT_FORMAT_BUTTONS=[["floatBold","bold"],["floatItalic","italic"],["floatHighlight","highlight"],["floatOrange","highlightOrange"],["floatGray","highlightGray"],["floatMauve","highlightMauve"]];
+const FLOAT_FORMAT_BUTTONS=[["floatBold","bold"],["floatItalic","italic"],["floatHighlight","highlight"],["floatOrange","highlightOrange"],["floatGray","highlightGray"],["floatMauve","highlightMauve"],["floatMedleyCyan","highlightMedleyCyan"],["floatMedleyOrange","highlightMedleyOrange"],["floatMedleyPink","highlightMedleyPink"],["floatMedleyMint","highlightMedleyMint"],["floatMedleyYellow","highlightMedleyYellow"],["floatMedleyCoral","highlightMedleyCoral"],["floatMedleyBlue","highlightMedleyBlue"],["floatMedleyGreen","highlightMedleyGreen"]];
 function clearFloatingSelection(){
   const toolbar=$("selectionToolbar");
   toolbar.hidden=true;toolbar.style.visibility="hidden";
