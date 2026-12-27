@@ -128,7 +128,12 @@ button,input{font:inherit}
 .format-edit-row .btn{min-height:36px;font-size:13px;flex:none}
 .format-edit-row .format-bold{font-weight:900}
 .format-edit-row .format-italic{font-style:italic;font-weight:700}
-.format-edit-row .format-highlight{background:#f7d129;color:#111}
+.highlight-palette{display:inline-flex;align-items:center;gap:2px;flex:none}
+.btn.highlight-swatch[data-color="highlight"]{background:#f7d129;color:#111}
+.btn.highlight-swatch[data-color="highlightOrange"]{background:#ffad52;color:#111}
+.btn.highlight-swatch[data-color="highlightGray"]{background:#bfc4ca;color:#111}
+.btn.highlight-swatch[data-color="highlightMauve"]{background:#c8a9ee;color:#111}
+.btn.highlight-swatch[aria-pressed=true]{box-shadow:inset 0 0 0 2px #111,inset 0 0 0 4px #fff!important}
 .format-edit-row .btn[aria-pressed=true]{box-shadow:inset 0 0 0 2px #f7d129}
 .format-edit-row .btn:disabled{opacity:.45}
 #formatSample{white-space:pre-wrap;overflow-wrap:anywhere;max-height:88px;overflow:auto;padding:5px 8px;border-left:3px solid #f7d129;font:inherit;font-size:16px;flex:none}
@@ -136,10 +141,10 @@ button,input{font:inherit}
 #lyricsPreview[hidden],#lyricsInput[hidden],#formatSample[hidden]{display:none!important}
 .lyric-bold{font-weight:900}
 .lyric-italic{font-style:italic}
-.lyric-highlight{background:#f7d129;color:#111;border-radius:0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lyric-highlight{background:var(--highlight-color,#f7d129);color:#111;border-radius:0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #inlineLyricsText,#lyricsPreview,#formatSample{position:relative;isolation:isolate}
 .lyric-highlight-fill{position:absolute;z-index:-1;left:0;top:0;width:0;height:0;pointer-events:none;user-select:none;-webkit-user-select:none}
-.lyric-highlight-fill>span{position:absolute;display:block;background:#f7d129;pointer-events:none}
+.lyric-highlight-fill>span{position:absolute;display:block;background:var(--highlight-color,#f7d129);pointer-events:none}
 #lyricsInput{display:block;width:100%;flex:1;min-height:110px;resize:none;background:#0d1115;color:#fff;border:1px solid #59636b;border-radius:8px;padding:12px;font:inherit;font-size:24px;line-height:1.32}
 #lyricsInput:focus{outline:2px solid #f7d129;outline-offset:0}
 .lyrics-edit-actions{display:flex;gap:8px;flex-wrap:wrap;flex:none}
@@ -202,6 +207,10 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 #selectionToolbar{position:fixed;z-index:40;display:flex;width:max-content;max-width:calc(100vw - 12px);padding:4px;gap:4px;background:#202830;border:1px solid #68747e;border-radius:9px;box-shadow:0 3px 14px #0009;visibility:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #selectionToolbar[hidden],#selectionToolbar [hidden]{display:none!important}
 #selectionToolbar .selection-actions{display:flex;align-items:center;gap:4px}
+#selectionNormalActions{flex-direction:column;align-items:stretch!important}
+#selectionToolbar .selection-top{display:flex;align-items:center;gap:4px;justify-content:center}
+#selectionToolbar .highlight-palette{justify-content:center;gap:4px}
+#selectionToolbar .highlight-swatch{flex:1;min-width:40px}
 #selectionToolbar .btn{min-width:40px;height:40px;padding:0 8px;font-size:14px}
 #selectionToolbar .float-format{width:42px;font-size:20px;padding:0}
 #selectionToolbar .float-bold{font-weight:900}
@@ -210,7 +219,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 #selectionToolbar .btn.yellow[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff}
 @media(max-width:320px){#selectionToolbar .selection-actions{gap:2px}#selectionToolbar .btn{padding:0 5px}}
 .lyrics-text-frame{display:flex;flex-direction:column;flex:1;min-width:0;min-height:145px;gap:0;overflow:hidden;border:1px solid #59636b;border-radius:8px;background:#0d1115}
-.lyrics-text-frame>.compact-format{gap:3px;flex-wrap:nowrap;padding:1px 3px 0;background:#202830;border-bottom:1px solid #59636b}
+.lyrics-text-frame>.compact-format{gap:3px;flex-wrap:wrap;padding:1px 3px 0;background:#202830;border-bottom:1px solid #59636b}
 .lyrics-text-frame>#lyricsInput,.lyrics-text-frame>#lyricsPreview{border:0;border-radius:0;margin:0}
 .lyrics-text-frame>#lyricsInput:focus{outline:none;box-shadow:inset 0 0 0 2px #f7d129}
 .compact-format .btn{min-height:31px;height:31px;padding:0 6px;font-size:12px}
@@ -218,7 +227,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 .compact-format #undoLyricsEdit{margin-left:auto;width:auto;min-width:52px;padding:0 6px;font-size:12px;white-space:nowrap}
 .compact-format #undoLyricsEdit:disabled{opacity:.42;cursor:default}
 .compact-format #saveLyricsEdit{font-size:16px}
-.compact-format #formatHighlight[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff}
+.compact-format .highlight-palette .highlight-swatch{width:21px;min-width:0;height:31px;padding:0}
 .compact-format #formatCase{width:32px;padding:0;font-size:13px}
 #selectionToolbar .float-case{font-size:15px}
 #selectionToolbar #floatResize{font-size:12px;padding:0 6px}
@@ -246,7 +255,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.33 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.34 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -291,7 +300,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
           <button id="lyricsLarger" class="btn dark editor-mini" type="button" aria-label="Agrandir le texte" title="Agrandir le texte">+</button>
           <button id="formatBold" class="btn dark format-bold" type="button" aria-pressed="false" aria-label="Gras" title="Gras">B</button>
           <button id="formatItalic" class="btn dark format-italic" type="button" aria-pressed="false" aria-label="Italique" title="Italique">I</button>
-          <button id="formatHighlight" class="btn yellow format-highlight" type="button" aria-pressed="false" aria-label="Surligner le fond" title="Surligner le fond"></button>
+          <div class="highlight-palette" role="group" aria-label="Couleurs de surlignage"><button id="formatHighlight" class="btn format-highlight highlight-swatch" type="button" data-color="highlight" aria-pressed="false" aria-label="Surligner en jaune" title="Jaune"></button><button id="formatOrange" class="btn format-highlight highlight-swatch" type="button" data-color="highlightOrange" aria-pressed="false" aria-label="Surligner en orange" title="Orange"></button><button id="formatGray" class="btn format-highlight highlight-swatch" type="button" data-color="highlightGray" aria-pressed="false" aria-label="Surligner en gris" title="Gris"></button><button id="formatMauve" class="btn format-highlight highlight-swatch" type="button" data-color="highlightMauve" aria-pressed="false" aria-label="Surligner en mauve" title="Mauve"></button></div>
           <button id="formatCase" class="btn dark" type="button" aria-label="Basculer minuscule/majuscule" title="min/MAJ">aA</button>
           <button id="toggleLyricsPreview" class="btn dark" type="button" aria-pressed="false">Aperçu</button>
           <button id="undoLyricsEdit" class="btn dark" type="button" aria-label="Annuler la dernière action (Undo)" title="Annuler la dernière action" disabled>↶ Undo</button>
@@ -304,11 +313,13 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
   </div>
   <div id="selectionToolbar" role="toolbar" aria-label="Mise en forme de la sélection" hidden>
     <div id="selectionNormalActions" class="selection-actions">
+      <div class="selection-top">
       <button id="floatBold" class="btn dark float-format float-bold" type="button" aria-label="Gras" aria-pressed="false" title="Gras">B</button>
       <button id="floatItalic" class="btn dark float-format float-italic" type="button" aria-label="Italique" aria-pressed="false" title="Italique">I</button>
-      <button id="floatHighlight" class="btn yellow float-format" type="button" aria-label="Surligner le fond" aria-pressed="false" title="Surligner le fond"></button>
       <button id="floatCase" class="btn dark float-format float-case" type="button" aria-label="Basculer minuscule/majuscule" title="min/MAJ">aA</button>
       <button id="floatResize" class="btn dark" type="button" title="Modifier la taille du surlignage" hidden>Taille</button>
+      </div>
+      <div class="highlight-palette" role="group" aria-label="Couleurs de surlignage"><button id="floatHighlight" class="btn float-format highlight-swatch" type="button" data-color="highlight" aria-pressed="false" aria-label="Surligner en jaune" title="Jaune"></button><button id="floatOrange" class="btn float-format highlight-swatch" type="button" data-color="highlightOrange" aria-pressed="false" aria-label="Surligner en orange" title="Orange"></button><button id="floatGray" class="btn float-format highlight-swatch" type="button" data-color="highlightGray" aria-pressed="false" aria-label="Surligner en gris" title="Gris"></button><button id="floatMauve" class="btn float-format highlight-swatch" type="button" data-color="highlightMauve" aria-pressed="false" aria-label="Surligner en mauve" title="Mauve"></button></div>
     </div>
     <div id="selectionResizeActions" class="selection-actions resize-actions" role="group" aria-label="Modifier la taille du surlignage" hidden>
       <span class="resize-label">Haut</span>
@@ -349,7 +360,7 @@ let initialLyricsInput="";
 let initialStageEdit=null;
 let initialFormatEdit="";
 let draftText="";
-let draftFormats={bold:[],italic:[],highlight:[]};
+let draftFormats={bold:[],italic:[],highlight:[],highlightOrange:[],highlightGray:[],highlightMauve:[]};
 let previewLyrics=false;
 let draftUndoHistory=[],lastDraftSnapshot=null;
 let floatingSelection=null,floatingPress=null,floatingFrame=0,floatPressTimer=0,highlightResize=null;
@@ -670,7 +681,10 @@ function normalizeStageNote(value){
   const note=String(value??"").trim().replace(/#/g,"♯");
   return STAGE_NOTES.includes(note)?note:"";
 }
-const FORMAT_KINDS=["bold","italic","highlight"];
+const HIGHLIGHT_COLORS={"highlight":"#f7d129","highlightOrange":"#ffad52","highlightGray":"#bfc4ca","highlightMauve":"#c8a9ee"};
+const HIGHLIGHT_KINDS=Object.keys(HIGHLIGHT_COLORS);
+const FORMAT_KINDS=["bold","italic",...HIGHLIGHT_KINDS];
+const FORMAT_BUTTONS=[["formatBold","bold"],["formatItalic","italic"],["formatHighlight","highlight"],["formatOrange","highlightOrange"],["formatGray","highlightGray"],["formatMauve","highlightMauve"]];
 function normalizeRanges(ranges,length){
   if(!Array.isArray(ranges)||length<=0)return [];
   const sorted=ranges.slice(0,3000).flatMap(r=>{
@@ -788,19 +802,45 @@ function automaticChorusRanges(text){
   if(chorusRangeCache.size>=240)chorusRangeCache.delete(chorusRangeCache.keys().next().value);
   chorusRangeCache.set(text,ranges);return ranges;
 }
+function subtractRanges(ranges,cuts,length){
+  const source=normalizeRanges(ranges,length),mask=normalizeRanges(cuts,length),out=[];
+  let j=0;
+  for(const [a,b] of source){
+    let pos=a;
+    while(j<mask.length&&mask[j][1]<=a)j++;
+    for(let k=j;k<mask.length&&mask[k][0]<b;k++){
+      const [s,e]=mask[k];
+      if(s>pos)out.push([pos,Math.min(s,b)]);
+      pos=Math.max(pos,e);
+      if(pos>=b)break;
+    }
+    if(pos<b)out.push([pos,b]);
+  }
+  return out;
+}
 function defaultChorusFormats(text){
-  return {bold:[],italic:[],highlight:automaticChorusRanges(text)};
+  return normalizedFormats({highlight:automaticChorusRanges(text)},text.length);
 }
 function normalizedFormats(value,length){
-  // Legacy framed passages become ordinary yellow highlights on read.
-  // Never alter the underlying text or bold ranges.
-  const bold=normalizeRanges(value?.bold,length);
-  const italic=normalizeRanges(value?.italic,length);
-  const highlight=normalizeRanges([
-    ...normalizeRanges(value?.highlight,length),
-    ...normalizeRanges(value?.box,length)
-  ],length);
-  return {bold,italic,highlight};
+  // Old yellow highlights and legacy frames remain yellow. The explicit
+  // colors take precedence over yellow when an old automatic chorus overlaps.
+  const result={bold:normalizeRanges(value?.bold,length),italic:normalizeRanges(value?.italic,length)};
+  let occupied=[];
+  const normalized={};
+  for(const kind of [...HIGHLIGHT_KINDS].reverse()){
+    const raw=kind==="highlight"?[...normalizeRanges(value?.highlight,length),...normalizeRanges(value?.box,length)]:value?.[kind];
+    normalized[kind]=subtractRanges(raw,occupied,length);
+    occupied=normalizeRanges([...occupied,...normalized[kind]],length);
+  }
+  for(const kind of HIGHLIGHT_KINDS)result[kind]=normalized[kind];
+  return result;
+}
+function setHighlightRange(formats,kind,start,end,length,remove=false){
+  if(!HIGHLIGHT_KINDS.includes(kind)||end<=start)return normalizedFormats(formats,length);
+  const result=normalizedFormats(formats,length);
+  for(const k of HIGHLIGHT_KINDS)result[k]=subtractRanges(result[k],[[start,end]],length);
+  if(!remove)result[kind]=normalizeRanges([...result[kind],[start,end]],length);
+  return result;
 }
 function croppedFormats(formats,a,b){
   const crop=ranges=>ranges.flatMap(([s,e])=>e>a&&s<b?[[Math.max(a,s)-a,Math.min(b,e)-a]]:[]);
@@ -893,7 +933,7 @@ function songTextState(song,payload){
     formats=normalizedFormats(Object.fromEntries(FORMAT_KINDS.map(k=>[k,formats[k].map(([a,b])=>[offsets[a],offsets[b]])])),localText.length);
   }
   if(record?.chorusAutoVersion!==AUTO_CHORUS_VERSION||localText===null){
-    formats.highlight=normalizeRanges([...formats.highlight,...automaticChorusRanges(content)],content.length);
+    formats=normalizedFormats({...formats,highlight:[...formats.highlight,...automaticChorusRanges(content)]},content.length);
   }
   const stage={
     stageGuitar:record?.stageGuitar??baseStage.stageGuitar,
@@ -938,7 +978,7 @@ function highlightBackgroundRects(runs,rightEdge,lineHeight,topLimit=0,bottomLim
     return line.runs.flatMap(run=>{
       if(!run.highlighted)return [];
       const right=run===line.last?Math.max(run.right,rightEdge):run.right;
-      return right>run.left?[{left:run.left,top,width:right-run.left,height:bottom-top,start:run.start,end:run.end}]:[];
+      return right>run.left?[{left:run.left,top,width:right-run.left,height:bottom-top,start:run.start,end:run.end,kind:run.kind}]:[];
     });
   });
 }
@@ -953,6 +993,7 @@ function updateHighlightFill(target){
   while((node=walker.nextNode())){
     const value=node.nodeValue||"",highlighted=node.parentElement?.classList.contains("lyric-highlight")===true;
     const startOfHighlight=highlighted?Number(node.parentElement.dataset.highlightStart):null,endOfHighlight=highlighted?Number(node.parentElement.dataset.highlightEnd):null;
+    const kind=highlighted?node.parentElement.dataset.highlightKind:null;
     if(!value)continue;
     // Ignore blank characters outside a highlight, so a trailing line break
     // or unselected trailing whitespace cannot interrupt the yellow extension.
@@ -964,7 +1005,7 @@ function updateHighlightFill(target){
       runs.push({left:rect.left-bounds.left-target.clientLeft+target.scrollLeft,
         right:rect.right-bounds.left-target.clientLeft+target.scrollLeft,
         top:rect.top-bounds.top-target.clientTop+target.scrollTop,
-        bottom:rect.bottom-bounds.top-target.clientTop+target.scrollTop,highlighted,start:startOfHighlight,end:endOfHighlight});
+        bottom:rect.bottom-bounds.top-target.clientTop+target.scrollTop,highlighted,start:startOfHighlight,end:endOfHighlight,kind});
     }
   }
   const tails=highlightBackgroundRects(runs,rightEdge,parseFloat(style.lineHeight)||0,parseFloat(style.paddingTop)||0,target.scrollHeight-(parseFloat(style.paddingBottom)||0));
@@ -978,6 +1019,7 @@ function updateHighlightFill(target){
   for(const rect of tails){
     const band=document.createElement("span");
     Object.assign(band.style,{left:rect.left+"px",top:rect.top+"px",width:rect.width+"px",height:rect.height+"px"});
+    band.style.setProperty("--highlight-color",HIGHLIGHT_COLORS[rect.kind]||HIGHLIGHT_COLORS.highlight);
     fragment.append(band);
   }
   layer.replaceChildren(fragment);
@@ -1017,11 +1059,13 @@ function renderRichLyrics(target,text,formats){
   for(let i=0;i<positions.length-1;i++){
     const a=positions[i],b=positions[i+1];
     if(a===b)continue;
-    const bold=coveredRange(normalized.bold,a,b),italic=coveredRange(normalized.italic,a,b),highlight=coveredRange(normalized.highlight,a,b);
+    const bold=coveredRange(normalized.bold,a,b),italic=coveredRange(normalized.italic,a,b),highlight=HIGHLIGHT_KINDS.find(kind=>coveredRange(normalized[kind],a,b));
     if(bold||italic||highlight){
       const span=document.createElement("span");span.className=[bold?"lyric-bold":"",italic?"lyric-italic":"",highlight?"lyric-highlight":""].filter(Boolean).join(" ");
       if(highlight){
-        const full=normalized.highlight.find(([s,e])=>s<=a&&e>=b);
+        const full=normalized[highlight].find(([s,e])=>s<=a&&e>=b);
+        span.dataset.highlightKind=highlight;
+        span.style.setProperty("--highlight-color",HIGHLIGHT_COLORS[highlight]);
         if(full){span.dataset.highlightStart=String(full[0]);span.dataset.highlightEnd=String(full[1]);}
       }
       span.textContent=text.slice(a,b);fragment.append(span);
@@ -1190,7 +1234,7 @@ function undoLyricsEdit(){
   lyricsEditStatus("Dernière action annulée.");
   updateFormatButtons();
 }
-const FLOAT_FORMAT_BUTTONS=[["floatBold","bold"],["floatItalic","italic"],["floatHighlight","highlight"]];
+const FLOAT_FORMAT_BUTTONS=[["floatBold","bold"],["floatItalic","italic"],["floatHighlight","highlight"],["floatOrange","highlightOrange"],["floatGray","highlightGray"],["floatMauve","highlightMauve"]];
 function clearFloatingSelection(){
   const toolbar=$("selectionToolbar");
   toolbar.hidden=true;toolbar.style.visibility="hidden";
@@ -1260,7 +1304,7 @@ function textareaSelectionRects(input,start,end){
     return Array.from(range.getClientRects(),r=>({left:r.left,right:r.right,top:r.top,bottom:r.bottom}));
   }finally{mirror.remove();}
 }
-function chooseFloatingPosition(rects,field,viewport,width,height,backward=false){
+function chooseFloatingPosition(rects,field,viewport,width,height,backward=false,touch=false){
   const margin=6,gap=10;
   const visible={left:Math.max(field.left,viewport.left),right:Math.min(field.right,viewport.right),top:Math.max(field.top,viewport.top),bottom:Math.min(field.bottom,viewport.bottom)};
   if(visible.right<=visible.left||visible.bottom<=visible.top||viewport.right-viewport.left<width||viewport.bottom-viewport.top<height)return null;
@@ -1270,6 +1314,17 @@ function chooseFloatingPosition(rects,field,viewport,width,height,backward=false
   const clamp=(n,min,max)=>Math.min(Math.max(min,max),Math.max(min,n));
   const ayTop=clamp(anchor.top,visible.top,visible.bottom),ayBottom=clamp(anchor.bottom,visible.top,visible.bottom);
   const ax=clamp((anchor.left+anchor.right)/2,visible.left,visible.right);
+  if(touch){
+    // Native mobile edit menus are OS overlays; their geometry is not
+    // exposed to the page. Put our palette at the far visible edge instead.
+    const min=viewport.top+margin,max=viewport.bottom-height-margin;
+    const topEdge=clamp(visible.top+margin,min,max),bottomEdge=clamp(visible.bottom-height-margin,min,max);
+    const topSelected=displayed.length?Math.min(...displayed.map(r=>Math.max(visible.top,r.top))):ayTop;
+    const bottomSelected=displayed.length?Math.max(...displayed.map(r=>Math.min(visible.bottom,r.bottom))):ayBottom;
+    const topDistance=topSelected-(topEdge+height),bottomDistance=bottomEdge-bottomSelected;
+    const left=clamp((viewport.left+viewport.right-width)/2,viewport.left+margin,viewport.right-width-margin);
+    return {left,top:bottomDistance>=topDistance?bottomEdge:topEdge};
+  }
   const left=clamp(ax-width/2,viewport.left+margin,viewport.right-width-margin);
   let top=ayBottom+gap;
   if(top+height>viewport.bottom-margin)top=ayTop-height-gap;
@@ -1289,7 +1344,8 @@ function positionFloatingSelection(){
       rects=Array.from(range.getClientRects(),r=>({left:r.left,right:r.right,top:r.top,bottom:r.bottom}));
     }else rects=textareaSelectionRects(input,selection.start,selection.end);
   }catch(_){}
-  const pos=chooseFloatingPosition(rects,field,viewport,toolbar.offsetWidth,toolbar.offsetHeight,selection.backward);
+  const touch=window.matchMedia?.("(pointer: coarse)").matches||navigator.maxTouchPoints>0;
+  const pos=chooseFloatingPosition(rects,field,viewport,toolbar.offsetWidth,toolbar.offsetHeight,selection.backward,touch);
   if(!pos){toolbar.style.visibility="hidden";return;}
   toolbar.style.left=pos.left+"px";toolbar.style.top=pos.top+"px";toolbar.style.visibility="visible";
 }
@@ -1331,7 +1387,7 @@ function restoreFloatingSelection(selection){
 }
 function findSelectionHighlight(selection){
   if(!selection)return null;
-  const matches=draftFormats.highlight.filter(([a,b])=>a<selection.end&&b>selection.start);
+  const matches=HIGHLIGHT_KINDS.flatMap(kind=>draftFormats[kind].filter(([a,b])=>a<selection.end&&b>selection.start).map(([a,b])=>[a,b,kind]));
   return matches.length===1?matches[0]:null;
 }
 function selectionForHighlight(start,end,source){
@@ -1346,7 +1402,7 @@ function selectHighlightAtPreviewTap(event){
     const band=(preview._highlightBands||[]).find(r=>x>=r.left&&x<=r.left+r.width&&y>=r.top&&y<=r.top+r.height);
     a=band?.start;b=band?.end;
   }
-  if(!draftFormats.highlight.some(([s,e])=>s===a&&e===b))return;
+  if(!HIGHLIGHT_KINDS.some(kind=>draftFormats[kind].some(([s,e])=>s===a&&e===b)))return;
   highlightResize=null;
   restoreFloatingSelection(selectionForHighlight(a,b,"preview"));updateFormatButtons();
 }
@@ -1383,24 +1439,23 @@ function beginHighlightResize(selection){
   if(!full)return;
   const selected=selectionForHighlight(full[0],full[1],selection.source);
   if(!restoreFloatingSelection(selected))return;
-  highlightResize=selected;updateFormatButtons();
+  highlightResize={...selected,kind:full[2]};updateFormatButtons();
 }
 function resizeSelectedHighlight(action){
   const old=highlightResize;
   if(!old||old.value!==draftText)return;
   syncDraftFormatting();
-  if(!draftFormats.highlight.some(([a,b])=>a===old.start&&b===old.end))return;
+  if(!HIGHLIGHT_KINDS.includes(old.kind)||!draftFormats[old.kind].some(([a,b])=>a===old.start&&b===old.end))return;
   const next=resizedHighlight(draftText,old.start,old.end,action);
   if(next.start===old.start&&next.end===old.end)return;
-  draftFormats.highlight=normalizeRanges([
-    ...draftFormats.highlight.filter(([a,b])=>a!==old.start||b!==old.end),[next.start,next.end]
-  ],draftText.length);
-  const full=draftFormats.highlight.find(([a,b])=>a<=next.start&&b>=next.end);
+  draftFormats[old.kind]=draftFormats[old.kind].filter(([a,b])=>a!==old.start||b!==old.end);
+  draftFormats=setHighlightRange(draftFormats,old.kind,next.start,next.end,draftText.length);
+  const full=draftFormats[old.kind].find(([a,b])=>a<=next.start&&b>=next.end);
   recordDraftUndo();
   if(previewLyrics)renderRichLyrics($("lyricsPreview"),draftText,draftFormats);
   else showFormatSample(full[0],full[1]);
   const selection=selectionForHighlight(full[0],full[1],old.source);
-  restoreFloatingSelection(selection);highlightResize=selection;updateFormatButtons();
+  restoreFloatingSelection(selection);highlightResize={...selection,kind:old.kind};updateFormatButtons();
   lyricsEditStatus("Taille du surlignage modifiée.");
 }
 function caseSelection(text,formats,start,end){
@@ -1439,13 +1494,14 @@ function applyFloatingFormat(kind,selection){
   const a=selection.start,b=selection.end;
   if(a===b||selection.value!==draftText)return;
   const wasApplied=coveredRange(draftFormats[kind],a,b);
-  draftFormats[kind]=toggleFormatRange(draftFormats[kind],a,b,draftText.length);
+  if(HIGHLIGHT_KINDS.includes(kind))draftFormats=setHighlightRange(draftFormats,kind,a,b,draftText.length,wasApplied);
+  else draftFormats[kind]=toggleFormatRange(draftFormats[kind],a,b,draftText.length);
   recordDraftUndo();
   if(previewLyrics){
     renderRichLyrics($("lyricsPreview"),draftText,draftFormats);
     $("formatSample").hidden=true;
   }else showFormatSample(a,b);
-  lyricsEditStatus(({bold:"Gras",italic:"Italique",highlight:"Surlignage"}[kind])+(wasApplied?" retiré.":" appliqué."));
+  lyricsEditStatus(({bold:"Gras",italic:"Italique"}[kind]||"Surlignage")+(wasApplied?" retiré.":" appliqué."));
   restoreFloatingSelection(selection);updateFormatButtons();
 }
 function floatingAction(action){
@@ -1461,7 +1517,7 @@ function floatingAction(action){
 function updateFormatButtons(){
   const input=$("lyricsInput"),selection=previewLyrics?readPreviewSelection():null;
   const a=previewLyrics?(selection?.start??0):(input.selectionStart??0),b=previewLyrics?(selection?.end??0):(input.selectionEnd??0);
-  for(const [id,kind] of [["formatBold","bold"],["formatItalic","italic"],["formatHighlight","highlight"]]){
+  for(const [id,kind] of FORMAT_BUTTONS){
     $(id).disabled=false;
     $(id).setAttribute("aria-pressed",String(coveredRange(draftFormats[kind],a,b)));
   }
@@ -1742,7 +1798,7 @@ $("lyricsInput").addEventListener("select",updateFormatButtons);
 $("lyricsInput").addEventListener("keyup",updateFormatButtons);
 $("lyricsInput").addEventListener("click",updateFormatButtons);
 $("lyricsInput").addEventListener("selectionchange",updateFormatButtons);
-for(const [id,kind] of [["formatBold","bold"],["formatItalic","italic"],["formatHighlight","highlight"]]){
+for(const [id,kind] of FORMAT_BUTTONS){
   $(id).addEventListener("pointerdown",event=>event.preventDefault());
   $(id).onclick=()=>applySelectionFormat(kind);
 }
