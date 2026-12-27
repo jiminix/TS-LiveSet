@@ -199,3 +199,7 @@ Selon le README : GitHub Actions génère `app-debug.apk` lors des pushes sur `m
 ### 2026-12-27 — Aperçu Manager V1.30
 - Éditeur : suppression des cadres et des fonds des trois icônes guitare électrique, acoustique et clavier. État actif via opacité 100 %, inactif atténué, focus clavier conservé ; zones tactiles et numéros noir/rouge inchangés. Dans la playlist, les icônes étaient déjà non encadrées.
 - viewer-ios/index.html (913d755a4911a84a90399a46886ea77a25a3c515), viewer-ios/sw.js (22b5834d098dc20fcb3ca31a1d3b9753d7a12bca, cache v135). CSS et syntaxe JS vérifiées, contenu main confirmé, déploiement web réussi (run 52030138313). Rendu sur téléphone à confirmer. Aucun changement Android.
+
+### 2026-12-27 — Aperçu Manager V1.31
+- Deux crans d'agrandissement supplémentaires du texte en lecture et dans l'éditeur (48 à 52 px, pas de 2 px ; maximum effectif de l'éditeur adapté au facteur de zoom playlist). Préférences locales, borne du bouton + en lecture et recalcul du surlignage/défilement conservés. Zoom de la playlist et taille compacte des titres en lecture inchangés.
+- viewer-ios/index.html (ebac43ad7f6a89312173dc37aade9ebd2bb35481), viewer-ios/sw.js (dc333c71d331c5fda767aa3dbc0f635195fb75aa, cache v136). Syntaxe JS, tests simulés des nouvelles bornes, retour au cran précédent, taille effective et indépendance du zoom playlist OK. Contenu main confirmé, déploiement web réussi (run 52037448863). Rendu téléphone non vérifié. Aucun changement Android.
