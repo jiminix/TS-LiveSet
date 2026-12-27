@@ -76,6 +76,10 @@ button,input{font:inherit}
 .small{color:var(--muted);font-size:12px;line-height:1.35;margin:9px 0 14px}
 .modal-actions{display:flex;gap:8px}
 .modal-actions .btn{flex:1}
+#modal .card{max-height:calc(100dvh - 40px);overflow:auto}
+.backup-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px;padding-top:12px;border-top:1px solid #59636b}
+.backup-actions .btn{min-height:36px;font-size:12px;padding:4px 5px}
+#backupStatus{font-size:12px;line-height:1.35;color:#e3e7e9;margin:7px 0 0;overflow-wrap:anywhere}
 .footer-playlist{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-width:0;width:100%;max-width:132px;justify-self:start}
 .footer-name-line{display:flex;align-items:baseline;gap:4px;width:100%;min-width:0}
 .footer-playlist .playname{font-size:10px;max-width:100%;text-align:left;flex:1;min-width:0}
@@ -328,7 +332,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.55</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.56</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">+</button>
 <nav id="medleyNavigator" aria-label="Navigation dans le medley" hidden>
   <button id="medleyPrev" class="btn dark" type="button" aria-label="Morceau précédent du medley" title="Précédent">‹</button>
@@ -360,6 +364,12 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
     <input id="codeInput" class="code" maxlength="36" autocomplete="off" autocapitalize="characters" spellcheck="false">
     <div class="small">Entre le même code Internet que celui affiché/utilisé par TS Playlist Manager.<br>Le code est mémorisé sur cet iPhone.</div>
     <div class="modal-actions"><button id="cancelCode" class="btn dark">ANNULER</button><button id="saveCode" class="btn red">CONNECTER</button></div>
+    <div class="backup-actions" role="group" aria-label="Sauvegarde des modifications locales">
+      <button id="exportLocalBackup" class="btn yellow" type="button">Sauvegarder les modifications</button>
+      <button id="importLocalBackup" class="btn dark" type="button">Restaurer une sauvegarde</button>
+      <input id="localBackupFile" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p id="backupStatus" role="status" hidden></p>
   </div>
 </div>
 
@@ -2475,9 +2485,118 @@ function switchPlaylist(target){
   else $("status").textContent="Synchronisation…";
   sync();
 }
+const LOCAL_BACKUP_FORMAT="TS-Playlist-Live-local";
+function backupCode(){return cleanCode(localStorage.getItem(KEY_CODE)||BOOTSTRAP_CODE);}
+function localBackupKeyAllowed(key,code){
+  if(typeof key!=="string"||key.length>4096||!code)return false;
+  const lyrics="ts_viewer_lyrics_edit:"+encodeURIComponent(code)+":";
+  const notes="ts_viewer_listening_notes:"+encodeURIComponent(code)+":";
+  if(key.startsWith(lyrics))return /^[^:]+(?::record)?$/.test(key.slice(lyrics.length));
+  if(key.startsWith(notes))return /^(general|song:[^:]+)$/.test(key.slice(notes.length));
+  return false;
+}
+function makeLocalBackup(storage,code,payload,createdAt){
+  const entries=[];
+  for(let i=0;i<storage.length;i++){
+    const key=storage.key(i);
+    if(!localBackupKeyAllowed(key,code))continue;
+    const value=storage.getItem(key);
+    if(typeof value==="string")entries.push([key,value]);
+  }
+  entries.sort((a,b)=>a[0].localeCompare(b[0]));
+  const songs=new Map();
+  for(const list of [payload?.songs,payload?.manager_backup?.songs,payload?.in_progress?.songs,payload?.en_cours?.songs,payload?.enCours?.songs,payload?.progress?.songs,payload?.with_fred?.songs]){
+    if(Array.isArray(list))for(const song of list){
+      const id=String(song?.id??"").trim();
+      if(id)songs.set(id,String(song?.title??""));
+    }
+  }
+  return {format:LOCAL_BACKUP_FORMAT,version:1,code,createdAt,entries,songs:[...songs].map(([id,title])=>({id,title}))};
+}
+function validateLocalBackup(data,code){
+  if(!data||data.format!==LOCAL_BACKUP_FORMAT||data.version!==1||!Array.isArray(data.entries)||data.entries.length>15000)throw Error("Ce fichier n’est pas une sauvegarde TS Playlist Live compatible.");
+  if(data.code!==code)throw Error("Cette sauvegarde correspond à un autre code Manager. Connecte-toi d’abord au bon code.");
+  const seen=new Set(),entries=[];
+  for(const entry of data.entries){
+    if(!Array.isArray(entry)||entry.length!==2||!localBackupKeyAllowed(entry[0],code)||typeof entry[1]!=="string"||seen.has(entry[0]))throw Error("Fichier de sauvegarde invalide ; aucune donnée modifiée.");
+    seen.add(entry[0]);entries.push([entry[0],entry[1]]);
+  }
+  return entries;
+}
+function planMissingBackupEntries(storage,entries,code){
+  const groups=new Map(),lyricsPrefix="ts_viewer_lyrics_edit:"+encodeURIComponent(code)+":";
+  for(const [key,value] of entries){
+    const group=key.startsWith(lyricsPrefix)?key.replace(/:record$/,""):key;
+    if(!groups.has(group))groups.set(group,new Map());
+    groups.get(group).set(key,value);
+  }
+  const writes=[];let conflicts=0,unchanged=0;
+  for(const [group,values] of groups){
+    // A legacy text and its modern record are one logical song. Restoring a
+    // different record could hide a legacy edit even without overwriting a key.
+    const keys=group.startsWith(lyricsPrefix)?[group,group+":record"]:[group];
+    if(keys.some(key=>{const current=storage.getItem(key);return current!==null&&(!values.has(key)||values.get(key)!==current);})){
+      conflicts++;continue;
+    }
+    for(const [key,value] of values){
+      if(storage.getItem(key)===null)writes.push([key,value]);
+      else unchanged++;
+    }
+  }
+  return {writes,conflicts,unchanged};
+}
+function restoreMissingBackupEntries(storage,writes){
+  const inserted=[];
+  try{
+    for(const [key,value] of writes){
+      if(storage.getItem(key)!==null)throw Error("Une autre modification est apparue pendant la restauration.");
+      storage.setItem(key,value);inserted.push([key,value]);
+    }
+  }catch(error){
+    // Undo only writes made by this restore, never pre-existing values.
+    for(const [key,value] of inserted.reverse())try{if(storage.getItem(key)===value)storage.removeItem(key);}catch(_){}
+    throw error;
+  }
+}
+function setBackupStatus(message=""){
+  const status=$("backupStatus");status.textContent=message;status.hidden=!message;
+}
+function exportLocalBackup(){
+  try{
+    const code=backupCode(),createdAt=new Date().toISOString();
+    if(!code)throw Error("Aucun code Manager configuré.");
+    const backup=makeLocalBackup(localStorage,code,currentPayload,createdAt);
+    if(!backup.entries.length){setBackupStatus("Aucune modification locale enregistrée pour ce code.");return;}
+    const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob),link=document.createElement("a");
+    link.href=url;link.download="TS-Playlist-Modifications-"+createdAt.slice(0,19).replace(/:/g,"-")+".json";
+    document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+    setBackupStatus("Sauvegarde de "+backup.entries.length+" entrée(s) préparée. Vérifie le fichier dans tes téléchargements.");
+  }catch(error){setBackupStatus("Sauvegarde impossible : "+String(error.message||error));}
+}
+async function importLocalBackup(file){
+  if(!file)return;
+  try{
+    if(file.size>20*1024*1024)throw Error("Fichier trop volumineux.");
+    const code=backupCode(),data=JSON.parse(await file.text());
+    if(code!==backupCode())throw Error("Le code Manager a changé ; recommence l’import.");
+    const entries=validateLocalBackup(data,code),plan=planMissingBackupEntries(localStorage,entries,code);
+    if(!plan.writes.length){setBackupStatus("Aucune entrée manquante. "+plan.conflicts+" conflit(s) conservé(s) sans écrasement.");return;}
+    if(!window.confirm("Restaurer "+plan.writes.length+" entrée(s) manquante(s) ? Les modifications présentes et différentes seront conservées."))return;
+    if(code!==backupCode())throw Error("Le code Manager a changé ; aucune donnée modifiée.");
+    // Recheck the whole plan immediately before inserting.
+    const fresh=planMissingBackupEntries(localStorage,entries,code);
+    restoreMissingBackupEntries(localStorage,fresh.writes);
+    lastSignature="";
+    if(currentPayload)render(currentPayload,currentCached);
+    refreshListeningNoteMarks();
+    setBackupStatus(fresh.writes.length+" entrée(s) restaurée(s). "+fresh.conflicts+" conflit(s) conservé(s), sans écrasement.");
+  }catch(error){setBackupStatus("Restauration impossible : "+String(error.message||error));}
+  finally{$("localBackupFile").value="";}
+}
 function openCode(){
   $("codeInput").value=localStorage.getItem(KEY_CODE)||BOOTSTRAP_CODE;
-  $("modal").classList.add("show"); setTimeout(()=>$("codeInput").focus(),50);
+  setBackupStatus();$("modal").classList.add("show");
 }
 $("closeLyrics").onclick=closeSongText;
 $("lyricsDialog").addEventListener("cancel",event=>{event.preventDefault();closeSongText()});
@@ -2584,6 +2703,9 @@ $("progressBtn").onclick=()=>switchPlaylist("progress");
 $("fredBtn").onclick=()=>switchPlaylist("fred");
 $("syncBtn").onclick=()=>window.location.reload();
 $("codeBtn").onclick=openCode;
+$("exportLocalBackup").onclick=exportLocalBackup;
+$("importLocalBackup").onclick=()=>{$("localBackupFile").value="";$("localBackupFile").click();};
+$("localBackupFile").onchange=event=>importLocalBackup(event.target.files?.[0]);
 function isBrowserFullscreen(){return Boolean(document.fullscreenElement||document.webkitFullscreenElement)}
 function isInstalledFullscreen(){return Boolean(window.matchMedia?.("(display-mode: fullscreen)").matches)}
 function canEnterFullscreen(){
