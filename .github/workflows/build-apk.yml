@@ -14,6 +14,9 @@ on:
   workflow_dispatch:
   push:
     branches: [ main ]
+    paths-ignore:
+      - 'viewer-ios/**'
+      - 'PROJECT_HANDOFF.md'
 
 permissions:
   contents: write
