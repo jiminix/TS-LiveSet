@@ -355,13 +355,24 @@ body.lyrics-reading.medley-nav-visible .list.lyrics-focused{padding-bottom:calc(
 .local-dialog .dialog-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
 .local-dialog .dialog-actions .btn{min-height:38px}
 .local-dialog .dialog-error{color:#ffb6b6;margin:6px 0;font-size:13px}
+
+.quick-stage-actions{display:flex;gap:7px;margin-top:8px}
+.quick-stage-actions .btn{flex:1;min-height:37px;font-size:13px}
+#deletedHistoryBtn{grid-column:1/-1}
+#deletedHistoryDialog #deletedHistoryList{max-height:58dvh;overflow:auto}
+.deleted-history-row{display:flex;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #39434c}
+.deleted-history-info{flex:1;min-width:0}
+.deleted-history-title{font-size:16px;font-weight:800;overflow-wrap:anywhere}
+.deleted-history-meta{font-size:12px;color:#b9c0c5;margin-top:3px}
+.deleted-history-row .btn{flex:none;min-height:38px;font-size:13px}
+#deletedHistoryStatus{font-size:13px;color:#ffb6b6;margin:8px 0}
 </style>
 </head>
 <body>
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.59</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.60</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
 <button id="addSongToggle" type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="timerToggle" type="button" aria-pressed="false" aria-label="Afficher les durées des titres" title="Afficher les durées des titres">⏱</button>
@@ -386,6 +397,7 @@ body.lyrics-reading.medley-nav-visible .list.lyrics-focused{padding-bottom:calc(
     <button id="quickStageAcoustic" class="quick-stage-choice" type="button" aria-pressed="false" aria-label="Guitare acoustique"><span class="quick-stage-symbol acoustic-guitar-icon guitar-icon-bg" aria-hidden="true"></span>Acoustique</button>
     <button id="quickStageKeyboard" class="quick-stage-choice" type="button" aria-pressed="false" aria-label="Clavier"><span class="quick-stage-symbol" aria-hidden="true">🎹</span>Clavier</button>
   </div>
+  <div class="quick-stage-actions"><button id="quickStageDelete" class="btn red" type="button" aria-label="Supprimer le titre de la playlist">🗑 Supprimer</button><button id="quickStageHistory" class="btn dark" type="button">↶ Historique</button></div>
   <p id="quickStageStatus" role="status" hidden></p>
 </dialog>
 
@@ -399,6 +411,7 @@ body.lyrics-reading.medley-nav-visible .list.lyrics-focused{padding-bottom:calc(
       <button id="exportLocalBackup" class="btn yellow" type="button">Sauvegarder les modifications</button>
       <button id="importLocalBackup" class="btn dark" type="button">Restaurer une sauvegarde</button>
       <input id="localBackupFile" type="file" accept=".json,application/json" hidden>
+      <button id="deletedHistoryBtn" class="btn dark" type="button">🗑 Historique des suppressions</button>
     </div>
     <p id="backupStatus" role="status" hidden></p>
   </div>
@@ -481,6 +494,11 @@ body.lyrics-reading.medley-nav-visible .list.lyrics-focused{padding-bottom:calc(
 <div class="dialog-actions"><button id="songMetaSearch" class="btn dark" type="button">🔎 Chercher</button><button id="songMetaSave" class="btn yellow" type="button">Valider</button></div>
 </dialog>
 
+<dialog id="deletedHistoryDialog" class="local-dialog" aria-labelledby="deletedHistoryTitle">
+<header><h2 id="deletedHistoryTitle">Titres supprimés</h2><button id="deletedHistoryClose" class="btn dark" type="button" aria-label="Fermer">✕</button></header>
+<div id="deletedHistoryList"></div>
+<p id="deletedHistoryStatus" role="status" hidden></p>
+</dialog>
 <script src="https://www.youtube.com/iframe_api" async></script>
 <script src="./firebase-config.js"></script>
 <script>
@@ -1618,7 +1636,7 @@ function makeStageIcon(icon,label){
 const QUICK_STAGE_FIELDS=[["quickStageGuitar","stageGuitar"],["quickStageAcoustic","stageAcoustic"],["quickStageKeyboard","stageKeyboard"]];
 let quickStageTarget=null;
 function quickStageContext(){
-  if(!quickStageTarget)return null;
+  if(!quickStageTarget||quickStageTarget.playlist!==activePlaylist||quickStageTarget.code!==backupCode())return null;
   const live=renderedSongEntries.get(quickStageTarget.id);
   const entry=live&&keyForSong(live.song)===quickStageTarget.key?live:quickStageTarget.entry;
   if(keyForSong(entry.song)!==quickStageTarget.key)return null;
@@ -1633,7 +1651,7 @@ function openQuickStage(entry){
   if(!entry.info.isConnected||editingLyrics||$("quickStageDialog").open||$("notesDialog").open)return false;
   const key=keyForSong(entry.song);
   if(!key)return false;
-  quickStageTarget={id:entry.id,key,entry};
+  quickStageTarget={id:entry.id,key,entry,code:backupCode(),playlist:activePlaylist};
   $("quickStageTitle").textContent=String(entry.song.title||"Morceau").toUpperCase();
   $("quickStageTitle").title=String(entry.song.title||"Morceau");
   $("quickStageStatus").hidden=true;
@@ -1675,10 +1693,10 @@ function bindStageLongPress(entry){
   let timer=0,press=null,consumed=false;
   function cancel(){if(timer){clearTimeout(timer);timer=0;}press=null;}
   function open(){cancel();if(openQuickStage(entry)){consumed=true;return true;}return false;}
-  info.title="Appui long : instruments";
+  info.title="Appui long : instruments et suppression";
   info.addEventListener("pointerdown",event=>{
     cancel();consumed=false;
-    if(event.isPrimary===false||event.button!==0)return;
+    if(event.isPrimary===false||event.button!==0||event.target.closest("button"))return;
     press={id:event.pointerId,x:event.clientX,y:event.clientY};
     timer=setTimeout(()=>{if(press)open();},480);
   });
@@ -2561,6 +2579,107 @@ function saveLyricsEdit(){
 function closeSongText(){
   if(confirmDiscardLyrics())finishLyricsEdit();
 }
+
+const DELETED_PLAYLISTS=["main","progress","fred"];
+function deletedSongKey(id,playlist,code=backupCode()){
+  const stable=String(id??"").trim();
+  return code&&stable&&DELETED_PLAYLISTS.includes(playlist)?"ts_viewer_deleted_song:"+encodeURIComponent(code)+":"+playlist+":"+encodeURIComponent(stable):null;
+}
+function readDeletedSong(id,playlist,code=backupCode(),strict=false){
+  try{
+    const key=deletedSongKey(id,playlist,code);
+    if(!key)return null;
+    const raw=localStorage.getItem(key);if(raw===null)return null;
+    const value=JSON.parse(raw);
+    if(!value||value.version!==1||value.id!==String(id).trim()||value.playlist!==playlist||typeof value.title!=="string"||typeof value.deleted!=="boolean"||typeof value.deletedAt!=="string")throw Error("Historique invalide");
+    return value;
+  }catch(error){if(strict)throw error;return null;}
+}
+function isLocallyDeleted(song,playlist){
+  return readDeletedSong(song?.id,playlist)?.deleted===true;
+}
+function markSongDeleted(song,playlist,code=backupCode(),at=new Date().toISOString()){
+  const id=String(song?.id??"").trim(),key=deletedSongKey(id,playlist,code);
+  if(!key)throw Error("Identifiant du morceau indisponible");
+  const existing=readDeletedSong(id,playlist,code,true);
+  if(existing?.deleted)return existing;
+  const entry={version:1,id,playlist,title:String(song?.title||"Morceau"),deleted:true,deletedAt:at};
+  localStorage.setItem(key,JSON.stringify(entry));
+  return entry;
+}
+function markSongRestored(id,playlist,code=backupCode(),at=new Date().toISOString()){
+  const current=readDeletedSong(id,playlist,code,true);
+  if(!current?.deleted)return false;
+  // Retain a restoration marker. An older backup must not hide this song again.
+  localStorage.setItem(deletedSongKey(id,playlist,code),JSON.stringify({...current,deleted:false,restoredAt:at}));
+  return true;
+}
+function listDeletedSongs(code=backupCode()){
+  const prefix="ts_viewer_deleted_song:"+encodeURIComponent(code)+":";
+  const entries=[];
+  for(let i=0;i<localStorage.length;i++){
+    const key=localStorage.key(i);if(!key?.startsWith(prefix))continue;
+    const suffix=key.slice(prefix.length),split=suffix.indexOf(":");
+    if(split<0)continue;
+    const playlist=suffix.slice(0,split);
+    if(!DELETED_PLAYLISTS.includes(playlist))continue;
+    try{const id=decodeURIComponent(suffix.slice(split+1)),entry=readDeletedSong(id,playlist,code);if(entry?.deleted)entries.push(entry);}catch(_){}
+  }
+  return entries.sort((a,b)=>b.deletedAt.localeCompare(a.deletedAt)||a.title.localeCompare(b.title));
+}
+function deletedPlaylistName(playlist){return playlist==="progress"?"NEXT":playlist==="fred"?"FRED":"2026";}
+function quickStageDelete(){
+  const target=quickStageTarget,ctx=quickStageContext();
+  if(!target||!ctx||!renderedSongEntries.has(target.id))return;
+  const song=ctx.entry.song,title=String(song.title||"Morceau");
+  if(!window.confirm("Supprimer « "+title+" » de "+deletedPlaylistName(target.playlist)+" ? Tu pourras le restaurer dans l’historique."))return;
+  const status=$("quickStageStatus");
+  try{
+    if(target.code!==backupCode()||target.playlist!==activePlaylist)throw Error("La playlist a changé.");
+    markSongDeleted(song,target.playlist,target.code);
+  }catch(error){status.textContent="Suppression impossible : "+String(error.message||error);status.hidden=false;return;}
+  if(selectedState().id===target.id){selectedState().id=null;selectedState().open=false;}
+  expanded.delete(target.id);
+  $("quickStageDialog").close();
+  lastSignature="";render(currentPayload||ctx.entry.payload||{available:false},currentCached);
+}
+function refreshDeletedHistory(){
+  const code=backupCode(),list=$("deletedHistoryList"),status=$("deletedHistoryStatus");
+  status.hidden=true;list.replaceChildren();
+  try{
+    const entries=listDeletedSongs(code);
+    if(!entries.length){
+      const empty=document.createElement("p");empty.textContent="Aucun titre supprimé.";empty.className="small";list.append(empty);return;
+    }
+    for(const entry of entries){
+      const row=document.createElement("div");row.className="deleted-history-row";
+      const info=document.createElement("div");info.className="deleted-history-info";
+      const title=document.createElement("div");title.className="deleted-history-title";title.textContent=entry.title.toUpperCase();
+      const meta=document.createElement("div");meta.className="deleted-history-meta";
+      const date=new Date(entry.deletedAt);
+      meta.textContent=deletedPlaylistName(entry.playlist)+(Number.isFinite(date.getTime())?" · "+date.toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"");
+      info.append(title,meta);
+      const restore=document.createElement("button");restore.className="btn yellow";restore.type="button";restore.textContent="↶ Restaurer";restore.setAttribute("aria-label","Restaurer "+entry.title+" dans "+deletedPlaylistName(entry.playlist));
+      restore.onclick=()=>{
+        try{
+          if(code!==backupCode())throw Error("Le code Manager a changé.");
+          if(markSongRestored(entry.id,entry.playlist,code)){
+            lastSignature="";render(currentPayload||{available:false},currentCached);
+          }
+          refreshDeletedHistory();
+        }catch(error){status.textContent="Restauration impossible : "+String(error.message||error);status.hidden=false;}
+      };
+      row.append(info,restore);list.append(row);
+    }
+  }catch(error){status.textContent="Historique indisponible.";status.hidden=false;}
+}
+function openDeletedHistory(){
+  if($("quickStageDialog").open)$("quickStageDialog").close();
+  $("modal").classList.remove("show");
+  refreshDeletedHistory();
+  if(!$("deletedHistoryDialog").open)$("deletedHistoryDialog").showModal();
+}
+
 function render(payload,cached=false){
   let source=payload;
   if(activePlaylist==="progress"){
@@ -2582,7 +2701,7 @@ function render(payload,cached=false){
   }
   const remote=mergeBackupMedia(payload,Array.isArray(source?.songs)?source.songs:[]);
   const remoteIds=new Set(remote.map(song=>String(song?.id??"")));
-  const songs=[...remote,...added.filter(song=>!remoteIds.has(song.id))];
+  const songs=[...remote,...added.filter(song=>!remoteIds.has(song.id))].filter(song=>!isLocallyDeleted(song,activePlaylist));
   const name=source?.playlist_name||(activePlaylist==="main"?"TS 2026":activePlaylist==="progress"?"EN COURS":"WITH FRED");
   const sig=activePlaylist+"|"+JSON.stringify(songs)+"|"+name;
   if(sig===lastSignature){refreshSelectedInline(payload);updatePlaylistTotal();return;}
@@ -2667,6 +2786,7 @@ function render(payload,cached=false){
       frag.append(sub);
     }
   });
+  if(!songs.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Aucun titre dans cette playlist.";frag.append(empty);}
   $("list").replaceChildren(frag);
   applyLyricsFocus();updatePlaylistTotal();
 }
@@ -2743,6 +2863,8 @@ function localBackupKeyAllowed(key,code){
   if(key.startsWith(notes))return /^(general|song:[^:]+)$/.test(key.slice(notes.length));
   const added="ts_viewer_added_songs:"+encodeURIComponent(code)+":";
   if(key.startsWith(added))return ["main","progress","fred"].includes(key.slice(added.length));
+  const deleted="ts_viewer_deleted_song:"+encodeURIComponent(code)+":";
+  if(key.startsWith(deleted))return /^(main|progress|fred):[^:]+$/.test(key.slice(deleted.length));
   const video="ts_viewer_video_duration:"+encodeURIComponent(code)+":";
   if(key.startsWith(video))return /^[\w-]{11}$/.test(key.slice(video.length));
   return false;
@@ -2843,6 +2965,7 @@ async function importLocalBackup(file){
     lastSignature="";
     render(currentPayload||{available:false},currentCached);
     refreshListeningNoteMarks();
+    if($("deletedHistoryDialog").open)refreshDeletedHistory();
     setBackupStatus(fresh.writes.length+" entrée(s) restaurée(s). "+fresh.conflicts+" conflit(s) conservé(s), sans écrasement.");
   }catch(error){setBackupStatus("Restauration impossible : "+String(error.message||error));}
   finally{$("localBackupFile").value="";}
@@ -2934,8 +3057,12 @@ window.addEventListener("resize",scheduleMedleyNavigator,{passive:true});
 $("listeningNotesBtn").onclick=()=>openListeningNotes();
 for(const [id,field] of QUICK_STAGE_FIELDS)$(id).onclick=()=>toggleQuickStage(field);
 $("quickStageClose").onclick=()=>$("quickStageDialog").close();
+$("quickStageDelete").onclick=quickStageDelete;
+$("quickStageHistory").onclick=openDeletedHistory;
+$("deletedHistoryBtn").onclick=openDeletedHistory;
+$("deletedHistoryClose").onclick=()=>$("deletedHistoryDialog").close();
 $("quickStageDialog").addEventListener("close",()=>{quickStageTarget=null;});
-window.addEventListener("storage",event=>{if(event.key===null||event.key.startsWith("ts_viewer_listening_notes:"))refreshListeningNoteMarks(event.key);});
+window.addEventListener("storage",event=>{if(event.key===null||event.key.startsWith("ts_viewer_listening_notes:"))refreshListeningNoteMarks(event.key);if(event.key?.startsWith("ts_viewer_deleted_song:"+encodeURIComponent(backupCode())+":")){lastSignature="";render(currentPayload||{available:false},currentCached);if($("deletedHistoryDialog").open)refreshDeletedHistory();}});
 $("notesText").addEventListener("input",()=>{listeningNotesDirty=true;saveListeningNotes();});
 $("notesScope").onchange=switchListeningNotes;
 $("notesClose").onclick=closeListeningNotes;
