@@ -146,6 +146,10 @@ button,input{font:inherit}
 .lyric-divider::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed #cbd0d5;pointer-events:none}
 .lyric-divider.lyric-highlight::after{border-color:#202020}
 .lyric-divider::selection{color:transparent}
+.lyric-divider-line{display:inline-flex;width:100%;max-width:100%;align-items:baseline;vertical-align:baseline;box-sizing:border-box}
+.lyric-divider-title{flex:0 1 auto;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.lyric-divider-line>.lyric-divider{flex:1 1 0;width:auto;min-width:0;max-width:none;margin-left:.3em;align-self:flex-end;height:1.32em;overflow:hidden}
+.lyric-divider-line-highlighted>.lyric-divider::after{border-color:#202020}
 #inlineLyricsText,#lyricsPreview,#formatSample{position:relative;isolation:isolate}
 .lyric-highlight-fill{position:absolute;z-index:-1;left:0;top:0;width:0;height:0;pointer-events:none;user-select:none;-webkit-user-select:none}
 .lyric-highlight-fill>span{position:absolute;display:block;background:var(--highlight-color,#f7d129);pointer-events:none}
@@ -261,7 +265,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.35 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.36 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -1000,6 +1004,8 @@ function updateHighlightFill(target){
   let node;
   while((node=walker.nextNode())){
     const value=node.nodeValue||"",highlighted=node.parentElement?.classList.contains("lyric-highlight")===true;
+    const divider=node.parentElement?.classList.contains("lyric-divider")===true;
+    if(divider&&!highlighted)continue;
     const startOfHighlight=highlighted?Number(node.parentElement.dataset.highlightStart):null,endOfHighlight=highlighted?Number(node.parentElement.dataset.highlightEnd):null;
     const kind=highlighted?node.parentElement.dataset.highlightKind:null;
     if(!value)continue;
@@ -1009,7 +1015,7 @@ function updateHighlightFill(target){
     const end=highlighted?value.length:value.trimEnd().length;
     if(end<=start)continue;
     range.setStart(node,start);range.setEnd(node,end);
-    for(const rect of range.getClientRects()){
+    for(const rect of divider?[node.parentElement.getBoundingClientRect()]:range.getClientRects()){
       runs.push({left:rect.left-bounds.left-target.clientLeft+target.scrollLeft,
         right:rect.right-bounds.left-target.clientLeft+target.scrollLeft,
         top:rect.top-bounds.top-target.clientTop+target.scrollTop,
@@ -1055,7 +1061,19 @@ function refreshHighlightFills(){
   for(const id of ["inlineLyricsText","lyricsPreview","formatSample"])scheduleHighlightFill($(id));
 }
 function dividerRanges(text){
-  return Array.from(text.matchAll(/^[ \t]*-{5,}[ \t]*$/gm),m=>[m.index,m.index+m[0].length]);
+  const found=[];
+  let lineStart=0;
+  for(const line of text.split("\n")){
+    if(/^[ \t]*-{5,}[ \t]*$/.test(line))found.push({start:lineStart,end:lineStart+line.length,lineStart,inline:false});
+    else{
+      const tail=line.match(/[ \t]+-{5,}[ \t]*$/);
+      if(tail&&line.slice(0,tail.index).trim()){
+        found.push({start:lineStart+tail.index,end:lineStart+line.length,lineStart,inline:true});
+      }
+    }
+    lineStart+=line.length+1;
+  }
+  return found;
 }
 function renderRichLyrics(target,text,formats){
   const normalized=normalizedFormats(formats,text.length);
@@ -1066,15 +1084,25 @@ function renderRichLyrics(target,text,formats){
   if(!hasFormatting(normalized)&&!dividers.length){target.textContent=text;scheduleHighlightFill(target);return}
   const breaks=new Set([0,text.length]);
   for(const kind of FORMAT_KINDS)for(const [a,b] of normalized[kind]){breaks.add(a);breaks.add(b)}
-  for(const [a,b] of dividers){breaks.add(a);breaks.add(b);}
-  const positions=[...breaks].filter(p=>!dividers.some(([a,b])=>p>a&&p<b)).sort((a,b)=>a-b);
-  const dividerStarts=new Set(dividers.map(([a])=>a));
+  for(const d of dividers){breaks.add(d.start);breaks.add(d.end);if(d.inline)breaks.add(d.lineStart);}
+  const positions=[...breaks].filter(p=>!dividers.some(d=>p>d.start&&p<d.end)).sort((a,b)=>a-b);
+  const dividerStarts=new Map(dividers.map(d=>[d.start,d]));
+  const inlineStarts=new Map(dividers.filter(d=>d.inline).map(d=>[d.lineStart,d]));
   const fragment=document.createDocumentFragment();
+  let activeLine=null,activeTitle=null;
   for(let i=0;i<positions.length-1;i++){
     const a=positions[i],b=positions[i+1];
     if(a===b)continue;
     const bold=coveredRange(normalized.bold,a,b),italic=coveredRange(normalized.italic,a,b),highlight=HIGHLIGHT_KINDS.find(kind=>coveredRange(normalized[kind],a,b));
-    const divider=dividerStarts.has(a);
+    const line=inlineStarts.get(a);
+    if(line){
+      activeLine=document.createElement("span");activeLine.className="lyric-divider-line";
+      if(HIGHLIGHT_KINDS.some(kind=>coveredRange(normalized[kind],line.start-1,line.start)))activeLine.classList.add("lyric-divider-line-highlighted");
+      activeTitle=document.createElement("span");activeTitle.className="lyric-divider-title";
+      activeLine.append(activeTitle);fragment.append(activeLine);
+    }
+    const divider=dividerStarts.get(a);
+    const parent=activeTitle&&!divider?activeTitle:activeLine&&divider?.inline?activeLine:fragment;
     if(bold||italic||highlight||divider){
       const span=document.createElement("span");span.className=[bold?"lyric-bold":"",italic?"lyric-italic":"",highlight?"lyric-highlight":"",divider?"lyric-divider":""].filter(Boolean).join(" ");
       if(divider)span.dataset.dividerStart=String(a);
@@ -1084,8 +1112,9 @@ function renderRichLyrics(target,text,formats){
         span.style.setProperty("--highlight-color",HIGHLIGHT_COLORS[highlight]);
         if(full){span.dataset.highlightStart=String(full[0]);span.dataset.highlightEnd=String(full[1]);}
       }
-      span.textContent=text.slice(a,b);fragment.append(span);
-    }else fragment.append(document.createTextNode(text.slice(a,b)));
+      span.textContent=text.slice(a,b);parent.append(span);
+    }else parent.append(document.createTextNode(text.slice(a,b)));
+    if(divider?.inline){activeLine=null;activeTitle=null;}
   }
   target.replaceChildren(fragment);
   scheduleHighlightFill(target);
@@ -1505,23 +1534,32 @@ function applyCaseSelection(selection){
   lyricsEditStatus(result.mode==="upper"?"Passage en majuscules.":"Passage en minuscules.");
 }
 function insertDividerAt(text,formats,start,end){
-  // Insert at a logical line boundary, preserving the existing text.
-  // Never add a blank line above or below the dashed separator.
-  const p=Math.max(0,Math.min(text.length,Math.max(start,end)));
-  const newline=text.indexOf("\n",p);
-  const at=p===0||text[p-1]==="\n"?p:newline<0?text.length:newline+1;
-  const prefix=at>0&&text[at-1]!=="\n"?"\n":"";
-  const mark="-----",added=prefix+mark+"\n";
+  // Complete the current title's existing line, rather than adding a row.
+  let p=Math.max(0,Math.min(text.length,Math.max(start,end)));
+  if(start!==end&&p>0&&text[p-1]==="\n")p--;
+  let lineStart=p===0?0:text.lastIndexOf("\n",p-1)+1;
+  let at=text.indexOf("\n",p);
+  if(at<0)at=text.length;
+  // A caret on a new, empty line immediately after a title also refers to
+  // that preceding title. The original newline remains untouched.
+  if(!text.slice(lineStart,at).trim()&&lineStart>0){
+    const previousEnd=lineStart-1,previousStart=previousEnd===0?0:text.lastIndexOf("\n",previousEnd-1)+1;
+    if(text.slice(previousStart,previousEnd).trim()){lineStart=previousStart;at=previousEnd;}
+  }
+  const line=text.slice(lineStart,at),existing=dividerRanges(line)[0];
+  const old=normalizedFormats(formats,text.length);
+  if(existing)return {text,formats:old,caret:at,dividerStart:lineStart+existing.start,unchanged:true};
+  const separator=line.trim()?( /[ \t]$/.test(line)?"":" "):"";
+  const added=separator+"-----";
   const next=text.slice(0,at)+added+text.slice(at);
-  // Preserve the formatting of existing characters, but don't extend a
-  // chosen highlight across the newly inserted line.
-  const old=normalizedFormats(formats,text.length),mapped={};
+  const mapped={};
   for(const kind of FORMAT_KINDS)mapped[kind]=old[kind].flatMap(([a,b])=>{
     if(b<=at)return [[a,b]];
     if(a>=at)return [[a+added.length,b+added.length]];
     return [[a,at],[at+added.length,b+added.length]];
   });
-  return {text:next,formats:normalizedFormats(mapped,next.length),caret:at+added.length,dividerStart:at+prefix.length};
+  const resultLine=line+added,marker=dividerRanges(resultLine)[0];
+  return {text:next,formats:normalizedFormats(mapped,next.length),caret:at+added.length,dividerStart:lineStart+(marker?.start??line.length)};
 }
 function previewCaretOffset(){
   const preview=$("lyricsPreview"),selection=window.getSelection();
@@ -1554,7 +1592,7 @@ function applyDivider(selection=null){
     divider?.scrollIntoView({block:"nearest"});
   }
   $("formatSample").hidden=true;
-  recordDraftUndo();updateFormatButtons();lyricsEditStatus("Séparateur inséré.");
+  recordDraftUndo();updateFormatButtons();lyricsEditStatus(result.unchanged?"Séparateur déjà présent.":"Séparateur en fin de ligne inséré.");
 }
 function applyFloatingFormat(kind,selection){
   if(!editingLyrics||!selection||!FORMAT_KINDS.includes(kind)||!restoreFloatingSelection(selection))return;
