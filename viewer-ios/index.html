@@ -134,16 +134,17 @@ button,input{font:inherit}
 .highlight-palette{display:inline-flex;align-items:center;gap:2px;flex:none}
 .btn.highlight-swatch[data-color="highlight"]{background:#f7d129;color:#111}
 .btn.highlight-swatch[data-color="highlightOrange"]{background:#ffad52;color:#111}
-.btn.highlight-swatch[data-color="highlightGray"]{background:#7e8389;color:#111}
+.btn.highlight-swatch[data-color="highlightGray"]{background:#92979d;color:#111}
 .btn.highlight-swatch[data-color="highlightMauve"]{background:#c8a9ee;color:#111}
 .btn.highlight-swatch[data-color="highlightMedleyCyan"]{background:#4cc9f0;color:#111}
-.btn.highlight-swatch[data-color="highlightMedleyOrange"]{background:#ffab54;color:#111}
+.btn.highlight-swatch[data-color="highlightMedleyOrange"]{background:#ffad52;color:#111}
 .btn.highlight-swatch[data-color="highlightMedleyPink"]{background:#df8ceb;color:#111}
 .btn.highlight-swatch[data-color="highlightMedleyMint"]{background:#69d6a5;color:#111}
-.btn.highlight-swatch[data-color="highlightMedleyYellow"]{background:#f4d45c;color:#111}
+.btn.highlight-swatch[data-color="highlightMedleyYellow"]{background:#f7d129;color:#111}
 .btn.highlight-swatch[data-color="highlightMedleyCoral"]{background:#f47781;color:#111}
 .btn.highlight-swatch[data-color="highlightMedleyBlue"]{background:#859bff;color:#111}
 .btn.highlight-swatch[data-color="highlightMedleyGreen"]{background:#a6d86e;color:#111}
+.highlight-swatch[hidden]{display:none!important}
 .btn.highlight-swatch[aria-pressed=true]{box-shadow:inset 0 0 0 2px #111,inset 0 0 0 4px #fff!important}
 .format-edit-row .btn[aria-pressed=true]{box-shadow:inset 0 0 0 2px #f7d129}
 .format-edit-row .btn:disabled{opacity:.45}
@@ -168,6 +169,12 @@ button,input{font:inherit}
 #lyricsPreview.medley-lyrics{padding-left:22px}
 .medley-marks{position:absolute;z-index:1;left:0;top:0;width:0;height:0;pointer-events:none;user-select:none;-webkit-user-select:none}
 .medley-marks>span{position:absolute;display:block;width:4px;border-radius:2px;pointer-events:none}
+#medleyNavigator{position:fixed;z-index:12;right:calc(6px + env(safe-area-inset-right));bottom:calc(6px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:3px;padding:3px;width:min(252px,calc(100vw - 112px - env(safe-area-inset-left) - env(safe-area-inset-right)));background:rgba(16,21,26,.94);border:1px solid #59636b;border-radius:8px;box-shadow:0 2px 9px #0008}
+#medleyNavigator[hidden],body:not(.lyrics-reading) #medleyNavigator{display:none!important}
+#medleyNavigator .btn{width:37px;min-width:37px;height:40px;padding:0;font-size:23px}
+#medleyNavigator .btn:disabled{opacity:.35}
+#medleyJump{flex:1;min-width:0;height:40px;background:#202830;color:#fff;border:0;border-left:4px solid var(--nav-color,#59636b);border-radius:4px;font-size:12px;font-weight:800;padding:0 3px;text-overflow:ellipsis}
+#medleyJump:disabled{opacity:.6}
 #lyricsInput{display:block;width:100%;flex:1;min-height:110px;resize:none;background:#0d1115;color:#fff;border:1px solid #59636b;border-radius:8px;padding:12px;font:inherit;font-size:24px;line-height:1.32}
 #lyricsInput:focus{outline:2px solid #f7d129;outline-offset:0}
 .lyrics-edit-actions{display:flex;gap:8px;flex-wrap:wrap;flex:none}
@@ -233,7 +240,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 #selectionToolbar .selection-actions{display:flex;align-items:center;gap:4px}
 #selectionNormalActions{flex-direction:column;align-items:stretch!important}
 #selectionToolbar .selection-top{display:flex;align-items:center;gap:4px;justify-content:center}
-#selectionToolbar .highlight-palette{display:grid;grid-template-columns:repeat(6,minmax(28px,1fr));justify-content:center;gap:4px;width:100%}
+#selectionToolbar .highlight-palette{display:grid;grid-template-columns:repeat(var(--floating-palette-count,4),minmax(28px,1fr));justify-content:center;gap:4px;width:100%}
 #selectionToolbar .highlight-palette .highlight-swatch{width:100%;min-width:0;height:34px;flex:none}
 #selectionToolbar .btn{min-width:40px;height:40px;padding:0 8px;font-size:14px}
 #selectionToolbar .float-format{width:42px;font-size:20px;padding:0}
@@ -251,7 +258,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 .compact-format #undoLyricsEdit{margin-left:auto;width:auto;min-width:52px;padding:0 6px;font-size:12px;white-space:nowrap}
 .compact-format #undoLyricsEdit:disabled{opacity:.42;cursor:default}
 .compact-format #saveLyricsEdit{font-size:16px}
-.compact-format .highlight-palette{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;order:1;flex:0 0 100%;min-width:0}
+.compact-format .highlight-palette{display:grid;grid-template-columns:repeat(var(--palette-count,4),minmax(0,1fr));gap:2px;order:1;flex:0 0 100%;min-width:0}
 .compact-format .highlight-palette .highlight-swatch{width:100%;min-width:0;height:25px;min-height:25px;padding:0}
 @media(min-width:800px){.compact-format .highlight-palette{order:0;flex:0 1 270px;min-width:220px}.compact-format .highlight-palette .highlight-swatch{height:31px;min-height:31px}}
 .compact-format #formatCase{width:32px;padding:0;font-size:13px}
@@ -283,7 +290,12 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.39 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.40 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<nav id="medleyNavigator" aria-label="Navigation dans le medley" hidden>
+  <button id="medleyPrev" class="btn dark" type="button" aria-label="Morceau précédent du medley" title="Précédent">‹</button>
+  <select id="medleyJump" aria-label="Choisir le morceau du medley"></select>
+  <button id="medleyNext" class="btn yellow" type="button" aria-label="Morceau suivant du medley" title="Suivant">›</button>
+</nav>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -395,6 +407,8 @@ let previewLyrics=false;
 let draftUndoHistory=[],lastDraftSnapshot=null;
 let floatingSelection=null,floatingPress=null,floatingFrame=0,floatPressTimer=0,highlightResize=null;
 let highlightFillObserver=null;
+let editorMedleyPalette=new Set();
+let medleyNavFrame=0,medleyNavIndex=0,medleyNavKey="",medleyNavOptions="",medleyNavIntent=null;
 const highlightFillTargets=new Map();
 try{const stored=Number(localStorage.getItem("ts_viewer_lyrics_size"));if(stored>=MIN_LYRICS_FONT_SIZE&&stored<=MAX_LYRICS_FONT_SIZE)lyricsFontSize=stored}catch(_){};
 let readingFontSize=lyricsFontSize;
@@ -623,7 +637,7 @@ function savedSongText(song,payload){
   }).join("\n\n");
   return "";
 }
-const MEDLEY_COLORS=["#4cc9f0","#ffab54","#df8ceb","#69d6a5","#f4d45c","#f47781","#859bff","#a6d86e"];
+const MEDLEY_COLORS=["#4cc9f0","#ffad52","#df8ceb","#69d6a5","#f7d129","#f47781","#859bff","#a6d86e"];
 function medleyColor(index){return MEDLEY_COLORS[index%MEDLEY_COLORS.length]}
 function medleyKey(value){
   return String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim();
@@ -649,12 +663,16 @@ function exactMedleyPartStart(text,part,from){
   }
   return -1;
 }
-function cinemaMedleySections(song,payload,text){
-  if(!isCinemaMedley(song)||!text)return [];
+function cinemaMedleyData(song,payload){
   const records=payload?.manager_backup?.songs,id=String(song?.id??"").trim();
   const backup=id&&Array.isArray(records)?records.find(item=>String(item?.id??"").trim()===id):null;
   const titles=Array.isArray(song?.medleyItems)&&song.medleyItems.length?song.medleyItems:Array.isArray(backup?.medleyItems)?backup.medleyItems:[];
   const parts=Array.isArray(song?.medleyLyrics)&&song.medleyLyrics.length?song.medleyLyrics:Array.isArray(backup?.medleyLyrics)?backup.medleyLyrics:[];
+  return {titles,parts};
+}
+function cinemaMedleySections(song,payload,text){
+  if(!isCinemaMedley(song)||!text)return [];
+  const {titles,parts}=cinemaMedleyData(song,payload);
   const lines=[];let offset=0;
   for(const line of text.split("\n")){lines.push({line,start:offset,key:medleyHeadingKey(line)});offset+=line.length+1;}
   const markers=[];let from=0;
@@ -667,19 +685,34 @@ function cinemaMedleySections(song,payload,text){
     const part=exactMedleyPartStart(text,parts[i],from);
     const start=heading&&(part<0||heading.start<=part)?heading.start:part;
     if(start<from||start<0)continue;
-    markers.push({start,index:i});from=start+1;
+    markers.push({start,index:i,title:title||("Morceau "+(i+1))});from=start+1;
   }
   // If the combined text has its own clearly marked titles but no metadata
   // match, use those explicit titles (not chorus/verse/intro headings).
   if(!markers.length){
     const headings=dividerRanges(text).filter(d=>d.inline&&!lyricSectionKind(text.slice(d.lineStart,d.start)));
-    if(headings.length>=2)headings.forEach((d,i)=>markers.push({start:d.lineStart,index:i}));
+    if(headings.length>=2)headings.forEach((d,i)=>markers.push({start:d.lineStart,index:i,title:text.slice(d.lineStart,d.start).trim()}));
   }
   return markers.flatMap((m,i)=>{
     let end=markers[i+1]?.start??text.length;
     while(end>m.start&&/\s/.test(text[end-1]))end--;
-    return end>m.start?[{start:m.start,end,color:medleyColor(m.index),index:m.index}]:[];
+    return end>m.start?[{start:m.start,end,color:medleyColor(m.index),index:m.index,title:m.title}]:[];
   });
+}
+function activeCinemaMedleyColors(payload,editorState=null){
+  const colors=new Set(),seen=new Set(),sources=[payload,payload?.in_progress,payload?.en_cours,payload?.enCours,payload?.progress,payload?.with_fred,payload?.manager_backup];
+  const songs=[...(editorState?.song?[editorState.song]:[]),...sources.flatMap(source=>Array.isArray(source?.songs)?source.songs:[])];
+  for(const song of songs){
+    if(!isCinemaMedley(song))continue;
+    const id=String(song?.id??"").trim(),key=id||medleyKey(song?.title);
+    if(seen.has(key))continue;seen.add(key);
+    const {titles}=cinemaMedleyData(song,payload);
+    for(let i=0;i<titles.length;i++)colors.add(medleyColor(i));
+    const state=editorState?.song===song?editorState:songTextState(song,payload);
+    const content=state.localText??state.managerText;
+    for(const section of cinemaMedleySections(song,payload,content))colors.add(section.color);
+  }
+  return colors;
 }
 function playlistScale(){return Math.max(.62,Math.min(1.18,1+playlistZoom*.076))}
 function effectiveLyricsFontSize(){return Math.max(Math.round(MIN_LYRICS_FONT_SIZE*.62),Math.min(Math.round(MAX_LYRICS_FONT_SIZE*1.18),Math.round(lyricsFontSize*playlistScale())))}
@@ -771,7 +804,8 @@ function normalizeStageNote(value){
   const note=String(value??"").trim().replace(/#/g,"♯");
   return STAGE_NOTES.includes(note)?note:"";
 }
-const HIGHLIGHT_COLORS={"highlight":"#f7d129","highlightOrange":"#ffad52","highlightGray":"#7e8389","highlightMauve":"#c8a9ee","highlightMedleyCyan":MEDLEY_COLORS[0],"highlightMedleyOrange":MEDLEY_COLORS[1],"highlightMedleyPink":MEDLEY_COLORS[2],"highlightMedleyMint":MEDLEY_COLORS[3],"highlightMedleyYellow":MEDLEY_COLORS[4],"highlightMedleyCoral":MEDLEY_COLORS[5],"highlightMedleyBlue":MEDLEY_COLORS[6],"highlightMedleyGreen":MEDLEY_COLORS[7]};
+const HIGHLIGHT_COLORS={"highlight":"#f7d129","highlightOrange":"#ffad52","highlightGray":"#92979d","highlightMauve":"#c8a9ee","highlightMedleyCyan":MEDLEY_COLORS[0],"highlightMedleyOrange":MEDLEY_COLORS[1],"highlightMedleyPink":MEDLEY_COLORS[2],"highlightMedleyMint":MEDLEY_COLORS[3],"highlightMedleyYellow":MEDLEY_COLORS[4],"highlightMedleyCoral":MEDLEY_COLORS[5],"highlightMedleyBlue":MEDLEY_COLORS[6],"highlightMedleyGreen":MEDLEY_COLORS[7]};
+const HIGHLIGHT_ALIASES={highlightMedleyOrange:"highlightOrange",highlightMedleyYellow:"highlight"};
 const HIGHLIGHT_KINDS=Object.keys(HIGHLIGHT_COLORS);
 const FORMAT_KINDS=["bold","italic",...HIGHLIGHT_KINDS];
 const FORMAT_BUTTONS=[["formatBold","bold"],["formatItalic","italic"],["formatHighlight","highlight"],["formatOrange","highlightOrange"],["formatGray","highlightGray"],["formatMauve","highlightMauve"],["formatMedleyCyan","highlightMedleyCyan"],["formatMedleyOrange","highlightMedleyOrange"],["formatMedleyPink","highlightMedleyPink"],["formatMedleyMint","highlightMedleyMint"],["formatMedleyYellow","highlightMedleyYellow"],["formatMedleyCoral","highlightMedleyCoral"],["formatMedleyBlue","highlightMedleyBlue"],["formatMedleyGreen","highlightMedleyGreen"]];
@@ -914,6 +948,12 @@ function defaultChorusFormats(text){
 function normalizedFormats(value,length){
   // Old yellow highlights and legacy frames remain yellow. The explicit
   // colors take precedence over yellow when an old automatic chorus overlaps.
+  const source={...value};
+  for(const [alias,canonical] of Object.entries(HIGHLIGHT_ALIASES)){
+    source[canonical]=normalizeRanges([...normalizeRanges(source[canonical],length),...normalizeRanges(source[alias],length)],length);
+    source[alias]=[];
+  }
+  value=source;
   const result={bold:normalizeRanges(value?.bold,length),italic:normalizeRanges(value?.italic,length)};
   let occupied=[];
   const normalized={};
@@ -926,6 +966,7 @@ function normalizedFormats(value,length){
   return result;
 }
 function setHighlightRange(formats,kind,start,end,length,remove=false){
+  kind=HIGHLIGHT_ALIASES[kind]||kind;
   if(!HIGHLIGHT_KINDS.includes(kind)||end<=start)return normalizedFormats(formats,length);
   const result=normalizedFormats(formats,length);
   for(const k of HIGHLIGHT_KINDS)result[k]=subtractRanges(result[k],[[start,end]],length);
@@ -1074,7 +1115,8 @@ function highlightBackgroundRects(runs,rightEdge,lineHeight,topLimit=0,bottomLim
 }
 function updateMedleyMarks(target){
   const old=target.querySelector(".medley-marks"),sections=target._medleySections||[];
-  if(!sections.length){old?.remove();return;}
+  target._medleyAnchors=[];
+  if(!sections.length){old?.remove();if(target.id==="inlineLyricsText")scheduleMedleyNavigator();return;}
   const bounds=target.getBoundingClientRect(),style=getComputedStyle(target);
   const x=Math.max(0,(parseFloat(style.paddingLeft)||0)-8),nodes=[];
   const walker=document.createTreeWalker(target,NodeFilter.SHOW_TEXT);let node,offset=0;
@@ -1089,12 +1131,14 @@ function updateMedleyMarks(target){
     if(!rects.length)continue;
     const top=Math.min(...rects.map(r=>r.top))-bounds.top-target.clientTop+target.scrollTop;
     const bottom=Math.max(...rects.map(r=>r.bottom))-bounds.top-target.clientTop+target.scrollTop;
+    target._medleyAnchors.push({...section,top,bottom});
     const band=document.createElement("span");
     Object.assign(band.style,{left:x+"px",top:top+"px",height:Math.max(1,bottom-top)+"px",background:section.color});
     fragment.append(band);
   }
   layer.replaceChildren(fragment);
   if(!old)target.append(layer);
+  if(target.id==="inlineLyricsText")scheduleMedleyNavigator();
 }
 function updateHighlightFill(target){
   if(!target?.isConnected||!target.clientWidth||!target.clientHeight)return;
@@ -1184,7 +1228,7 @@ function renderRichLyrics(target,text,formats,sections=[]){
   target.classList.toggle("medley-lyrics",sections.length>0);
   const signature=JSON.stringify([text,normalized,sections]);
   if(target._richLyricsSignature===signature)return;
-  target._richLyricsSignature=signature;
+  target._richLyricsSignature=signature;target._medleyAnchors=[];
   const dividers=dividerRanges(text);
   if(!hasFormatting(normalized)&&!dividers.length){target.textContent=text;scheduleHighlightFill(target);return}
   const breaks=new Set([0,text.length]);
@@ -1284,6 +1328,67 @@ function buildSelectedDetails(entry){
   section.append(body);
   return section;
 }
+function medleyNavigationContext(){
+  const state=selectedState(),entry=renderedSongEntries.get(state.id),text=$("inlineLyricsText");
+  if(!state.open||!entry||!isCinemaMedley(entry.song)||!text||!$("list").classList.contains("lyrics-focused"))return null;
+  return {key:activePlaylist+":"+entry.id,text,sections:text._medleySections||[],anchors:text._medleyAnchors||[]};
+}
+function scheduleMedleyNavigator(){
+  if(!medleyNavFrame)medleyNavFrame=requestAnimationFrame(()=>{medleyNavFrame=0;syncMedleyNavigator();});
+}
+function medleyHeaderBottom(){
+  return Math.max(0,document.querySelector(".top")?.getBoundingClientRect().bottom||0)+8;
+}
+function medleyAnchorTop(text,anchor){
+  return text.getBoundingClientRect().top+text.clientTop+anchor.top-text.scrollTop;
+}
+function currentMedleyPart(positions,headerBottom,scrollTop,maxScroll,viewportHeight){
+  if(!positions.length)return 0;
+  let current=0;
+  for(let i=0;i<positions.length;i++)if(positions[i]<=headerBottom+2)current=i;
+  if(maxScroll>2&&scrollTop>=maxScroll-2&&positions.at(-1)<viewportHeight-48)current=positions.length-1;
+  return current;
+}
+function syncMedleyNavigator(){
+  const nav=$("medleyNavigator"),select=$("medleyJump"),prev=$("medleyPrev"),next=$("medleyNext"),ctx=medleyNavigationContext();
+  if(!ctx){nav.hidden=true;medleyNavKey="";medleyNavIntent=null;return;}
+  nav.hidden=false;
+  const key=ctx.key+"|"+JSON.stringify(ctx.sections);
+  if(medleyNavKey!==key){medleyNavKey=key;medleyNavIntent=null;medleyNavIndex=0;}
+  const options=ctx.anchors.map(a=>[a.index,a.title,a.color]);
+  const signature=JSON.stringify(options);
+  if(signature!==medleyNavOptions||!select.options.length){
+    medleyNavOptions=signature;
+    const fragment=document.createDocumentFragment();
+    if(!options.length){
+      const o=document.createElement("option");o.value="";o.textContent="Aucun repère";fragment.append(o);
+    }else options.forEach(([index,title],i)=>{
+      const o=document.createElement("option");o.value=String(i);o.textContent=(index+1)+". "+title;fragment.append(o);
+    });
+    select.replaceChildren(fragment);
+  }
+  const root=document.scrollingElement||document.documentElement,top=root.scrollTop,max=Math.max(0,root.scrollHeight-root.clientHeight);
+  if(medleyNavIntent&&(Math.abs(top-medleyNavIntent.top)<=3||Date.now()<medleyNavIntent.until)&&medleyNavIntent.index<options.length)medleyNavIndex=medleyNavIntent.index;
+  else{
+    medleyNavIntent=null;
+    medleyNavIndex=currentMedleyPart(ctx.anchors.map(a=>medleyAnchorTop(ctx.text,a)),medleyHeaderBottom(),top,max,window.innerHeight);
+  }
+  const count=options.length;
+  select.disabled=!count;select.value=count?String(medleyNavIndex):"";
+  select.title=count?options[medleyNavIndex][1]:"Morceaux non repérés dans le texte";
+  select.style.setProperty("--nav-color",count?options[medleyNavIndex][2]:"#59636b");
+  prev.disabled=!count||medleyNavIndex<=0;next.disabled=!count||medleyNavIndex>=count-1;
+}
+function goMedleyPart(index){
+  const ctx=medleyNavigationContext();
+  if(!ctx||!Number.isInteger(index)||index<0||index>=ctx.anchors.length)return;
+  const root=document.scrollingElement||document.documentElement;
+  const max=Math.max(0,root.scrollHeight-root.clientHeight);
+  const top=Math.max(0,Math.min(max,Math.round(root.scrollTop+medleyAnchorTop(ctx.text,ctx.anchors[index])-medleyHeaderBottom())));
+  medleyNavIntent={index,top,until:Date.now()+250};medleyNavIndex=index;
+  window.scrollTo(0,top);
+  syncMedleyNavigator();scheduleMedleyNavigator();setTimeout(scheduleMedleyNavigator,300);
+}
 function applyLyricsFocus(){
   const list=$("list"),state=selectedState(),entry=renderedSongEntries.get(state.id);
   const locked=Boolean(state.open&&entry);
@@ -1298,12 +1403,14 @@ function applyLyricsFocus(){
     if(visible)delete child.dataset.focusHidden;
     else child.dataset.focusHidden="true";
   }
+  syncMedleyNavigator();
   return locked;
 }
 function selectSong(id,fromNext=false){
   const entry=renderedSongEntries.get(id);
   if(!entry)return;
   const state=selectedState();
+  medleyNavIntent=null;
   const wasFocused=$("list").classList.contains("lyrics-focused");
   const before=entry.row.getBoundingClientRect().top;
   const prior=$("selectedSongDetails");
@@ -1735,7 +1842,20 @@ function floatingAction(action){
   else if(RESIZE_ACTIONS.some(([,value])=>value===action))resizeSelectedHighlight(action);
   else{highlightResize=null;applyFloatingFormat(action,selection);}
 }
+function visibleHighlightKinds(colors,formats){
+  return HIGHLIGHT_KINDS.filter((kind,i)=>i<4||(!HIGHLIGHT_ALIASES[kind]&&(colors.has(HIGHLIGHT_COLORS[kind])||formats?.[kind]?.length)));
+}
+function updatePaletteVisibility(){
+  const kinds=visibleHighlightKinds(editorMedleyPalette,draftFormats),visible=new Set(kinds);
+  for(const [id,kind] of [...FORMAT_BUTTONS,...FLOAT_FORMAT_BUTTONS]){
+    if(HIGHLIGHT_KINDS.includes(kind))$(id).hidden=!visible.has(kind);
+  }
+  const dialog=$("lyricsDialog");
+  dialog.style.setProperty("--palette-count",String(kinds.length));
+  dialog.style.setProperty("--floating-palette-count",String(Math.min(6,kinds.length)));
+}
 function updateFormatButtons(){
+  updatePaletteVisibility();
   const input=$("lyricsInput"),selection=previewLyrics?readPreviewSelection():null;
   const a=previewLyrics?(selection?.start??0):(input.selectionStart??0),b=previewLyrics?(selection?.end??0):(input.selectionEnd??0);
   for(const [id,kind] of FORMAT_BUTTONS){
@@ -1793,6 +1913,7 @@ function openSongEditor(song,payload){
   $("lyricsInput").value=lyricsState.localText!==null?lyricsState.localText:lyricsState.managerText;
   initialLyricsInput=$("lyricsInput").value;draftText=initialLyricsInput;
   draftFormats=normalizedFormats(lyricsState.formats,draftText.length);
+  editorMedleyPalette=activeCinemaMedleyColors(payload,lyricsState);
   initialFormatEdit=JSON.stringify(draftFormats);
   setEditorStage(lyricsState.stage);
   initialStageEdit=JSON.stringify(stageFromEditor());
@@ -2059,6 +2180,11 @@ $("lyricsDialog").addEventListener("focusin",event=>{
   }
 });
 $("lyricsEditor").addEventListener("scroll",scheduleFloatingPosition,{passive:true});
+$("medleyPrev").onclick=()=>goMedleyPart(medleyNavIndex-1);
+$("medleyNext").onclick=()=>goMedleyPart(medleyNavIndex+1);
+$("medleyJump").onchange=()=>{if($("medleyJump").value!=="")goMedleyPart(Number($("medleyJump").value));};
+window.addEventListener("scroll",scheduleMedleyNavigator,{passive:true});
+window.addEventListener("resize",scheduleMedleyNavigator,{passive:true});
 window.addEventListener("resize",updateEditorViewport,{passive:true});
 window.visualViewport?.addEventListener("resize",updateEditorViewport,{passive:true});
 window.visualViewport?.addEventListener("scroll",updateEditorViewport,{passive:true});
