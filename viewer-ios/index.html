@@ -78,12 +78,25 @@ button,input{font:inherit}
 .small{color:var(--muted);font-size:12px;line-height:1.35;margin:9px 0 14px}
 .modal-actions{display:flex;gap:8px}
 .modal-actions .btn{flex:1}
-.footer-playlist{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-width:0;flex:0 0 35%}
+.footer-playlist{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-width:0;flex:0 0 max(35%,124px)}
 .footer-name-line{display:flex;align-items:baseline;gap:4px;width:100%;min-width:0}
 .footer-playlist .playname{font-size:10px;max-width:100%;text-align:left;flex:1;min-width:0}
 .footer-playlist .count{font-size:9px;flex:none}
 .footer-zoom{display:flex;gap:5px}
 .footer-zoom .btn{width:38px;height:32px;min-height:32px;padding:0;font-size:19px;line-height:1}
+#listeningNotesBtn{font-size:20px}
+#notesDialog{box-sizing:border-box;width:min(560px,calc(100vw - 24px));height:min(440px,calc(var(--notes-viewport-height,100dvh) - 24px));max-height:calc(var(--notes-viewport-height,100dvh) - 24px);padding:0;border:1px solid #59636b;border-radius:12px;background:#202830;color:#fff;overflow:hidden}
+#notesDialog::backdrop{background:#0009}
+@media(max-width:799px){#notesDialog{position:fixed;inset:auto 0 auto 0;top:calc(var(--notes-viewport-top,0px) + 10px);margin:0 auto}}
+.notes-shell{display:flex;flex-direction:column;height:100%;min-height:0;gap:8px;padding:10px}
+.notes-head{display:flex;align-items:center;gap:8px;flex:none}
+.notes-head h2{flex:1;margin:0;font-size:18px;color:#f7d129}
+#notesScope{height:36px;width:100%;min-width:0;flex:none;background:#0d1115;color:#fff;border:1px solid #59636b;border-radius:5px;padding:3px 8px;font-weight:700;font-size:13px}
+#notesText{flex:1;min-height:0;width:100%;resize:none;padding:9px;background:#0d1115;color:#fff;border:1px solid #59636b;border-radius:7px;line-height:1.35;font-size:18px;font-family:inherit}
+#notesText:focus{outline:2px solid #f7d129;outline-offset:0}
+.notes-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex:none}
+#notesStatus{flex:1;font-size:12px;color:#e3a9a9;margin:0}
+#notesSave{min-width:76px;height:37px}
 .footer-zoom .btn:disabled{opacity:.4}.footer-details{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;flex:1;font-size:10px}.footer-details strong{font-size:11px;white-space:nowrap}.footer-details .footer-version{font-size:10px}footer{display:flex;align-items:stretch;gap:8px;min-height:49px;position:fixed;left:0;right:0;bottom:0;padding:3px 8px calc(3px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid #3a444d;text-align:center;font-size:10px;color:#b9c0c5;z-index:9}
 @media (max-width:380px){.playname{font-size:18px}.title{font-size:21px}.btn{padding:4px 9px}}
 #lyricsDialog{width:100%;height:100%;height:100dvh;max-width:none;max-height:100%;max-height:100dvh;box-sizing:border-box;margin:0;padding:0;border:0;background:#10151a;color:#fff;overflow:hidden}
@@ -171,7 +184,7 @@ button,input{font:inherit}
 .medley-marks>span{position:absolute;display:block;width:4px;border-radius:2px;pointer-events:none}
 .medley-tints{position:absolute;z-index:-2;left:0;top:0;width:0;height:0;pointer-events:none;user-select:none;-webkit-user-select:none}
 .medley-tints>span{position:absolute;display:block;pointer-events:none}
-#medleyNavigator{position:fixed;z-index:12;right:calc(6px + env(safe-area-inset-right));bottom:calc(6px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:3px;padding:3px;width:min(252px,calc(100vw - 112px - env(safe-area-inset-left) - env(safe-area-inset-right)));background:rgba(16,21,26,.94);border:1px solid #59636b;border-radius:8px;box-shadow:0 2px 9px #0008}
+#medleyNavigator{position:fixed;z-index:12;right:calc(6px + env(safe-area-inset-right));bottom:calc(6px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:3px;padding:3px;width:min(252px,calc(100vw - 159px - env(safe-area-inset-left) - env(safe-area-inset-right)));background:rgba(16,21,26,.94);border:1px solid #59636b;border-radius:8px;box-shadow:0 2px 9px #0008}
 #medleyNavigator[hidden],body:not(.lyrics-reading) #medleyNavigator{display:none!important}
 #medleyNavigator .btn{width:37px;min-width:37px;height:40px;padding:0;font-size:23px}
 #medleyNavigator .btn:disabled{opacity:.35}
@@ -292,12 +305,20 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.41 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute">👂</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.42 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 <nav id="medleyNavigator" aria-label="Navigation dans le medley" hidden>
   <button id="medleyPrev" class="btn dark" type="button" aria-label="Morceau précédent du medley" title="Précédent">‹</button>
   <select id="medleyJump" aria-label="Choisir le morceau du medley"></select>
   <button id="medleyNext" class="btn yellow" type="button" aria-label="Morceau suivant du medley" title="Suivant">›</button>
 </nav>
+<dialog id="notesDialog" aria-labelledby="notesTitle">
+  <div class="notes-shell">
+    <div class="notes-head"><h2 id="notesTitle">Notes d’écoute</h2><button id="notesClose" type="button" class="btn dark" aria-label="Fermer et enregistrer">✕</button></div>
+    <select id="notesScope" aria-label="Choisir le carnet de notes"></select>
+    <textarea id="notesText" aria-label="Notes d’écoute" placeholder="Écris tes remarques…" spellcheck="true"></textarea>
+    <div class="notes-actions"><p id="notesStatus" role="status" hidden></p><button id="notesSave" class="btn yellow" type="button">Save</button></div>
+  </div>
+</dialog>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -666,16 +687,39 @@ function exactMedleyPartStart(text,part,from){
   }
   return -1;
 }
+function addCinemaOpeningTitle(titles,parts){
+  const wanted="Eye of the Tiger",titleList=titles.slice(),partList=parts.slice();
+  const colorIndices=titleList.map((_,i)=>i);
+  const old=titleList.findIndex(title=>{
+    const key=medleyHeadingKey(title);
+    return key==="EYE OF THE TIGER"||key.startsWith("EYE OF THE TIGER ");
+  });
+  if(old===0)return {titles:titleList,parts:partList,colorIndices};
+  if(old>0){
+    // If it is already present, move the entry rather than duplicating it.
+    const [existing]=titleList.splice(old,1),[colorIndex]=colorIndices.splice(old,1);
+    titleList.unshift(existing);colorIndices.unshift(colorIndex);
+    if(partList.length===titles.length){const [part]=partList.splice(old,1);partList.unshift(part);}
+    return {titles:titleList,parts:partList,colorIndices};
+  }
+  titleList.unshift(wanted);
+  // Keep the previous songs' stage colors, assigning the next unused color.
+  colorIndices.unshift(titles.length);
+  // Where no corresponding part was supplied, leave it empty instead of
+  // creating lyrics or shifting the existing title/part matches.
+  if(partList.length!==titles.length+1)partList.unshift("");
+  return {titles:titleList,parts:partList,colorIndices};
+}
 function cinemaMedleyData(song,payload){
   const records=payload?.manager_backup?.songs,id=String(song?.id??"").trim();
   const backup=id&&Array.isArray(records)?records.find(item=>String(item?.id??"").trim()===id):null;
   const titles=Array.isArray(song?.medleyItems)&&song.medleyItems.length?song.medleyItems:Array.isArray(backup?.medleyItems)?backup.medleyItems:[];
   const parts=Array.isArray(song?.medleyLyrics)&&song.medleyLyrics.length?song.medleyLyrics:Array.isArray(backup?.medleyLyrics)?backup.medleyLyrics:[];
-  return {titles,parts};
+  return addCinemaOpeningTitle(titles,parts);
 }
 function cinemaMedleySections(song,payload,text){
   if(!isCinemaMedley(song)||!text)return [];
-  const {titles,parts}=cinemaMedleyData(song,payload);
+  const {titles,parts,colorIndices}=cinemaMedleyData(song,payload);
   const lines=[];let offset=0;
   for(const line of text.split("\n")){lines.push({line,start:offset,key:medleyHeadingKey(line)});offset+=line.length+1;}
   const markers=[];let from=0;
@@ -684,11 +728,22 @@ function cinemaMedleySections(song,payload,text){
     const full=medleyHeadingKey(title);
     const short=medleyHeadingKey(title.split(/\s+[-–—]\s+/)[0]);
     const keys=new Set([full,short.length>=3?short:""].filter(Boolean));
-    const heading=keys.size?lines.find(l=>l.start>=from&&keys.has(l.key)):null;
-    const part=exactMedleyPartStart(text,parts[i],from);
-    const start=heading&&(part<0||heading.start<=part)?heading.start:part;
-    if(start<from||start<0)continue;
-    markers.push({start,index:i,title:title||("Morceau "+(i+1))});from=start+1;
+    const used=new Set(markers.map(m=>m.start));
+    const findStart=begin=>{
+      const heading=keys.size?lines.find(l=>l.start>=begin&&!used.has(l.start)&&keys.has(l.key)):null;
+      let part=exactMedleyPartStart(text,parts[i],begin);
+      while(part>=0&&used.has(part)){
+        const nextLine=text.indexOf("\n",part);
+        part=nextLine<0?-1:exactMedleyPartStart(text,parts[i],nextLine+1);
+      }
+      return heading&&(part<0||heading.start<=part)?heading.start:part;
+    };
+    let start=findStart(from);
+    // A heading that was reordered in the list can still be found at its
+    // real location in the existing combined text.
+    if(start<0&&from>0)start=findStart(0);
+    if(start<0||used.has(start))continue;
+    markers.push({start,index:i,colorIndex:colorIndices[i]??i,title:title||("Morceau "+(i+1))});from=Math.max(from,start+1);
   }
   // If the combined text has its own clearly marked titles but no metadata
   // match, use those explicit titles (not chorus/verse/intro headings).
@@ -696,10 +751,11 @@ function cinemaMedleySections(song,payload,text){
     const headings=dividerRanges(text).filter(d=>d.inline&&!lyricSectionKind(text.slice(d.lineStart,d.start)));
     if(headings.length>=2)headings.forEach((d,i)=>markers.push({start:d.lineStart,index:i,title:text.slice(d.lineStart,d.start).trim()}));
   }
+  markers.sort((a,b)=>a.start-b.start);
   return markers.flatMap((m,i)=>{
     let end=markers[i+1]?.start??text.length;
     while(end>m.start&&/\s/.test(text[end-1]))end--;
-    return end>m.start?[{start:m.start,end,color:medleyColor(m.index),index:m.index,title:m.title}]:[];
+    return end>m.start?[{start:m.start,end,color:medleyColor(m.colorIndex??m.index),index:m.index,title:m.title}]:[];
   });
 }
 function activeCinemaMedleyColors(payload,editorState=null){
@@ -709,8 +765,8 @@ function activeCinemaMedleyColors(payload,editorState=null){
     if(!isCinemaMedley(song))continue;
     const id=String(song?.id??"").trim(),key=id||medleyKey(song?.title);
     if(seen.has(key))continue;seen.add(key);
-    const {titles}=cinemaMedleyData(song,payload);
-    for(let i=0;i<titles.length;i++)colors.add(medleyColor(i));
+    const {titles,colorIndices}=cinemaMedleyData(song,payload);
+    for(let i=0;i<titles.length;i++)colors.add(medleyColor(colorIndices[i]??i));
     const state=editorState?.song===song?editorState:songTextState(song,payload);
     const content=state.localText??state.managerText;
     for(const section of cinemaMedleySections(song,payload,content))colors.add(section.color);
@@ -797,6 +853,60 @@ function keyForSong(song){
   try{return localLyricsKey(song,cleanCode(localStorage.getItem(KEY_CODE)||BOOTSTRAP_CODE))}catch(_){return null}
 }
 function selectedState(){return selections[activePlaylist]}
+let listeningNotesScopes=[],listeningNotesScope=null,listeningNotesDirty=false;
+function notesScopesFor(code,song){
+  const prefix="ts_viewer_listening_notes:"+encodeURIComponent(code||BOOTSTRAP_CODE)+":";
+  const scopes=[{id:"general",label:"Notes générales",key:prefix+"general"}];
+  const id=String(song?.id??"").trim();
+  if(id)scopes.push({id:"song",label:"Titre : "+String(song.title||"Morceau"),key:prefix+"song:"+encodeURIComponent(id)});
+  return scopes;
+}
+function setNotesStatus(message=""){
+  const status=$("notesStatus");status.textContent=message;status.hidden=!message;
+}
+function saveListeningNotes(){
+  if(!listeningNotesScope||!listeningNotesDirty)return true;
+  try{
+    const value=$("notesText").value;
+    if(value)localStorage.setItem(listeningNotesScope.key,value);
+    else localStorage.removeItem(listeningNotesScope.key);
+    listeningNotesDirty=false;setNotesStatus();return true;
+  }catch(_){setNotesStatus("Enregistrement impossible. Copie tes notes avant de fermer.");return false;}
+}
+function loadListeningNotes(scope){
+  if(!scope)return;
+  listeningNotesScope=scope;listeningNotesDirty=false;$("notesScope").value=scope.id;
+  try{$("notesText").value=localStorage.getItem(scope.key)||"";setNotesStatus();}
+  catch(_){$("notesText").value="";setNotesStatus("Notes locales indisponibles.");}
+}
+function updateNotesViewport(){
+  const dialog=$("notesDialog"),viewport=window.visualViewport;
+  if(!dialog?.open)return;
+  dialog.style.setProperty("--notes-viewport-height",Math.round(viewport?.height||window.innerHeight)+"px");
+  dialog.style.setProperty("--notes-viewport-top",Math.max(0,Math.round(viewport?.offsetTop||0))+"px");
+}
+function openListeningNotes(){
+  const dialog=$("notesDialog");
+  if(dialog.open)return;
+  let code=BOOTSTRAP_CODE;try{code=cleanCode(localStorage.getItem(KEY_CODE)||BOOTSTRAP_CODE)||BOOTSTRAP_CODE}catch(_){}
+  const entry=renderedSongEntries.get(selectedState().id);
+  listeningNotesScopes=notesScopesFor(code,entry?.song);
+  const select=$("notesScope"),fragment=document.createDocumentFragment();
+  for(const scope of listeningNotesScopes){const o=document.createElement("option");o.value=scope.id;o.textContent=scope.label;fragment.append(o);}
+  select.replaceChildren(fragment);
+  loadListeningNotes(listeningNotesScopes.at(-1));
+  dialog.showModal();updateNotesViewport();$("notesText").focus({preventScroll:true});
+}
+function closeListeningNotes(){
+  if(!saveListeningNotes()&&!window.confirm("Les notes n’ont pas pu être enregistrées. Fermer sans enregistrer ?"))return;
+  $("notesDialog").close();listeningNotesScope=null;listeningNotesScopes=[];listeningNotesDirty=false;
+}
+function switchListeningNotes(){
+  const next=listeningNotesScopes.find(s=>s.id===$("notesScope").value);
+  if(!next||next===listeningNotesScope)return;
+  if(!saveListeningNotes()){$("notesScope").value=listeningNotesScope.id;return;}
+  loadListeningNotes(next);
+}
 function normalizeTempo(value){return String(value??"").replace(/[^0-9]/g,"").slice(0,3)}
 function normalizeStageNumber(value){
   const digits=String(value??"").replace(/[^0-9]/g,"").slice(0,2);
@@ -2037,7 +2147,9 @@ function render(payload,cached=false){
     const title=document.createElement("div"); title.className="title"; title.textContent=(s.title||"").toUpperCase();title.title=s.title||"";
     const bpm=document.createElement("span"); bpm.className="tempo";
     row.append(num);
-    const medley=Array.isArray(s.medleyItems)&&s.medleyItems.length>0 && /^med+d?ley\b/i.test(s.title||"");
+    const cinemaData=isCinemaMedley(s)?cinemaMedleyData(s,payload):null;
+    const medleyItems=cinemaData?.titles??(Array.isArray(s.medleyItems)?s.medleyItems:[]);
+    const medley=medleyItems.length>0 && /^med+d?ley\b/i.test(s.title||"");
     if(medley){
       const b=document.createElement("button"); b.className="medley"; b.textContent=expanded.has(id)?"−":"+";
       b.onclick=()=>{expanded.has(id)?expanded.delete(id):expanded.add(id);lastSignature="";render(currentPayload||payload,currentPayload?currentCached:cached)};
@@ -2082,9 +2194,9 @@ function render(payload,cached=false){
     if(isSelected)frag.append(buildSelectedDetails(entry));
     if(medley&&expanded.has(id)){
       const sub=document.createElement("div"); sub.className="sub";sub.dataset.songFor=id;
-      s.medleyItems.forEach((t,j)=>{
+      medleyItems.forEach((t,j)=>{
         const r=document.createElement("div"); r.className="subrow";
-        if(isCinemaMedley(s)){r.classList.add("cinema-medley-part");r.style.setProperty("--medley-part-color",medleyColor(j));r.style.setProperty("--medley-part-tint",medleyTint(medleyColor(j)));}
+        if(cinemaData){const color=medleyColor(cinemaData.colorIndices[j]??j);r.classList.add("cinema-medley-part");r.style.setProperty("--medley-part-color",color);r.style.setProperty("--medley-part-tint",medleyTint(color));}
         const n=document.createElement("span"); n.textContent=(j+1)+".";
         const tx=document.createElement("span"); tx.textContent=(t||"").toUpperCase();
         r.append(n,tx); sub.append(r);
@@ -2209,6 +2321,15 @@ $("medleyNext").onclick=()=>goMedleyPart(medleyNavIndex+1);
 $("medleyJump").onchange=()=>{if($("medleyJump").value!=="")goMedleyPart(Number($("medleyJump").value));};
 window.addEventListener("scroll",scheduleMedleyNavigator,{passive:true});
 window.addEventListener("resize",scheduleMedleyNavigator,{passive:true});
+$("listeningNotesBtn").onclick=openListeningNotes;
+$("notesText").addEventListener("input",()=>{listeningNotesDirty=true;saveListeningNotes();});
+$("notesScope").onchange=switchListeningNotes;
+$("notesClose").onclick=closeListeningNotes;
+$("notesSave").onclick=closeListeningNotes;
+$("notesDialog").addEventListener("cancel",event=>{event.preventDefault();closeListeningNotes();});
+window.addEventListener("resize",updateNotesViewport,{passive:true});
+window.visualViewport?.addEventListener("resize",updateNotesViewport,{passive:true});
+window.visualViewport?.addEventListener("scroll",updateNotesViewport,{passive:true});
 window.addEventListener("resize",updateEditorViewport,{passive:true});
 window.visualViewport?.addEventListener("resize",updateEditorViewport,{passive:true});
 window.visualViewport?.addEventListener("scroll",updateEditorViewport,{passive:true});
