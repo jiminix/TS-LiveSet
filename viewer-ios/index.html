@@ -142,6 +142,10 @@ button,input{font:inherit}
 .lyric-bold{font-weight:900}
 .lyric-italic{font-style:italic}
 .lyric-highlight{background:var(--highlight-color,#f7d129);color:#111;border-radius:0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lyric-divider{position:relative;display:inline-block;width:100%;max-width:100%;white-space:nowrap;color:transparent!important;vertical-align:baseline}
+.lyric-divider::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed #cbd0d5;pointer-events:none}
+.lyric-divider.lyric-highlight::after{border-color:#202020}
+.lyric-divider::selection{color:transparent}
 #inlineLyricsText,#lyricsPreview,#formatSample{position:relative;isolation:isolate}
 .lyric-highlight-fill{position:absolute;z-index:-1;left:0;top:0;width:0;height:0;pointer-events:none;user-select:none;-webkit-user-select:none}
 .lyric-highlight-fill>span{position:absolute;display:block;background:var(--highlight-color,#f7d129);pointer-events:none}
@@ -229,6 +233,8 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 .compact-format #saveLyricsEdit{font-size:16px}
 .compact-format .highlight-palette .highlight-swatch{width:21px;min-width:0;height:31px;padding:0}
 .compact-format #formatCase{width:32px;padding:0;font-size:13px}
+.compact-format #formatDivider{width:30px;padding:0;font-size:17px}
+#selectionToolbar #floatDivider{font-size:19px}
 #selectionToolbar .float-case{font-size:15px}
 #selectionToolbar #floatResize{font-size:12px;padding:0 6px}
 #selectionToolbar .resize-actions{gap:3px}
@@ -255,7 +261,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.34 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.35 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -302,6 +308,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
           <button id="formatItalic" class="btn dark format-italic" type="button" aria-pressed="false" aria-label="Italique" title="Italique">I</button>
           <div class="highlight-palette" role="group" aria-label="Couleurs de surlignage"><button id="formatHighlight" class="btn format-highlight highlight-swatch" type="button" data-color="highlight" aria-pressed="false" aria-label="Surligner en jaune" title="Jaune"></button><button id="formatOrange" class="btn format-highlight highlight-swatch" type="button" data-color="highlightOrange" aria-pressed="false" aria-label="Surligner en orange" title="Orange"></button><button id="formatGray" class="btn format-highlight highlight-swatch" type="button" data-color="highlightGray" aria-pressed="false" aria-label="Surligner en gris" title="Gris"></button><button id="formatMauve" class="btn format-highlight highlight-swatch" type="button" data-color="highlightMauve" aria-pressed="false" aria-label="Surligner en mauve" title="Mauve"></button></div>
           <button id="formatCase" class="btn dark" type="button" aria-label="Basculer minuscule/majuscule" title="min/MAJ">aA</button>
+          <button id="formatDivider" class="btn dark" type="button" aria-label="Insérer une ligne en pointillés" title="Séparateur">┄</button>
           <button id="toggleLyricsPreview" class="btn dark" type="button" aria-pressed="false">Aperçu</button>
           <button id="undoLyricsEdit" class="btn dark" type="button" aria-label="Annuler la dernière action (Undo)" title="Annuler la dernière action" disabled>↶ Undo</button>
           <button id="saveLyricsEdit" class="btn yellow editor-mini" type="button" aria-label="Enregistrer (Save)" title="Save">💾</button>
@@ -317,6 +324,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
       <button id="floatBold" class="btn dark float-format float-bold" type="button" aria-label="Gras" aria-pressed="false" title="Gras">B</button>
       <button id="floatItalic" class="btn dark float-format float-italic" type="button" aria-label="Italique" aria-pressed="false" title="Italique">I</button>
       <button id="floatCase" class="btn dark float-format float-case" type="button" aria-label="Basculer minuscule/majuscule" title="min/MAJ">aA</button>
+      <button id="floatDivider" class="btn dark float-format" type="button" aria-label="Insérer une ligne en pointillés" title="Séparateur">┄</button>
       <button id="floatResize" class="btn dark" type="button" title="Modifier la taille du surlignage" hidden>Taille</button>
       </div>
       <div class="highlight-palette" role="group" aria-label="Couleurs de surlignage"><button id="floatHighlight" class="btn float-format highlight-swatch" type="button" data-color="highlight" aria-pressed="false" aria-label="Surligner en jaune" title="Jaune"></button><button id="floatOrange" class="btn float-format highlight-swatch" type="button" data-color="highlightOrange" aria-pressed="false" aria-label="Surligner en orange" title="Orange"></button><button id="floatGray" class="btn float-format highlight-swatch" type="button" data-color="highlightGray" aria-pressed="false" aria-label="Surligner en gris" title="Gris"></button><button id="floatMauve" class="btn float-format highlight-swatch" type="button" data-color="highlightMauve" aria-pressed="false" aria-label="Surligner en mauve" title="Mauve"></button></div>
@@ -1046,22 +1054,30 @@ function scheduleHighlightFill(target){
 function refreshHighlightFills(){
   for(const id of ["inlineLyricsText","lyricsPreview","formatSample"])scheduleHighlightFill($(id));
 }
+function dividerRanges(text){
+  return Array.from(text.matchAll(/^[ \t]*-{5,}[ \t]*$/gm),m=>[m.index,m.index+m[0].length]);
+}
 function renderRichLyrics(target,text,formats){
   const normalized=normalizedFormats(formats,text.length);
   const signature=JSON.stringify([text,normalized]);
   if(target._richLyricsSignature===signature)return;
   target._richLyricsSignature=signature;
-  if(!hasFormatting(normalized)){target.textContent=text;scheduleHighlightFill(target);return}
+  const dividers=dividerRanges(text);
+  if(!hasFormatting(normalized)&&!dividers.length){target.textContent=text;scheduleHighlightFill(target);return}
   const breaks=new Set([0,text.length]);
   for(const kind of FORMAT_KINDS)for(const [a,b] of normalized[kind]){breaks.add(a);breaks.add(b)}
-  const positions=[...breaks].sort((a,b)=>a-b);
+  for(const [a,b] of dividers){breaks.add(a);breaks.add(b);}
+  const positions=[...breaks].filter(p=>!dividers.some(([a,b])=>p>a&&p<b)).sort((a,b)=>a-b);
+  const dividerStarts=new Set(dividers.map(([a])=>a));
   const fragment=document.createDocumentFragment();
   for(let i=0;i<positions.length-1;i++){
     const a=positions[i],b=positions[i+1];
     if(a===b)continue;
     const bold=coveredRange(normalized.bold,a,b),italic=coveredRange(normalized.italic,a,b),highlight=HIGHLIGHT_KINDS.find(kind=>coveredRange(normalized[kind],a,b));
-    if(bold||italic||highlight){
-      const span=document.createElement("span");span.className=[bold?"lyric-bold":"",italic?"lyric-italic":"",highlight?"lyric-highlight":""].filter(Boolean).join(" ");
+    const divider=dividerStarts.has(a);
+    if(bold||italic||highlight||divider){
+      const span=document.createElement("span");span.className=[bold?"lyric-bold":"",italic?"lyric-italic":"",highlight?"lyric-highlight":"",divider?"lyric-divider":""].filter(Boolean).join(" ");
+      if(divider)span.dataset.dividerStart=String(a);
       if(highlight){
         const full=normalized[highlight].find(([s,e])=>s<=a&&e>=b);
         span.dataset.highlightKind=highlight;
@@ -1488,6 +1504,58 @@ function applyCaseSelection(selection){
   restoreFloatingSelection(updated);recordDraftUndo();updateFormatButtons();
   lyricsEditStatus(result.mode==="upper"?"Passage en majuscules.":"Passage en minuscules.");
 }
+function insertDividerAt(text,formats,start,end){
+  // Insert at a logical line boundary, preserving the existing text.
+  // Never add a blank line above or below the dashed separator.
+  const p=Math.max(0,Math.min(text.length,Math.max(start,end)));
+  const newline=text.indexOf("\n",p);
+  const at=p===0||text[p-1]==="\n"?p:newline<0?text.length:newline+1;
+  const prefix=at>0&&text[at-1]!=="\n"?"\n":"";
+  const mark="-----",added=prefix+mark+"\n";
+  const next=text.slice(0,at)+added+text.slice(at);
+  // Preserve the formatting of existing characters, but don't extend a
+  // chosen highlight across the newly inserted line.
+  const old=normalizedFormats(formats,text.length),mapped={};
+  for(const kind of FORMAT_KINDS)mapped[kind]=old[kind].flatMap(([a,b])=>{
+    if(b<=at)return [[a,b]];
+    if(a>=at)return [[a+added.length,b+added.length]];
+    return [[a,at],[at+added.length,b+added.length]];
+  });
+  return {text:next,formats:normalizedFormats(mapped,next.length),caret:at+added.length,dividerStart:at+prefix.length};
+}
+function previewCaretOffset(){
+  const preview=$("lyricsPreview"),selection=window.getSelection();
+  if(!selection||!selection.isCollapsed||!selection.rangeCount||preview.textContent!==draftText)return null;
+  const range=selection.getRangeAt(0);
+  if(!preview.contains(range.startContainer))return null;
+  try{
+    const prefix=document.createRange();prefix.selectNodeContents(preview);prefix.setEnd(range.startContainer,range.startOffset);
+    return Math.min(draftText.length,prefix.toString().length);
+  }catch(_){return null;}
+}
+function applyDivider(selection=null){
+  if(!editingLyrics)return;
+  const input=$("lyricsInput");
+  if(selection&&selection.value!==input.value)return;
+  const picked=selection||(previewLyrics?readPreviewSelection():null);
+  const caret=previewLyrics?(previewCaretOffset()??input.value.length):(input.selectionEnd??input.value.length);
+  const start=picked?.start??(previewLyrics?caret:(input.selectionStart??caret)),end=picked?.end??caret;
+  syncDraftFormatting();
+  const result=insertDividerAt(draftText,draftFormats,start,end);
+  if(previewLyrics)window.getSelection()?.removeAllRanges();
+  clearFloatingSelection();
+  draftText=result.text;draftFormats=result.formats;input.value=draftText;
+  if(!previewLyrics)input.focus({preventScroll:true});
+  input.setSelectionRange(result.caret,result.caret);
+  if(previewLyrics){
+    const preview=$("lyricsPreview");
+    renderRichLyrics(preview,draftText,draftFormats);
+    const divider=preview.querySelector('[data-divider-start="'+result.dividerStart+'"]');
+    divider?.scrollIntoView({block:"nearest"});
+  }
+  $("formatSample").hidden=true;
+  recordDraftUndo();updateFormatButtons();lyricsEditStatus("Séparateur inséré.");
+}
 function applyFloatingFormat(kind,selection){
   if(!editingLyrics||!selection||!FORMAT_KINDS.includes(kind)||!restoreFloatingSelection(selection))return;
   syncDraftFormatting();
@@ -1508,7 +1576,8 @@ function floatingAction(action){
   const selection=floatingPress||floatingSelection;
   floatingPress=null;if(floatPressTimer){clearTimeout(floatPressTimer);floatPressTimer=0;}
   if(!selection){clearFloatingSelection();return;}
-  if(action==="case"){highlightResize=null;applyCaseSelection(selection);}
+  if(action==="divider"){highlightResize=null;applyDivider(selection);}
+  else if(action==="case"){highlightResize=null;applyCaseSelection(selection);}
   else if(action==="resize")beginHighlightResize(selection);
   else if(action==="resizeDone"){highlightResize=null;updateFormatButtons();}
   else if(RESIZE_ACTIONS.some(([,value])=>value===action))resizeSelectedHighlight(action);
@@ -1804,7 +1873,9 @@ for(const [id,kind] of FORMAT_BUTTONS){
 }
 $("formatCase").addEventListener("pointerdown",event=>event.preventDefault());
 $("formatCase").onclick=()=>applySelectionFormat("case");
-for(const [id,action] of [...FLOAT_FORMAT_BUTTONS,["floatCase","case"],["floatResize","resize"],...RESIZE_ACTIONS,["resizeDone","resizeDone"]]){
+$("formatDivider").addEventListener("pointerdown",event=>event.preventDefault());
+$("formatDivider").onclick=()=>applyDivider();
+for(const [id,action] of [...FLOAT_FORMAT_BUTTONS,["floatCase","case"],["floatDivider","divider"],["floatResize","resize"],...RESIZE_ACTIONS,["resizeDone","resizeDone"]]){
   const button=$(id);
   button.addEventListener("pointerdown",event=>{
     if(!floatingSelection)return;
