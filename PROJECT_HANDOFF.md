@@ -299,3 +299,7 @@ Selon le README : GitHub Actions génère `app-debug.apk` lors des pushes sur `m
 ### 2026-12-27 — Aperçu Manager V1.53
 - Fond noir retiré des pictogrammes de guitare électrique/acoustique (playlist, éditeur et menu rapide), fond transparent. Taille agrandie et contraste de la V1.51 conservés ; illustration acoustique inchangée.
 - viewer-ios/index.html et viewer-ios/sw.js, cache v158, main 280dd431e2d94e7b37c56214b0a674230b334635. Syntaxe JS et contenu main vérifiés, déploiement web réussi run 52052237250. Rendu téléphone non vérifié, aucun workflow APK déclenché.
+
+### 2026-12-27 — Aperçu Manager V1.54
+- Titres grisés : fond gris conservé, texte et numérotation blancs comme les autres, sélection jaune avec texte noir inchangée. Bouton de lecture YouTube rouge ▶ sur tous les titres, même sans lien affecté : lecteur existant pour un lien YouTube fourni, sinon ouverture de la recherche YouTube titre/artiste au clic (choix laissé à l’utilisateur, aucune vidéo devinée). Clic du bouton n’ouvre pas le texte.
+- viewer-ios/index.html et viewer-ios/sw.js, cache v159, main a6a97f5361d2f81b08519e701f3f6b8a9350d51f. Syntaxe JS, simulation routage lien fourni/recherche/absence titre, CSS et contenu main vérifiés, déploiement web réussi run 52052793747. Lecture réelle/rendu téléphone non vérifiés, aucun workflow APK déclenché.
