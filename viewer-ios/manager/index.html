@@ -398,7 +398,7 @@ body.viewer-bars-hidden .version-role-badge{display:none!important}
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.64</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.65</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
 <button id="addSongToggle" type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="timerToggle" type="button" aria-pressed="false" aria-label="Afficher les durées des titres" title="Afficher les durées des titres">⏱</button>
@@ -433,7 +433,7 @@ body.viewer-bars-hidden .version-role-badge{display:none!important}
     <input id="codeInput" class="code" maxlength="36" autocomplete="off" autocapitalize="characters" spellcheck="false">
     <div class="small">Entre le même code Internet que celui affiché/utilisé par TS Playlist Manager.<br>Le code est mémorisé sur cet appareil.</div>
     <div class="modal-actions"><button id="cancelCode" class="btn dark">ANNULER</button><button id="saveCode" class="btn red">CONNECTER</button></div>
-    <div class="backup-actions" role="group" aria-label="Sauvegarde des modifications locales">
+    <div style="margin:12px 0;font-size:12px"><strong>Pilotage des Viewers</strong><p id="stageControlStatus" role="status">Connexion en attente.</p><label for="stageManagerUid">Identifiant de ce Manager</label><input id="stageManagerUid" class="code" readonly style="font-size:12px;letter-spacing:0" value=""><button id="copyStageManagerUid" type="button" class="btn dark">Copier l’identifiant</button></div><div class="backup-actions" role="group" aria-label="Sauvegarde des modifications locales">
       <button id="exportLocalBackup" class="btn yellow" type="button">Sauvegarder les modifications</button>
       <button id="importLocalBackup" class="btn dark" type="button">Restaurer une sauvegarde</button>
       <input id="localBackupFile" type="file" accept=".json,application/json" hidden>
@@ -1872,6 +1872,55 @@ function applyLyricsFocus(){
   syncMedleyNavigator();
   return locked;
 }
+
+// Live stage messages contain playlist metadata only; never lyrics or formatting.
+function stageKey(code=backupCode()){return "ts_stage_live:"+encodeURIComponent(code)}
+function stagePlaylistName(p){return p==="progress"?"EN COURS":p==="fred"?"WITH FRED":"TS 2026"}
+
+let stageDb=null,stageUid="",stagePending=null,stageConnected=false,stagePublishError="";
+function stageRows(){
+  return [...renderedSongEntries.values()].map(entry=>{
+    const song=entry.song,payload=currentPayload||entry.payload;
+    const record=readLocalSongRecord(keyForSong(song));
+    const medley=Boolean(entry.medley),duration=medley&&isWebMedley(song)?webMedleyDuration(song):null;
+    const seconds=duration?duration.total:effectiveDuration(song,payload);
+    return {id:String(entry.id),title:String(song.title||""),bpm:medley?"":normalizeTempo(record?.bpm??managerStage(song,payload).bpm),disabled:Boolean(song.disabled),mediaUrl:effectiveMediaUrl(song)||"",durationSeconds:validDuration(seconds)?seconds:0,durationMissing:duration?duration.missing:(validDuration(seconds)?0:1),medley,hasNote:hasListeningNotes(song)};
+  });
+}
+function stageStatus(message){
+  stagePublishError=message;
+  const el=$("stageControlStatus");if(el)el.textContent=message;
+}
+async function refreshManagerStageStatus(){
+  const input=$("stageManagerUid");if(input)input.value=stageUid;
+  if(!stageDb||!stageUid){stageStatus("Connexion au pilotage en attente.");return;}
+  const code=backupCode();
+  try{
+    const allowed=(await stageDb.ref("managerWriters/"+code+"/"+stageUid).once("value")).val()===true;
+    if(code!==backupCode())return;
+    stageStatus(allowed?"Pilotage des Viewers autorisé.":"Autorisation Firebase requise pour ce Manager.");
+    if(allowed&&stagePending?.code===code)sendStagePending();
+  }catch(_){stageStatus("Pilotage à distance : règles Firebase à configurer.");}
+}
+function sendStagePending(){
+  const pending=stagePending;
+  if(!stageDb||!stageConnected||!pending||pending.code!==backupCode())return;
+  stageDb.ref("liveStage/"+pending.code).set({...pending.state,updatedAt:firebase.database.ServerValue.TIMESTAMP})
+    .then(()=>{if(stagePending===pending){stagePending=null;stageStatus("Pilotage des Viewers connecté.");}})
+    .catch(()=>{if(stagePending===pending)stageStatus("Pilotage à distance non autorisé : vérifier Firebase.");});
+}
+function publishStageSelection(id){
+  const code=backupCode(),rows=stageRows();
+  const state={version:1,playlist:activePlaylist,playlistName:String($("playlistName").textContent||stagePlaylistName(activePlaylist)),songId:String(id),eventId:Date.now()+"-"+Math.random().toString(36).slice(2),updatedAt:Date.now(),rows};
+  try{localStorage.setItem(stageKey(code),JSON.stringify(state));}catch(_){}
+  stagePending={code,state};sendStagePending();
+}
+function initManagerStage(db,uid){
+  stageDb=db;stageUid=uid;
+  db.ref(".info/connected").on("value",snap=>{stageConnected=snap.val()===true;if(stageConnected)sendStagePending();});
+  refreshManagerStageStatus();
+}
+
 function selectSong(id,fromNext=false){
   const entry=renderedSongEntries.get(id);
   if(!entry)return;
@@ -1883,6 +1932,7 @@ function selectSong(id,fromNext=false){
   if(prior)prior.remove();
   state.open=fromNext||state.id!==id||!state.open;
   state.id=id;
+  publishStageSelection(id);
   for(const item of renderedSongEntries.values()){
     const selected=item.id===id;
     item.row.classList.toggle("selected",selected);
@@ -3315,7 +3365,7 @@ async function importLocalBackup(file){
 }
 function openCode(){
   $("codeInput").value=localStorage.getItem(KEY_CODE)||BOOTSTRAP_CODE;
-  setBackupStatus();$("modal").classList.add("show");
+  setBackupStatus();refreshManagerStageStatus();$("modal").classList.add("show");
 }
 $("addSongToggle").onclick=openNewSong;
 $("newMedleyBtn").onclick=switchNewToMedley;
@@ -3443,6 +3493,7 @@ $("progressBtn").onclick=()=>switchPlaylist("progress");
 $("fredBtn").onclick=()=>switchPlaylist("fred");
 $("syncBtn").onclick=()=>window.location.reload();
 $("codeBtn").onclick=openCode;
+$("copyStageManagerUid").onclick=async()=>{const input=$("stageManagerUid");try{await navigator.clipboard.writeText(input.value);}catch(_){input.select();document.execCommand("copy");}};
 $("exportLocalBackup").onclick=exportLocalBackup;
 $("importLocalBackup").onclick=()=>{$("localBackupFile").value="";$("localBackupFile").click();};
 $("localBackupFile").onchange=event=>importLocalBackup(event.target.files?.[0]);
@@ -3489,7 +3540,7 @@ document.addEventListener("fullscreenchange",fullscreenLayoutChanged);
 document.addEventListener("webkitfullscreenchange",fullscreenLayoutChanged);
 updateFullscreenButton();
 $("cancelCode").onclick=()=>$("modal").classList.remove("show");
-$("saveCode").onclick=()=>{const c=cleanCode($("codeInput").value);if(!c){return}setSyncBanner("pending");localStorage.setItem(KEY_CODE,c);localStorage.removeItem(KEY_CACHE);localStorage.removeItem(KEY_CACHE_CODE);currentPayload=null;currentCached=false;selections={main:{id:null,open:false},progress:{id:null,open:false},fred:{id:null,open:false}};renderedSongEntries=new Map();updatePlaylistTotal();$("modal").classList.remove("show");lastSignature="";sync()};
+$("saveCode").onclick=()=>{const c=cleanCode($("codeInput").value);if(!c){return}setSyncBanner("pending");stagePending=null;localStorage.setItem(KEY_CODE,c);refreshManagerStageStatus();localStorage.removeItem(KEY_CACHE);localStorage.removeItem(KEY_CACHE_CODE);currentPayload=null;currentCached=false;selections={main:{id:null,open:false},progress:{id:null,open:false},fred:{id:null,open:false}};renderedSongEntries=new Map();updatePlaylistTotal();$("modal").classList.remove("show");lastSignature="";sync()};
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 // Show the last locally saved playlist immediately, then refresh from the cloud.
 try{
@@ -3534,6 +3585,7 @@ function loadOptionalScript(src){
     await firebase.auth().signInAnonymously();
     const uid=firebase.auth().currentUser.uid;
     const db=firebase.database();
+    initManagerStage(db,uid);
     const connected=db.ref(".info/connected");
     const mine=db.ref("presence/"+uid);
     const everyone=db.ref("presence");

@@ -6,6 +6,25 @@
         ".write": "auth != null && auth.uid === $uid",
         ".validate": "newData.val() === now || !newData.exists()"
       }
+    },
+    "managerWriters": {
+      "$code": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid"
+        }
+      }
+    },
+    "liveStage": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && root.child('managerWriters').child($code).child(auth.uid).val() === true",
+        ".validate": "newData.hasChildren(['version','playlist','playlistName','songId','eventId','updatedAt','rows']) && newData.child('version').val() === 1 && (newData.child('playlist').val() === 'main' || newData.child('playlist').val() === 'progress' || newData.child('playlist').val() === 'fred') && newData.child('playlistName').isString() && newData.child('songId').isString() && newData.child('eventId').isString() && newData.child('updatedAt').isNumber()",
+        "rows": {
+          "$row": {
+            ".validate": "newData.hasChildren(['id','title','bpm','disabled','mediaUrl','durationSeconds','durationMissing','medley','hasNote']) && newData.child('id').isString() && newData.child('title').isString() && newData.child('bpm').isString() && newData.child('disabled').isBoolean() && newData.child('mediaUrl').isString() && newData.child('durationSeconds').isNumber() && newData.child('durationMissing').isNumber() && newData.child('medley').isBoolean() && newData.child('hasNote').isBoolean()"
+          }
+        }
+      }
     }
   }
 }
