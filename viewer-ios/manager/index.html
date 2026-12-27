@@ -422,6 +422,24 @@ button.num:focus-visible,#playlistName:focus-visible{outline:2px solid #f7d129;o
 
 .manager-dialog .manager-library-row{display:flex;align-items:center;padding:7px 0;border-bottom:1px solid #3b4149;gap:8px;font-size:17px}
 
+
+/* Playlist mode: the fixed controls have their own space, outside the scrolling list. */
+body:not(.lyrics-reading){
+  height:100vh;height:100dvh;min-height:0;
+  display:flex;flex-direction:column;overflow:hidden;
+  padding-bottom:calc(var(--floating-bottom) + 40px);
+}
+body:not(.lyrics-reading) #banner{flex:0 0 auto}
+body:not(.lyrics-reading) #list{
+  flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior-y:none;-webkit-overflow-scrolling:touch;
+  padding:0 6px;
+}
+body:not(.lyrics-reading)::after{
+  content:"";position:fixed;left:0;right:0;bottom:0;
+  height:calc(var(--floating-bottom) + 40px);
+  background:var(--panel);z-index:8;pointer-events:none;
+}
 </style>
 </head>
 <body>
@@ -429,7 +447,7 @@ button.num:focus-visible,#playlistName:focus-visible{outline:2px solid #f7d129;o
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.67</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.68</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
 <button id="addSongToggle" type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="playlistMenuToggle" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">☰</button>
@@ -1073,20 +1091,25 @@ function changeContextZoom(delta){
   if($("list").classList.contains("lyrics-focused"))changeReadingZoom(delta);
   else changePlaylistZoom(delta);
 }
+function playlistScrollRoot(){
+  return document.body.classList.contains("lyrics-reading")?(document.scrollingElement||document.documentElement):$("list");
+}
+function scrollPlaylistTo(top){
+  const root=playlistScrollRoot();
+  if(root===$("list"))root.scrollTop=top;
+  else window.scrollTo(0,top);
+}
 function changePlaylistZoom(delta){
   const next=Math.max(-5,Math.min(2,playlistZoom+delta));
   if(next===playlistZoom)return;
-  const root=document.scrollingElement||document.documentElement;
-  const locked=$("list").classList.contains("lyrics-focused");
+  const root=playlistScrollRoot();
   const oldMax=Math.max(0,root.scrollHeight-root.clientHeight),oldTop=root.scrollTop;
   const ratio=oldMax>0?Math.max(0,Math.min(1,oldTop/oldMax)):0;
   playlistZoom=next;
   try{localStorage.setItem("ts_viewer_playlist_zoom",String(playlistZoom))}catch(_){}
   applyPlaylistZoom();
-  if(locked){
-    const max=Math.max(0,root.scrollHeight-root.clientHeight);
-    window.scrollTo(0,oldTop<=2?0:Math.round(max*ratio));
-  }
+  const max=Math.max(0,root.scrollHeight-root.clientHeight);
+  scrollPlaylistTo(oldTop<=2?0:Math.round(max*ratio));
 }
 function localLyricsKey(song,code){
   const id=String(song?.id??"").trim();
@@ -2002,7 +2025,7 @@ function selectSong(id,fromNext=false){
     entry.row.scrollIntoView({block:"start",behavior:"auto"});
   }else{
     const displacement=entry.row.getBoundingClientRect().top-before;
-    if(displacement)window.scrollBy(0,displacement);
+    if(displacement)scrollPlaylistTo(playlistScrollRoot().scrollTop+displacement);
   }
 }
 function lyricsEditStatus(message="",error=false){
@@ -3116,7 +3139,7 @@ function openDeletedHistory(){
   if(!$("deletedHistoryDialog").open)$("deletedHistoryDialog").showModal();
 }
 
-// Manager V1.67 — playlist catalog, safe complete backups, and Web MIDI.
+// Manager V1.68 — playlist catalog, safe complete backups, and Web MIDI.
 // These keys never overwrite legacy lyric, formatting or note records during migration.
 const MANAGER_CATALOG_VERSION=1;
 const MANAGER_LIST_KEYS=["main","progress","fred"];
@@ -3263,7 +3286,7 @@ function activateManagerPlaylist(key,closeMenu=true){
   managerFooterButtons();
   medleyClockBpm=null;
   if(closeMenu&&$("managerPlaylistsDialog").open)$("managerPlaylistsDialog").close();
-  render(currentPayload||{available:false},currentCached);window.scrollTo(0,0);
+  render(currentPayload||{available:false},currentCached);scrollPlaylistTo(0);
 }
 function openPlaylistManager(){
   if(editingLyrics)return;
