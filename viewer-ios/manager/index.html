@@ -360,6 +360,13 @@ body.lyrics-reading.medley-nav-visible .list.lyrics-focused{padding-bottom:calc(
 .local-dialog .dialog-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
 .local-dialog .dialog-actions .btn{min-height:38px}
 .local-dialog .dialog-error{color:#ffb6b6;margin:6px 0;font-size:13px}
+/* Compact tempo editor; the URL editor keeps its original width. */
+#songMetaDialog.bpm-meta-dialog{width:max-content;max-width:min(252px,calc(100% - 24px));padding:8px}
+#songMetaDialog.bpm-meta-dialog header{gap:6px;margin-bottom:7px}
+#songMetaDialog.bpm-meta-dialog h2{min-width:0;font-size:15px}
+#songMetaDialog.bpm-meta-dialog #songMetaInput{display:block;width:5.4ch;max-width:100%;margin:0 auto;text-align:center;padding:6px;font-size:23px;font-weight:800;font-variant-numeric:tabular-nums}
+#songMetaDialog.bpm-meta-dialog .dialog-actions{justify-content:center;flex-wrap:wrap;gap:4px;margin-top:7px}
+#songMetaDialog.bpm-meta-dialog .dialog-actions .btn{min-height:36px;font-size:13px;padding:4px 7px;white-space:nowrap}
 
 .quick-stage-actions{display:flex;gap:7px;margin-top:8px}
 .quick-stage-actions .btn{flex:1;min-height:37px;font-size:13px}
@@ -447,7 +454,7 @@ body:not(.lyrics-reading) #list{
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.75</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.76</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
 <button id="addSongToggle" type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="playlistMenuToggle" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">☰</button>
@@ -2620,6 +2627,7 @@ function updateEditorMediaButton(){
 function openMetaDialog(kind,song,value,payload){
   metaTarget={kind,song,payload,code:backupCode()};
   const input=$("songMetaInput"),dialog=$("songMetaDialog");
+  dialog.classList.toggle("bpm-meta-dialog",kind==="bpm");
   $("songMetaTitle").textContent=kind==="url"?"URL YouTube":"Tempo — "+String(song.title||"");
   $("songMetaError").hidden=true;
   input.type=kind==="url"?"url":"text";
@@ -3205,7 +3213,7 @@ function openDeletedHistory(){
   if(!$("deletedHistoryDialog").open)$("deletedHistoryDialog").showModal();
 }
 
-// Manager V1.75 — playlist catalog, safe complete backups, and Web MIDI.
+// Manager V1.76 — playlist catalog, safe complete backups, and Web MIDI.
 // These keys never overwrite legacy lyric, formatting or note records during migration.
 const MANAGER_CATALOG_VERSION=1;
 const MANAGER_LIST_KEYS=["main","progress","fred"];
