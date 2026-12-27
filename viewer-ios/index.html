@@ -188,11 +188,10 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 .lyrics-header.editor-compact #stageTempoInput{width:36px;flex-basis:36px;background:#fff;color:#111}
 .lyrics-header.editor-compact .stage-number-input::placeholder{color:#aaa}
 .lyrics-header.editor-compact #stageRedInput::placeholder{color:#ffe1e1}
-.editor-instrument{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 25px;height:30px;border:1px solid #59636b;border-radius:4px;background:#15191e;overflow:hidden}
+.editor-instrument{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 25px;height:30px;border:0;background:transparent;overflow:visible}
 .editor-instrument input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
 .editor-instrument span{font-size:17px;line-height:1;opacity:.35;pointer-events:none}
 .editor-instrument input:checked+span{opacity:1}
-.editor-instrument:has(input:checked){background:#3d371a;border-color:#f7d129}
 .editor-instrument input:focus-visible+span{outline:2px solid #f7d129;outline-offset:1px}
 #lyricsEditor{padding:5px 8px;gap:5px}
 .acoustic-guitar-icon{display:inline-block;width:1.16em;height:1.16em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20transform%3D%22rotate(32%2012%2012)%22%3E%3Cpath%20d%3D%22M10%2010C7%209%206%2012%208.5%2014.5C4%2016%205%2022%2012%2022S20%2016%2015.5%2014.5C18%2012%2017%209%2014%2010Z%22%20fill%3D%22%23e1a351%22%20stroke%3D%22%2357361d%22%20stroke-width%3D%221%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%222.5%22%20width%3D%222%22%20height%3D%2213%22%20rx%3D%22.7%22%20fill%3D%22%23996332%22%20stroke%3D%22%2357361d%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M10.5%201h3v3h-3z%22%20fill%3D%22%23bc8148%22%20stroke%3D%22%2357361d%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2215.3%22%20r%3D%222.1%22%20fill%3D%22%23372518%22%2F%3E%3Cpath%20d%3D%22M10%2018.8h4%22%20stroke%3D%22%2357361d%22%20stroke-width%3D%221.3%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;flex:none}
@@ -243,7 +242,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.29 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.30 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
