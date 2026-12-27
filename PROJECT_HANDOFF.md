@@ -295,3 +295,7 @@ Selon le README : GitHub Actions génère `app-debug.apk` lors des pushes sur `m
 ### 2026-12-27 — Aperçu Manager V1.52
 - Palette fixe des cinq premières couleurs uniquement (jaune, orange, gris, mauve, cyan) dans la barre de l’éditeur et la barre flottante de sélection, y compris medley. Les autres couleurs déjà présentes dans les textes restent sauvegardées, rendues et modifiables via les couleurs proposées ; aucune modification des couleurs des parties du medley.
 - viewer-ios/index.html et viewer-ios/sw.js, cache v157, main e674c5752a522a28d2f7ea81cd3a544450f1e9ce. Syntaxe JS et test simulé des deux palettes exactement à 5 boutons OK, contenu main vérifié, déploiement web réussi run 52051847354. Aucun workflow APK déclenché. Rendu téléphone non vérifié.
+
+### 2026-12-27 — Aperçu Manager V1.53
+- Fond noir retiré des pictogrammes de guitare électrique/acoustique (playlist, éditeur et menu rapide), fond transparent. Taille agrandie et contraste de la V1.51 conservés ; illustration acoustique inchangée.
+- viewer-ios/index.html et viewer-ios/sw.js, cache v158, main 280dd431e2d94e7b37c56214b0a674230b334635. Syntaxe JS et contenu main vérifiés, déploiement web réussi run 52052237250. Rendu téléphone non vérifié, aucun workflow APK déclenché.
