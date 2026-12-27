@@ -2,7 +2,7 @@
   "name":"TS Playlist Viewer",
   "short_name":"TS Playlist",
   "start_url":"./index.html",
-  "display":"standalone",
+  "display":"fullscreen",
   "background_color":"#10151a",
   "theme_color":"#202830",
   "orientation":"portrait",

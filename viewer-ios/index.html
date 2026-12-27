@@ -24,6 +24,7 @@ button,input{font:inherit}
 .btn.dark{background:#080b0e;color:#fff}
 .btn:active{transform:scale(.98)}
 .banner{margin:1px 6px 0;padding:2px 5px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#171d22;color:#fff;text-align:center;font-size:11px;font-weight:700;line-height:1.2}
+.banner[hidden]{display:none!important}
 .status{display:none}
 .list{padding:0 6px calc(var(--footer-height) + 8px)}
 .list.lyrics-focused{padding-bottom:calc(var(--footer-height) + 10px);overscroll-behavior-y:contain}
@@ -101,7 +102,11 @@ button,input{font:inherit}
 #notesSave{min-width:76px;height:37px}
 .footer-zoom .btn:disabled{opacity:.4}
 .footer-details{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;white-space:nowrap;font-size:9px;line-height:1.04}
-.footer-details .footer-version{font-size:10px;font-weight:800}
+.footer-details .footer-version{display:inline-flex;align-items:center;justify-content:center;gap:2px;border:0;padding:0;background:transparent;color:inherit;font:inherit;font-size:10px;font-weight:800;line-height:1.04;white-space:nowrap;cursor:pointer}
+.footer-version:disabled{opacity:1;cursor:default}
+#fullscreenGlyph{font-size:11px;line-height:1}
+:fullscreen{background:#10151a}
+html:-webkit-full-screen{background:#10151a}
 .footer-viewers{display:flex;flex-direction:column;align-items:center;gap:1px}
 .footer-viewers #topViewerCount{font-size:12px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
 #viewerFooter{display:grid;grid-template-columns:minmax(86px,1fr) minmax(124px,1.45fr) minmax(49px,.52fr);align-items:center;gap:5px;min-height:46px;position:fixed;left:0;right:0;bottom:0;padding:3px max(5px,env(safe-area-inset-right)) calc(3px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));background:var(--panel);border-top:1px solid #3a444d;text-align:center;color:#b9c0c5;z-index:9}
@@ -306,7 +311,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="trowel-icon" aria-hidden="true"></span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><div class="footer-version">V1.47</div><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="trowel-icon" aria-hidden="true"></span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.48</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <nav id="medleyNavigator" aria-label="Navigation dans le medley" hidden>
   <button id="medleyPrev" class="btn dark" type="button" aria-label="Morceau précédent du medley" title="Précédent">‹</button>
   <select id="medleyJump" aria-label="Choisir le morceau du medley"></select>
@@ -441,6 +446,7 @@ let readingFontSize=lyricsFontSize;
 try{const stored=Number(localStorage.getItem("ts_viewer_reading_font_size"));if(stored>=MIN_LYRICS_FONT_SIZE&&stored<=MAX_LYRICS_FONT_SIZE)readingFontSize=stored}catch(_){};
 let expanded=new Set();
 let busy=false;
+let syncBannerState="pending",syncBannerTimer=0;
 let lastSignature="";
 let currentPayload=null;
 let currentCached=false;
@@ -2198,7 +2204,6 @@ function render(payload,cached=false){
   }
   const songs=mergeBackupMedia(payload,Array.isArray(source.songs)?source.songs:[]);
   const sig=activePlaylist+"|"+JSON.stringify(songs)+"|"+source.playlist_name;
-  $("banner").textContent=cached?"Synchro au Manager : en cours":"Synchro au Manager : OK";
   if(sig===lastSignature){refreshSelectedInline(payload);return;}
   lastSignature=sig;
   $("playlistName").textContent=(source.playlist_name||"Playlist").toUpperCase();
@@ -2283,16 +2288,29 @@ function render(payload,cached=false){
   $("list").replaceChildren(frag);
   applyLyricsFocus();
 }
+function setSyncBanner(state){
+  if(state===syncBannerState&&state!=="pending")return;
+  if(syncBannerTimer){clearTimeout(syncBannerTimer);syncBannerTimer=0;}
+  syncBannerState=state;
+  const banner=$("banner");
+  banner.hidden=false;
+  banner.textContent=({"pending":"Synchro au Manager : en cours","ok":"Synchro au Manager : OK","offline":"Hors connexion · copie enregistrée","error":"Synchro au Manager : indisponible"})[state]||"";
+  if(state==="ok")syncBannerTimer=setTimeout(()=>{
+    syncBannerTimer=0;
+    if(syncBannerState==="ok")banner.hidden=true;
+  },3000);
+}
 async function sync(){
   if(busy)return;
   busy=true;
-  $("banner").textContent="Synchro au Manager : en cours";
+  // Routine 8-second refreshes stay silent after a successful sync.
   $("status").textContent="Synchronisation…";
   try{
     const r=await getPayload();
     currentPayload=r.payload;
     currentCached=false;
     render(currentPayload,false);
+    setSyncBanner("ok");
   }catch(e){
     const raw=localStorage.getItem(KEY_CACHE);
     const matchingCache=localStorage.getItem(KEY_CACHE_CODE)===cleanCode(localStorage.getItem(KEY_CODE)||BOOTSTRAP_CODE);
@@ -2302,8 +2320,10 @@ async function sync(){
         currentCached=true;
         lastSignature="";
         render(currentPayload,true);
-      }catch(_){}
+        setSyncBanner("offline");
+      }catch(_){setSyncBanner("error");}
     }else{
+      setSyncBanner("error");
       $("list").classList.remove("lyrics-focused");
       document.body.classList.remove("lyrics-reading");
       renderedSongEntries=new Map();lastSignature="";
@@ -2434,8 +2454,50 @@ $("progressBtn").onclick=()=>switchPlaylist("progress");
 $("fredBtn").onclick=()=>switchPlaylist("fred");
 $("syncBtn").onclick=()=>window.location.reload();
 $("codeBtn").onclick=openCode;
+function isBrowserFullscreen(){return Boolean(document.fullscreenElement||document.webkitFullscreenElement)}
+function isInstalledFullscreen(){return Boolean(window.matchMedia?.("(display-mode: fullscreen)").matches)}
+function canEnterFullscreen(){
+  const root=document.documentElement;
+  return Boolean((root.requestFullscreen&&document.fullscreenEnabled!==false)||(root.webkitRequestFullscreen&&document.webkitFullscreenEnabled!==false));
+}
+function updateFullscreenButton(){
+  const button=$("fullscreenToggle"),glyph=$("fullscreenGlyph"),active=isBrowserFullscreen(),installed=isInstalledFullscreen(),supported=canEnterFullscreen();
+  button.disabled=installed||(!active&&!supported);
+  glyph.hidden=button.disabled;
+  const label=active?"Quitter le plein écran":installed?"Plein écran actif":supported?"Passer en plein écran":"Plein écran via l’application ajoutée à l’écran d’accueil";
+  button.title=label;button.setAttribute("aria-label",label);button.setAttribute("aria-pressed",String(active||installed));
+}
+function enterFullscreen(){
+  if(isBrowserFullscreen()||isInstalledFullscreen()||!canEnterFullscreen())return;
+  const root=document.documentElement;
+  try{
+    const pending=root.requestFullscreen&&document.fullscreenEnabled!==false
+      ?root.requestFullscreen({navigationUI:"hide"}):root.webkitRequestFullscreen();
+    Promise.resolve(pending).catch(()=>{}).finally(updateFullscreenButton);
+  }catch(_){updateFullscreenButton();}
+}
+function toggleFullscreen(){
+  if(isBrowserFullscreen()){
+    try{Promise.resolve(document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen()).catch(()=>{}).finally(updateFullscreenButton);}
+    catch(_){updateFullscreenButton();}
+  }else enterFullscreen();
+}
+// User activation is required. Only attempt automatic entry on the first
+// real interaction; leaving fullscreen remains possible until the next reload.
+function firstFullscreenGesture(event){
+  if(!event.isTrusted)return;
+  document.removeEventListener("click",firstFullscreenGesture,true);
+  if(event.target.closest?.("#fullscreenToggle"))return;
+  enterFullscreen();
+}
+document.addEventListener("click",firstFullscreenGesture,true);
+$("fullscreenToggle").onclick=toggleFullscreen;
+function fullscreenLayoutChanged(){updateFullscreenButton();updateFooterClearance();refreshHighlightFills();}
+document.addEventListener("fullscreenchange",fullscreenLayoutChanged);
+document.addEventListener("webkitfullscreenchange",fullscreenLayoutChanged);
+updateFullscreenButton();
 $("cancelCode").onclick=()=>$("modal").classList.remove("show");
-$("saveCode").onclick=()=>{const c=cleanCode($("codeInput").value);if(!c){return}localStorage.setItem(KEY_CODE,c);localStorage.removeItem(KEY_CACHE);localStorage.removeItem(KEY_CACHE_CODE);currentPayload=null;currentCached=false;selections={main:{id:null,open:false},progress:{id:null,open:false},fred:{id:null,open:false}};renderedSongEntries=new Map();$("modal").classList.remove("show");lastSignature="";sync()};
+$("saveCode").onclick=()=>{const c=cleanCode($("codeInput").value);if(!c){return}setSyncBanner("pending");localStorage.setItem(KEY_CODE,c);localStorage.removeItem(KEY_CACHE);localStorage.removeItem(KEY_CACHE_CODE);currentPayload=null;currentCached=false;selections={main:{id:null,open:false},progress:{id:null,open:false},fred:{id:null,open:false}};renderedSongEntries=new Map();$("modal").classList.remove("show");lastSignature="";sync()};
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 // Show the last locally saved playlist immediately, then refresh from the cloud.
 try{
