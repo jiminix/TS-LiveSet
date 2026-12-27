@@ -145,7 +145,7 @@ html:-webkit-full-screen{background:#10151a}
 .song.selected .num{flex:0 0 23px;width:23px}
 .song.selected .play-song{flex:0 0 32px;width:32px;height:34px}
 .song.selected .song-info{gap:4px;min-width:0}
-.song.selected .song-info .title{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song.selected .song-info .title{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .song.selected .song-meta{display:inline-flex;gap:3px;flex:none}
 .song.selected .song-meta .tempo{font-size:clamp(16px,4.2vw,22px);font-variant-numeric:tabular-nums}
 .song .stage-icon{font-size:calc(16px * var(--playlist-scale));line-height:1;display:inline-flex;align-items:center;justify-content:center;flex:none}
@@ -340,7 +340,7 @@ body.lyrics-reading .song{scroll-margin-top:calc(var(--top-height) + env(safe-ar
 body.lyrics-reading .song-duration{font-size:12px}
 body.lyrics-reading #medleyNavigator{bottom:var(--floating-bottom);width:min(252px,calc(100vw - 59px - env(safe-area-inset-left) - env(safe-area-inset-right)));right:calc(53px + env(safe-area-inset-right))}
 body.lyrics-reading.medley-nav-visible .list.lyrics-focused{padding-bottom:calc(var(--floating-bottom) + 58px)}
-.song .song-meta button.tempo,.song.selected .song-meta button.tempo{border:0;background:transparent;color:inherit;opacity:1;filter:none;padding:0 2px;min-height:28px;line-height:1;font-size:calc(clamp(23px,6.1vw,32px) * var(--playlist-scale));font-weight:900;letter-spacing:-.06em;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:pointer;flex:none}
+.song .song-meta button.tempo,.song.selected .song-meta button.tempo{border:0;background:transparent;color:inherit;opacity:1;filter:none;padding:0 2px;min-height:28px;line-height:1;font-size:calc(clamp(20px,5.4vw,28px) * var(--playlist-scale));font-weight:900;letter-spacing:-.06em;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:pointer;flex:none}
 .song .song-meta button.tempo:focus-visible{outline:2px solid currentColor;border-radius:3px}
 #newSongTitle{min-width:0;flex:1 1 0;background:#080b0e;border:1px solid #59636b;border-radius:4px;color:#fff;padding:2px 5px;height:auto;min-height:32px;font-weight:800;font-size:calc(clamp(21px,5.2vw,29px) * var(--playlist-scale));line-height:1.08;text-transform:uppercase}
 .lyrics-header.editor-compact h2{font-size:calc(clamp(21px,5.2vw,29px) * var(--playlist-scale));font-weight:800;line-height:1.08}
@@ -442,7 +442,7 @@ body:not(.lyrics-reading) #list{
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.69</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.70</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
 <button id="addSongToggle" type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="playlistMenuToggle" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">☰</button>
@@ -3134,7 +3134,7 @@ function openDeletedHistory(){
   if(!$("deletedHistoryDialog").open)$("deletedHistoryDialog").showModal();
 }
 
-// Manager V1.69 — playlist catalog, safe complete backups, and Web MIDI.
+// Manager V1.70 — playlist catalog, safe complete backups, and Web MIDI.
 // These keys never overwrite legacy lyric, formatting or note records during migration.
 const MANAGER_CATALOG_VERSION=1;
 const MANAGER_LIST_KEYS=["main","progress","fred"];
@@ -3677,10 +3677,10 @@ function render(payload,cached=false){
     const listeningNoteButton=document.createElement("button");listeningNoteButton.type="button";listeningNoteButton.className="notes-song";listeningNoteButton.innerHTML='<span class="bulb-icon" aria-hidden="true">💡</span>';
     listeningNoteButton.title="Notes d’écoute — "+String(s.title||"Morceau");listeningNoteButton.setAttribute("aria-label",listeningNoteButton.title);
     listeningNoteButton.hidden=!hasListeningNotes(s);listeningNoteButton.onclick=()=>openListeningNotes(s);
-    meta.append(guitar,acoustic,keyboard,blackNumber,redNumber,noteNode);
     if(!medley)meta.append(bpm);
+    meta.append(guitar,acoustic,keyboard,blackNumber,redNumber,noteNode,listeningNoteButton);
     const durationNode=document.createElement("span");durationNode.className="song-duration";durationNode.hidden=true;
-    info.append(title,durationNode,meta);
+    info.append(title,meta,durationNode);
     info.setAttribute("role","button");info.tabIndex=0;
     const isSelected=selectedState().id===id;
     row.classList.toggle("selected",isSelected);
@@ -3697,7 +3697,7 @@ function render(payload,cached=false){
       if(event.key==="ContextMenu"||(event.shiftKey&&event.key==="F10")){event.preventDefault();openQuickStage(entry);}
       else if(event.key==="Enter"||event.key===" "){event.preventDefault();activateSong()}
     });
-    row.append(info,listeningNoteButton);
+    row.append(info);
     const play=document.createElement("button");
     play.className="play-song";play.type="button";play.textContent="▶";entry.playButton=play;refreshPlayButton(entry);
     play.onclick=()=>playOrSearchYouTube(s);
@@ -3705,7 +3705,7 @@ function render(payload,cached=false){
     const pencil=document.createElement("button");pencil.type="button";pencil.className="btn dark edit-song selected-control";pencil.textContent="✎";
     pencil.setAttribute("aria-label","Modifier le texte");pencil.title="Modifier le texte";
     pencil.disabled=!keyForSong(s);pencil.onclick=()=>medley?openMedleyBuilder(s):openSongEditor(s,currentPayload||payload);
-    row.append(pencil);
+    meta.append(pencil);
     frag.append(row);
     if(isSelected)frag.append(buildSelectedDetails(entry));
     if(medley&&expanded.has(id)){
