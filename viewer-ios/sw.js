@@ -1,4 +1,4 @@
-const CACHE="ts-playlist-viewer-ios-v162";
+const CACHE="ts-playlist-viewer-ios-v163";
 const ASSETS=["./","./index.html","./firebase-config.js","./manifest.webmanifest","./icon.svg","./tequila-viewer.svg"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE)
   .then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
