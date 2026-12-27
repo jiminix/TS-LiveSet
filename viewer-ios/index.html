@@ -68,7 +68,7 @@ button,input{font:inherit}
 .player-status{display:none}
 .sub{margin-left:32px;background:#171d22;border-left:3px solid #454f58;padding:2px 7px 5px;margin-bottom:3px;border-radius:0 0 5px 5px}
 .subrow{display:flex;gap:6px;padding:4px 2px;font-size:13px;font-weight:700;border-bottom:1px solid #2b333a}
-.subrow.cinema-medley-part{border-left:4px solid var(--medley-part-color);padding-left:7px}
+.subrow.cinema-medley-part{border-left:4px solid var(--medley-part-color);padding-left:7px;background:var(--medley-part-tint,transparent)}
 .empty{padding:35px 20px;text-align:center;color:var(--muted)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.68);display:none;align-items:center;justify-content:center;z-index:30;padding:20px}
 .modal.show{display:flex}
@@ -169,6 +169,8 @@ button,input{font:inherit}
 #lyricsPreview.medley-lyrics{padding-left:22px}
 .medley-marks{position:absolute;z-index:1;left:0;top:0;width:0;height:0;pointer-events:none;user-select:none;-webkit-user-select:none}
 .medley-marks>span{position:absolute;display:block;width:4px;border-radius:2px;pointer-events:none}
+.medley-tints{position:absolute;z-index:-2;left:0;top:0;width:0;height:0;pointer-events:none;user-select:none;-webkit-user-select:none}
+.medley-tints>span{position:absolute;display:block;pointer-events:none}
 #medleyNavigator{position:fixed;z-index:12;right:calc(6px + env(safe-area-inset-right));bottom:calc(6px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:3px;padding:3px;width:min(252px,calc(100vw - 112px - env(safe-area-inset-left) - env(safe-area-inset-right)));background:rgba(16,21,26,.94);border:1px solid #59636b;border-radius:8px;box-shadow:0 2px 9px #0008}
 #medleyNavigator[hidden],body:not(.lyrics-reading) #medleyNavigator{display:none!important}
 #medleyNavigator .btn{width:37px;min-width:37px;height:40px;padding:0;font-size:23px}
@@ -290,7 +292,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.40 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.41 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 <nav id="medleyNavigator" aria-label="Navigation dans le medley" hidden>
   <button id="medleyPrev" class="btn dark" type="button" aria-label="Morceau précédent du medley" title="Précédent">‹</button>
   <select id="medleyJump" aria-label="Choisir le morceau du medley"></select>
@@ -639,6 +641,7 @@ function savedSongText(song,payload){
 }
 const MEDLEY_COLORS=["#4cc9f0","#ffad52","#df8ceb","#69d6a5","#f7d129","#f47781","#859bff","#a6d86e"];
 function medleyColor(index){return MEDLEY_COLORS[index%MEDLEY_COLORS.length]}
+function medleyTint(color){return /^#[0-9a-f]{6}$/i.test(color)?color+"2e":"transparent"}
 function medleyKey(value){
   return String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim();
 }
@@ -1113,10 +1116,18 @@ function highlightBackgroundRects(runs,rightEdge,lineHeight,topLimit=0,bottomLim
     });
   });
 }
+function medleyTintRects(anchors,width,lineHeight,topLimit=0,bottomLimit=Infinity){
+  const inset=Math.max(0,lineHeight*.15);
+  const starts=anchors.map(a=>Math.min(bottomLimit,Math.max(topLimit,a.top-inset)));
+  return anchors.flatMap((a,i)=>{
+    const top=starts[i],bottom=Math.min(bottomLimit,starts[i+1]??(a.bottom+inset));
+    return bottom>top&&width>0?[{top,height:bottom-top,width,color:medleyTint(a.color)}]:[];
+  });
+}
 function updateMedleyMarks(target){
-  const old=target.querySelector(".medley-marks"),sections=target._medleySections||[];
+  const old=target.querySelector(".medley-marks"),oldTint=target.querySelector(".medley-tints"),sections=target._medleySections||[];
   target._medleyAnchors=[];
-  if(!sections.length){old?.remove();if(target.id==="inlineLyricsText")scheduleMedleyNavigator();return;}
+  if(!sections.length){old?.remove();oldTint?.remove();if(target.id==="inlineLyricsText")scheduleMedleyNavigator();return;}
   const bounds=target.getBoundingClientRect(),style=getComputedStyle(target);
   const x=Math.max(0,(parseFloat(style.paddingLeft)||0)-8),nodes=[];
   const walker=document.createTreeWalker(target,NodeFilter.SHOW_TEXT);let node,offset=0;
@@ -1138,6 +1149,19 @@ function updateMedleyMarks(target){
   }
   layer.replaceChildren(fragment);
   if(!old)target.append(layer);
+  // A separate backdrop sits below ordinary highlights and text. It has no
+  // text nodes, so copy/selection, song navigation and editing offsets stay intact.
+  const lineHeight=parseFloat(style.lineHeight)||parseFloat(style.fontSize)*1.32||0;
+  const tinted=medleyTintRects(target._medleyAnchors,target.clientWidth,lineHeight,parseFloat(style.paddingTop)||0,target.scrollHeight-(parseFloat(style.paddingBottom)||0));
+  const tintLayer=oldTint||document.createElement("span");tintLayer.className="medley-tints";tintLayer.setAttribute("aria-hidden","true");
+  const tintFragment=document.createDocumentFragment();
+  for(const rect of tinted){
+    const band=document.createElement("span");
+    Object.assign(band.style,{left:"0px",top:rect.top+"px",width:rect.width+"px",height:rect.height+"px",background:rect.color});
+    tintFragment.append(band);
+  }
+  tintLayer.replaceChildren(tintFragment);
+  if(!oldTint)target.append(tintLayer);
   if(target.id==="inlineLyricsText")scheduleMedleyNavigator();
 }
 function updateHighlightFill(target){
@@ -2060,7 +2084,7 @@ function render(payload,cached=false){
       const sub=document.createElement("div"); sub.className="sub";sub.dataset.songFor=id;
       s.medleyItems.forEach((t,j)=>{
         const r=document.createElement("div"); r.className="subrow";
-        if(isCinemaMedley(s)){r.classList.add("cinema-medley-part");r.style.setProperty("--medley-part-color",medleyColor(j));}
+        if(isCinemaMedley(s)){r.classList.add("cinema-medley-part");r.style.setProperty("--medley-part-color",medleyColor(j));r.style.setProperty("--medley-part-tint",medleyTint(medleyColor(j)));}
         const n=document.createElement("span"); n.textContent=(j+1)+".";
         const tx=document.createElement("span"); tx.textContent=(t||"").toUpperCase();
         r.append(n,tx); sub.append(r);
