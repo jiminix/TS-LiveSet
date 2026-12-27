@@ -86,7 +86,7 @@ button,input{font:inherit}
 .footer-actions #syncBtn{font-size:19px}
 .footer-actions .btn[aria-pressed="true"]{outline:2px solid #f5f5f5;outline-offset:-2px}
 #listeningNotesBtn{font-size:20px;display:inline-flex;align-items:center;justify-content:center}
-.bulldozer-icon{display:inline-block;width:1.35em;height:1.12em;flex:none;vertical-align:middle;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2024%22%3E%3Cg%20stroke%3D%22%2331343a%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%2215%22%20width%3D%2221%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%2341464d%22%20stroke%3D%22%23828991%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2218.5%22%20r%3D%222%22%20fill%3D%22%23a5a9ae%22%2F%3E%3Ccircle%20cx%3D%2212.5%22%20cy%3D%2218.5%22%20r%3D%222%22%20fill%3D%22%23a5a9ae%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218.5%22%20r%3D%222%22%20fill%3D%22%23a5a9ae%22%2F%3E%3Cpath%20d%3D%22M5%2015V11h4V3h9l3%207h3v7H5Z%22%20fill%3D%22%23f3b827%22%2F%3E%3Cpath%20d%3D%22M11%205h5.5l2%205H11Z%22%20fill%3D%22%23add5e8%22%2F%3E%3Cpath%20d%3D%22M6%203h13%22%20stroke%3D%22%2331343a%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M21%2013l7%204v3l-9-3Z%22%20fill%3D%22%23e69f18%22%2F%3E%3Cpath%20d%3D%22M28%2010h3v12h-6l3-3Z%22%20fill%3D%22%23eeb324%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;pointer-events:none}
+.trowel-icon{display:inline-block;width:1.28em;height:1.14em;flex:none;vertical-align:middle;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2026%22%3E%3Cg%20stroke%3D%22%23383c40%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M1%2022L17%204l10%2015Z%22%20fill%3D%22%23c6cbd0%22%2F%3E%3Cpath%20d%3D%22M1%2022l16-18%202%206Z%22%20fill%3D%22%23eef1f3%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M10%2015l8-5%204-5%22%20fill%3D%22none%22%20stroke%3D%22%23525961%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M19.5%209L25%201l4%202.4-5.8%208.3Z%22%20fill%3D%22%23d89b55%22%2F%3E%3Cpath%20d%3D%22M21.5%207.5L25%202.5%22%20stroke%3D%22%23ffe0a6%22%20stroke-width%3D%221.1%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;pointer-events:none}
 #notesDialog{box-sizing:border-box;width:min(560px,calc(100vw - 24px));height:min(440px,calc(var(--notes-viewport-height,100dvh) - 24px));max-height:calc(var(--notes-viewport-height,100dvh) - 24px);padding:0;border:1px solid #59636b;border-radius:12px;background:#202830;color:#fff;overflow:hidden}
 #notesDialog::backdrop{background:#0009}
 @media(max-width:799px){#notesDialog{position:fixed;inset:auto 0 auto 0;top:calc(var(--notes-viewport-top,0px) + 10px);margin:0 auto}}
@@ -146,10 +146,6 @@ button,input{font:inherit}
 .inline-lyrics[hidden]{display:none!important}
 #inlineLyricsText{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.32;color:#fff}
 #inlineLyricsText.is-empty{font-size:15px!important;color:var(--muted)}
-#inlineLyricsText.fit-lyrics{white-space:normal;overflow-wrap:normal}
-.fit-lyric-line{display:block;min-width:0;min-height:1.16em;line-height:1.16;-webkit-text-size-adjust:none;text-size-adjust:none}
-.fit-lyric-content{display:inline-block;width:max-content;max-width:none;white-space:pre;overflow-wrap:normal;vertical-align:top}
-.fit-lyric-line.fit-divider-line>.fit-lyric-content{display:block;width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
 #lyricsEditor{display:flex;flex-direction:column;flex:1;min-height:0;padding:10px;gap:8px;overflow:auto}
 .stage-edit-row,.format-edit-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:none}
 .stage-edit-choice{display:flex;align-items:center;gap:5px;padding:5px 7px;background:#202830;border:1px solid #59636b;border-radius:6px;font-size:14px;min-height:36px}
@@ -267,7 +263,9 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 #selectionToolbar[hidden],#selectionToolbar [hidden]{display:none!important}
 #selectionToolbar .selection-actions{display:flex;align-items:center;gap:4px}
 #selectionNormalActions{flex-direction:column;align-items:stretch!important}
-#selectionToolbar .selection-top{display:flex;align-items:center;gap:4px;justify-content:center}
+#selectionToolbar .selection-top{display:flex;align-items:center;gap:3px;justify-content:center;flex-wrap:wrap}
+#selectionToolbar .float-size{min-width:34px;width:36px;height:40px;padding:0;font-size:15px}
+#selectionToolbar .float-size:disabled{opacity:.42}
 #selectionToolbar .highlight-palette{display:grid;grid-template-columns:repeat(var(--floating-palette-count,4),minmax(28px,1fr));justify-content:center;gap:4px;width:100%}
 #selectionToolbar .highlight-palette .highlight-swatch{width:100%;min-width:0;height:34px;flex:none}
 #selectionToolbar .btn{min-width:40px;height:40px;padding:0 8px;font-size:14px}
@@ -308,7 +306,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulldozer-icon" aria-hidden="true"></span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><div class="footer-version">V1.46</div><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="trowel-icon" aria-hidden="true"></span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><div class="footer-version">V1.47</div><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <nav id="medleyNavigator" aria-label="Navigation dans le medley" hidden>
   <button id="medleyPrev" class="btn dark" type="button" aria-label="Morceau précédent du medley" title="Précédent">‹</button>
   <select id="medleyJump" aria-label="Choisir le morceau du medley"></select>
@@ -385,6 +383,8 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
       <button id="floatItalic" class="btn dark float-format float-italic" type="button" aria-label="Italique" aria-pressed="false" title="Italique">I</button>
       <button id="floatCase" class="btn dark float-format float-case" type="button" aria-label="Basculer minuscule/majuscule" title="min/MAJ">aA</button>
       <button id="floatDivider" class="btn dark float-format" type="button" aria-label="Insérer une ligne en pointillés" title="Séparateur">┄</button>
+      <button id="floatSizeDown" class="btn dark float-size" type="button" aria-label="Réduire uniquement la sélection" title="Réduire la sélection">A−</button>
+      <button id="floatSizeUp" class="btn dark float-size" type="button" aria-label="Agrandir uniquement la sélection" title="Agrandir la sélection">A+</button>
       <button id="floatResize" class="btn dark" type="button" title="Modifier la taille du surlignage" hidden>Taille</button>
       </div>
       <div class="highlight-palette" role="group" aria-label="Couleurs de surlignage"><button id="floatHighlight" class="btn float-format highlight-swatch" type="button" data-color="highlight" aria-pressed="false" aria-label="Surligner en jaune" title="Jaune"></button><button id="floatOrange" class="btn float-format highlight-swatch" type="button" data-color="highlightOrange" aria-pressed="false" aria-label="Surligner en orange" title="Orange"></button><button id="floatGray" class="btn float-format highlight-swatch" type="button" data-color="highlightGray" aria-pressed="false" aria-label="Surligner en gris" title="Gris"></button><button id="floatMauve" class="btn float-format highlight-swatch" type="button" data-color="highlightMauve" aria-pressed="false" aria-label="Surligner en mauve" title="Mauve"></button><button id="floatMedleyCyan" class="btn float-format highlight-swatch" type="button" data-color="highlightMedleyCyan" aria-pressed="false" aria-label="Surligner en cyan" title="Cyan"></button><button id="floatMedleyOrange" class="btn float-format highlight-swatch" type="button" data-color="highlightMedleyOrange" aria-pressed="false" aria-label="Surligner en orange medley" title="Orange medley"></button><button id="floatMedleyPink" class="btn float-format highlight-swatch" type="button" data-color="highlightMedleyPink" aria-pressed="false" aria-label="Surligner en rose mauve" title="Rose mauve"></button><button id="floatMedleyMint" class="btn float-format highlight-swatch" type="button" data-color="highlightMedleyMint" aria-pressed="false" aria-label="Surligner en vert menthe" title="Vert menthe"></button><button id="floatMedleyYellow" class="btn float-format highlight-swatch" type="button" data-color="highlightMedleyYellow" aria-pressed="false" aria-label="Surligner en jaune doré" title="Jaune doré"></button><button id="floatMedleyCoral" class="btn float-format highlight-swatch" type="button" data-color="highlightMedleyCoral" aria-pressed="false" aria-label="Surligner en corail" title="Corail"></button><button id="floatMedleyBlue" class="btn float-format highlight-swatch" type="button" data-color="highlightMedleyBlue" aria-pressed="false" aria-label="Surligner en bleu pervenche" title="Bleu pervenche"></button><button id="floatMedleyGreen" class="btn float-format highlight-swatch" type="button" data-color="highlightMedleyGreen" aria-pressed="false" aria-label="Surligner en vert pomme" title="Vert pomme"></button></div>
@@ -438,7 +438,6 @@ let medleyNavFrame=0,medleyNavIndex=0,medleyNavKey="",medleyNavOptions="",medley
 const highlightFillTargets=new Map();
 try{const stored=Number(localStorage.getItem("ts_viewer_lyrics_size"));if(stored>=MIN_LYRICS_FONT_SIZE&&stored<=MAX_LYRICS_FONT_SIZE)lyricsFontSize=stored}catch(_){};
 let readingFontSize=lyricsFontSize;
-let fitLyricsZoom=0; // Experimental fourth song only: full width at 0, reduced to 60% at -5.
 try{const stored=Number(localStorage.getItem("ts_viewer_reading_font_size"));if(stored>=MIN_LYRICS_FONT_SIZE&&stored<=MAX_LYRICS_FONT_SIZE)readingFontSize=stored}catch(_){};
 let expanded=new Set();
 let busy=false;
@@ -800,9 +799,8 @@ function updateLyricsSize(delta=0){
 function updateZoomControls(){
   const reading=$("list").classList.contains("lyrics-focused");
   const minus=$("playlistZoomMinus"),plus=$("playlistZoomPlus");
-  const fitted=reading&&$("inlineLyricsText")?.classList.contains("fit-lyrics");
-  minus.disabled=reading?(fitted?fitLyricsZoom<=-5:readingFontSize<=MIN_LYRICS_FONT_SIZE):playlistZoom<=-5;
-  plus.disabled=reading?(fitted?fitLyricsZoom>=0:readingFontSize>=MAX_LYRICS_FONT_SIZE):playlistZoom>=2;
+  minus.disabled=reading?readingFontSize<=MIN_LYRICS_FONT_SIZE:playlistZoom<=-5;
+  plus.disabled=reading?readingFontSize>=MAX_LYRICS_FONT_SIZE:playlistZoom>=2;
   minus.setAttribute("aria-label",reading?"Réduire les paroles":"Réduire le zoom de la playlist");
   plus.setAttribute("aria-label",reading?"Agrandir les paroles":"Agrandir le zoom de la playlist");
 }
@@ -813,19 +811,6 @@ function applyPlaylistZoom(){
   updateFooterClearance();
 }
 function changeReadingZoom(delta){
-  const fitted=$("inlineLyricsText");
-  if(fitted?.classList.contains("fit-lyrics")){
-    const next=Math.max(-5,Math.min(0,fitLyricsZoom+delta));
-    if(next===fitLyricsZoom)return;
-    const root=document.scrollingElement||document.documentElement;
-    const oldMax=Math.max(0,root.scrollHeight-root.clientHeight),oldTop=root.scrollTop;
-    const ratio=oldMax>0?Math.max(0,Math.min(1,oldTop/oldMax)):0;
-    fitLyricsZoom=next;
-    fitLyricLineWidths(fitted);scheduleHighlightFill(fitted);updateZoomControls();
-    const max=Math.max(0,root.scrollHeight-root.clientHeight);
-    window.scrollTo(0,oldTop<=2?0:Math.round(max*ratio));
-    return;
-  }
   const next=Math.max(MIN_LYRICS_FONT_SIZE,Math.min(MAX_LYRICS_FONT_SIZE,readingFontSize+delta*2));
   if(next===readingFontSize)return;
   const root=document.scrollingElement||document.documentElement;
@@ -954,7 +939,9 @@ function normalizeStageNote(value){
 const HIGHLIGHT_COLORS={"highlight":"#f7d129","highlightOrange":"#ffad52","highlightGray":"#92979d","highlightMauve":"#c8a9ee","highlightMedleyCyan":MEDLEY_COLORS[0],"highlightMedleyOrange":MEDLEY_COLORS[1],"highlightMedleyPink":MEDLEY_COLORS[2],"highlightMedleyMint":MEDLEY_COLORS[3],"highlightMedleyYellow":MEDLEY_COLORS[4],"highlightMedleyCoral":MEDLEY_COLORS[5],"highlightMedleyBlue":MEDLEY_COLORS[6],"highlightMedleyGreen":MEDLEY_COLORS[7]};
 const HIGHLIGHT_ALIASES={highlightMedleyOrange:"highlightOrange",highlightMedleyYellow:"highlight"};
 const HIGHLIGHT_KINDS=Object.keys(HIGHLIGHT_COLORS);
-const FORMAT_KINDS=["bold","italic",...HIGHLIGHT_KINDS];
+const SIZE_PERCENTS=[115,130,145,160,175,190,205,220];
+const SIZE_KINDS=SIZE_PERCENTS.map(percent=>"size"+percent);
+const FORMAT_KINDS=["bold","italic",...HIGHLIGHT_KINDS,...SIZE_KINDS];
 const FORMAT_BUTTONS=[["formatBold","bold"],["formatItalic","italic"],["formatHighlight","highlight"],["formatOrange","highlightOrange"],["formatGray","highlightGray"],["formatMauve","highlightMauve"],["formatMedleyCyan","highlightMedleyCyan"],["formatMedleyOrange","highlightMedleyOrange"],["formatMedleyPink","highlightMedleyPink"],["formatMedleyMint","highlightMedleyMint"],["formatMedleyYellow","highlightMedleyYellow"],["formatMedleyCoral","highlightMedleyCoral"],["formatMedleyBlue","highlightMedleyBlue"],["formatMedleyGreen","highlightMedleyGreen"]];
 function normalizeRanges(ranges,length){
   if(!Array.isArray(ranges)||length<=0)return [];
@@ -1110,6 +1097,12 @@ function normalizedFormats(value,length){
     occupied=normalizeRanges([...occupied,...normalized[kind]],length);
   }
   for(const kind of HIGHLIGHT_KINDS)result[kind]=normalized[kind];
+  // Size levels are exclusive but may coexist with bold, italics and color.
+  let sizeOccupied=[];
+  for(const kind of [...SIZE_KINDS].reverse()){
+    result[kind]=subtractRanges(value?.[kind],sizeOccupied,length);
+    sizeOccupied=normalizeRanges([...sizeOccupied,...result[kind]],length);
+  }
   return result;
 }
 function setHighlightRange(formats,kind,start,end,length,remove=false){
@@ -1119,6 +1112,29 @@ function setHighlightRange(formats,kind,start,end,length,remove=false){
   for(const k of HIGHLIGHT_KINDS)result[k]=subtractRanges(result[k],[[start,end]],length);
   if(!remove)result[kind]=normalizeRanges([...result[kind],[start,end]],length);
   return result;
+}
+function selectedSizeSegments(formats,start,end,length){
+  const existing=normalizedFormats(formats,length),cuts=new Set([start,end]);
+  for(const kind of SIZE_KINDS)for(const [a,b] of existing[kind]){
+    if(a<end&&b>start){cuts.add(Math.max(start,a));cuts.add(Math.min(end,b));}
+  }
+  const points=[...cuts].sort((a,b)=>a-b);
+  return points.slice(0,-1).map((a,i)=>{
+    const b=points[i+1],level=SIZE_KINDS.findIndex(kind=>coveredRange(existing[kind],a,b))+1;
+    return {a,b,level};
+  });
+}
+function changeSizeRange(formats,start,end,length,delta){
+  const result=normalizedFormats(formats,length);
+  start=Math.max(0,Math.min(length,start));end=Math.max(start,Math.min(length,end));
+  if(end<=start)return result;
+  const segments=selectedSizeSegments(result,start,end,length);
+  for(const kind of SIZE_KINDS)result[kind]=subtractRanges(result[kind],[[start,end]],length);
+  for(const {a,b,level} of segments){
+    const next=Math.max(0,Math.min(SIZE_KINDS.length,level+delta));
+    if(next)result[SIZE_KINDS[next-1]].push([a,b]);
+  }
+  return normalizedFormats(result,length);
 }
 function croppedFormats(formats,a,b){
   const crop=ranges=>ranges.flatMap(([s,e])=>e>a&&s<b?[[Math.max(a,s)-a,Math.min(b,e)-a]]:[]);
@@ -1239,10 +1255,14 @@ function highlightBackgroundRects(runs,rightEdge,lineHeight,topLimit=0,bottomLim
   for(const run of valid){
     const previous=lines[lines.length-1];
     let line=previous;
-    if(!previous||Math.abs(run.center-previous.center)>Math.max(2,Math.min(run.height,previous.height)*.45)){
-      line={center:run.center,height:run.height,last:run,runs:[]};lines.push(line);
-    }else if(run.right>line.last.right+.25||(Math.abs(run.right-line.last.right)<=.25&&!run.highlighted)){
-      line.last=run;
+    const overlap=previous?Math.min(run.bottom,previous.bottom)-Math.max(run.top,previous.top):0;
+    const sameLine=previous&&(Math.abs(run.center-previous.center)<=Math.max(2,Math.min(run.height,previous.height)*.45)||overlap>=Math.min(run.height,previous.height)*.65);
+    if(!sameLine){
+      line={center:run.center,height:run.height,top:run.top,bottom:run.bottom,last:run,runs:[]};lines.push(line);
+    }else{
+      line.top=Math.min(line.top,run.top);line.bottom=Math.max(line.bottom,run.bottom);
+      line.center=(line.top+line.bottom)/2;line.height=line.bottom-line.top;
+      if(run.right>line.last.right+.25||(Math.abs(run.right-line.last.right)<=.25&&!run.highlighted))line.last=run;
     }
     line.runs.push(run);
   }
@@ -1334,13 +1354,10 @@ function updateHighlightFill(target){
       runs.push({left:rect.left-bounds.left-target.clientLeft+target.scrollLeft,
         right:rect.right-bounds.left-target.clientLeft+target.scrollLeft,
         top:rect.top-bounds.top-target.clientTop+target.scrollTop,
-        bottom:rect.bottom-bounds.top-target.clientTop+target.scrollTop,highlighted,start:startOfHighlight,end:endOfHighlight,kind,fitLine:node.parentElement?.closest(".fit-lyric-line")});
+        bottom:rect.bottom-bounds.top-target.clientTop+target.scrollTop,highlighted,start:startOfHighlight,end:endOfHighlight,kind});
     }
   }
-  const tails=target.classList.contains("fit-lyrics")?[...target.querySelectorAll(".fit-lyric-line")].flatMap(row=>{
-    const rect=row.getBoundingClientRect(),top=rect.top-bounds.top-target.clientTop+target.scrollTop,bottom=top+rect.height;
-    return highlightBackgroundRects(runs.filter(run=>run.fitLine===row),rightEdge,rect.height,top,bottom).map(band=>({...band,top,height:bottom-top}));
-  }):highlightBackgroundRects(runs,rightEdge,parseFloat(style.lineHeight)||0,parseFloat(style.paddingTop)||0,target.scrollHeight-(parseFloat(style.paddingBottom)||0));
+  const tails=highlightBackgroundRects(runs,rightEdge,parseFloat(style.lineHeight)||0,parseFloat(style.paddingTop)||0,target.scrollHeight-(parseFloat(style.paddingBottom)||0));
   target._highlightBands=tails;
   // A decorative layer has no text nodes, so selection offsets, copy/paste,
   // Undo and the stored formatting ranges are unchanged.
@@ -1372,7 +1389,6 @@ function scheduleHighlightFill(target){
   if(target._highlightFillFrame)return;
   target._highlightFillFrame=requestAnimationFrame(()=>{
     target._highlightFillFrame=0;
-    fitLyricLineWidths(target);
     updateHighlightFill(target);
   });
 }
@@ -1394,76 +1410,40 @@ function dividerRanges(text){
   }
   return found;
 }
-function fitLyricLineWidths(target){
-  if(!target?.isConnected||!target.classList.contains("fit-lyrics")||!target.clientWidth)return;
-  const style=getComputedStyle(target);
-  const available=target.clientWidth-(parseFloat(style.paddingLeft)||0)-(parseFloat(style.paddingRight)||0);
-  const usable=Math.max(1,(available-2)*(1+fitLyricsZoom*.08));
-  const key=available+"|"+fitLyricsZoom+"|"+style.fontSize;
-  if(target._fitLayoutKey===key)return;
-  target._fitLayoutKey=key;
-  const rows=[...target.querySelectorAll(".fit-lyric-line:not(.fit-divider-line)")].filter(row=>row.textContent.trim());
-  // Measure actual formatted text (bold/italic included), not character count.
-  for(const row of rows)row.style.fontSize="24px";
-  const measurements=rows.map(row=>row.firstElementChild.getBoundingClientRect().width);
-  rows.forEach((row,i)=>{
-    const width=measurements[i];
-    if(width>0)row.style.fontSize=Math.max(.5,24*usable/width)+"px";
-  });
-  const corrected=rows.map(row=>row.firstElementChild.getBoundingClientRect().width);
-  rows.forEach((row,i)=>{
-    if(corrected[i]>0&&Math.abs(corrected[i]-usable)>.75)
-      row.style.fontSize=Math.max(.5,parseFloat(row.style.fontSize)*usable/corrected[i])+"px";
-  });
-}
-function renderRichLyrics(target,text,formats,sections=[],fitLines=false){
+function renderRichLyrics(target,text,formats,sections=[]){
   const normalized=normalizedFormats(formats,text.length);
   target._medleySections=sections;
   target.classList.toggle("medley-lyrics",sections.length>0);
-  target.classList.toggle("fit-lyrics",fitLines);
-  const signature=JSON.stringify([text,normalized,sections,fitLines]);
+  const signature=JSON.stringify([text,normalized,sections]);
   if(target._richLyricsSignature===signature)return;
-  target._richLyricsSignature=signature;target._medleyAnchors=[];target._fitLayoutKey=null;
+  target._richLyricsSignature=signature;target._medleyAnchors=[];
   const dividers=dividerRanges(text);
-  if(!fitLines&&!hasFormatting(normalized)&&!dividers.length){target.textContent=text;scheduleHighlightFill(target);return}
+  if(!hasFormatting(normalized)&&!dividers.length){target.textContent=text;scheduleHighlightFill(target);return}
   const breaks=new Set([0,text.length]);
-  if(fitLines)for(let i=0;i<text.length;i++)if(text[i]==="\n"){breaks.add(i);breaks.add(i+1);}
   for(const kind of FORMAT_KINDS)for(const [a,b] of normalized[kind]){breaks.add(a);breaks.add(b)}
   for(const d of dividers){breaks.add(d.start);breaks.add(d.end);if(d.inline)breaks.add(d.lineStart);}
   const positions=[...breaks].filter(p=>!dividers.some(d=>p>d.start&&p<d.end)).sort((a,b)=>a-b);
   const dividerStarts=new Map(dividers.map(d=>[d.start,d]));
   const inlineStarts=new Map(dividers.filter(d=>d.inline).map(d=>[d.lineStart,d]));
   const fragment=document.createDocumentFragment();
-  let activeLine=null,activeTitle=null,lineHost=fragment;
-  const dividerLineStarts=new Set(dividers.map(d=>d.lineStart));
-  function startFitRow(start){
-    const row=document.createElement("span");
-    row.className="fit-lyric-line"+(dividerLineStarts.has(start)?" fit-divider-line":"");
-    lineHost=document.createElement("span");lineHost.className="fit-lyric-content";
-    row.append(lineHost);fragment.append(row);
-  }
-  if(fitLines)startFitRow(0);
+  let activeLine=null,activeTitle=null;
   for(let i=0;i<positions.length-1;i++){
     const a=positions[i],b=positions[i+1];
     if(a===b)continue;
-    if(fitLines&&text.slice(a,b)==="\n"){
-      fragment.append(document.createTextNode("\n"));
-      activeLine=null;activeTitle=null;
-      if(b<text.length)startFitRow(b);
-      continue;
-    }
     const bold=coveredRange(normalized.bold,a,b),italic=coveredRange(normalized.italic,a,b),highlight=HIGHLIGHT_KINDS.find(kind=>coveredRange(normalized[kind],a,b));
+    const sizeIndex=SIZE_KINDS.findIndex(kind=>coveredRange(normalized[kind],a,b));
     const line=inlineStarts.get(a);
     if(line){
       activeLine=document.createElement("span");activeLine.className="lyric-divider-line";
       if(HIGHLIGHT_KINDS.some(kind=>coveredRange(normalized[kind],line.start-1,line.start)))activeLine.classList.add("lyric-divider-line-highlighted");
       activeTitle=document.createElement("span");activeTitle.className="lyric-divider-title";
-      activeLine.append(activeTitle);lineHost.append(activeLine);
+      activeLine.append(activeTitle);fragment.append(activeLine);
     }
     const divider=dividerStarts.get(a);
-    const parent=activeTitle&&!divider?activeTitle:activeLine&&divider?.inline?activeLine:lineHost;
-    if(bold||italic||highlight||divider){
+    const parent=activeTitle&&!divider?activeTitle:activeLine&&divider?.inline?activeLine:fragment;
+    if(bold||italic||highlight||divider||sizeIndex>=0){
       const span=document.createElement("span");span.className=[bold?"lyric-bold":"",italic?"lyric-italic":"",highlight?"lyric-highlight":"",divider?"lyric-divider":""].filter(Boolean).join(" ");
+      if(sizeIndex>=0&&!divider)span.style.fontSize=SIZE_PERCENTS[sizeIndex]+"%";
       if(divider)span.dataset.dividerStart=String(a);
       if(highlight){
         const full=normalized[highlight].find(([s,e])=>s<=a&&e>=b);
@@ -1481,10 +1461,9 @@ function renderRichLyrics(target,text,formats,sections=[],fitLines=false){
 function renderEditorPreview(){
   renderRichLyrics($("lyricsPreview"),draftText||"Texte vide",draftText?draftFormats:null,cinemaMedleySections(lyricsState?.song,lyricsState?.payload,draftText));
 }
-function fillInlineText(text,state,fitLines=false){
+function fillInlineText(text,state){
   const {content,emptyMessage}=lyricsForDisplay(state);
-  const sections=cinemaMedleySections(state.song,state.payload,content);
-  renderRichLyrics(text,content||emptyMessage,content?state.formats:null,sections,Boolean(fitLines&&content&&!sections.length));
+  renderRichLyrics(text,content||emptyMessage,content?state.formats:null,cinemaMedleySections(state.song,state.payload,content));
   text.style.fontSize=readingFontSize+"px";
   text.classList.toggle("is-empty",!content);
 }
@@ -1510,7 +1489,7 @@ function refreshSelectedInline(payload=currentPayload){
   const state=songTextState(entry.song,payload||entry.payload);
   applyStageRow(entry,state.stage);
   const text=$("inlineLyricsText");
-  if(text)fillInlineText(text,state,entry.fitLyrics);
+  if(text)fillInlineText(text,state);
 }
 function makeStageIcon(icon,label){
   const el=document.createElement("span");
@@ -1524,7 +1503,7 @@ function buildSelectedDetails(entry){
   section.hidden=!selectedState().open;
   const body=document.createElement("div");body.className="inline-lyrics";
   const text=document.createElement("div");text.id="inlineLyricsText";
-  fillInlineText(text,songTextState(entry.song,currentPayload||entry.payload),entry.fitLyrics);
+  fillInlineText(text,songTextState(entry.song,currentPayload||entry.payload));
   body.append(text);
   if(entry.medley){
     const actions=document.createElement("div");actions.className="inline-actions";
@@ -1847,6 +1826,9 @@ function refreshFloatingSelection(){
   $("floatResize").hidden=!findSelectionHighlight(selection);
   if(highlightResize)updateResizeButtons();
   for(const [id,kind] of FLOAT_FORMAT_BUTTONS)$(id).setAttribute("aria-pressed",String(coveredRange(draftFormats[kind],a,b)));
+  const levels=selectedSizeSegments(draftFormats,a,b,draftText.length).map(segment=>segment.level);
+  $("floatSizeDown").disabled=!levels.some(level=>level>0);
+  $("floatSizeUp").disabled=!levels.some(level=>level<SIZE_KINDS.length);
   toolbar.hidden=false;
   scheduleFloatingPosition();
 }
@@ -2041,12 +2023,27 @@ function applyFloatingFormat(kind,selection){
   lyricsEditStatus(({bold:"Gras",italic:"Italique"}[kind]||"Surlignage")+(wasApplied?" retiré.":" appliqué."));
   restoreFloatingSelection(selection);updateFormatButtons();
 }
+function applySelectionSize(selection,delta){
+  if(!editingLyrics||!selection||!restoreFloatingSelection(selection))return;
+  syncDraftFormatting();
+  const a=selection.start,b=selection.end;
+  if(a>=b||selection.value!==draftText)return;
+  const next=changeSizeRange(draftFormats,a,b,draftText.length,delta);
+  if(JSON.stringify(next)===JSON.stringify(draftFormats))return;
+  draftFormats=next;
+  recordDraftUndo();
+  if(previewLyrics){renderEditorPreview();$("formatSample").hidden=true;}
+  else showFormatSample(a,b);
+  restoreFloatingSelection(selection);updateFormatButtons();
+  lyricsEditStatus(delta>0?"Sélection agrandie.":"Sélection réduite.");
+}
 function floatingAction(action){
   const selection=floatingPress||floatingSelection;
   floatingPress=null;if(floatPressTimer){clearTimeout(floatPressTimer);floatPressTimer=0;}
   if(!selection){clearFloatingSelection();return;}
   if(action==="divider"){highlightResize=null;applyDivider(selection);}
   else if(action==="case"){highlightResize=null;applyCaseSelection(selection);}
+  else if(action==="sizeDown"||action==="sizeUp"){highlightResize=null;applySelectionSize(selection,action==="sizeUp"?1:-1);}
   else if(action==="resize")beginHighlightResize(selection);
   else if(action==="resizeDone"){highlightResize=null;updateFormatButtons();}
   else if(RESIZE_ACTIONS.some(([,value])=>value===action))resizeSelectedHighlight(action);
@@ -2239,7 +2236,7 @@ function render(payload,cached=false){
     const blackNumber=document.createElement("span");blackNumber.className="stage-black-number selected-control";blackNumber.hidden=true;
     const redNumber=document.createElement("span");redNumber.className="stage-red-number selected-control";redNumber.hidden=true;
     const noteNode=document.createElement("span");noteNode.className="stage-note selected-control";noteNode.hidden=true;
-    const listeningNoteButton=document.createElement("button");listeningNoteButton.type="button";listeningNoteButton.className="notes-song";listeningNoteButton.innerHTML='<span class="bulldozer-icon" aria-hidden="true"></span>';
+    const listeningNoteButton=document.createElement("button");listeningNoteButton.type="button";listeningNoteButton.className="notes-song";listeningNoteButton.innerHTML='<span class="trowel-icon" aria-hidden="true"></span>';
     listeningNoteButton.title="Notes d’écoute — "+String(s.title||"Morceau");listeningNoteButton.setAttribute("aria-label",listeningNoteButton.title);
     listeningNoteButton.hidden=!hasListeningNotes(s);listeningNoteButton.onclick=()=>openListeningNotes(s);
     meta.append(guitar,acoustic,keyboard,blackNumber,redNumber,noteNode,bpm);
@@ -2251,7 +2248,7 @@ function render(payload,cached=false){
     if(isSelected)info.setAttribute("aria-controls","selectedSongDetails");
     const nextIndex=i+1;
     const nextId=nextIndex<songs.length?String(songs[nextIndex].id||("song-"+nextIndex)):null;
-    const entry={id,song:s,payload,row,info,guitar,acoustic,keyboard,blackNumber,redNumber,noteNode,listeningNoteButton,bpmNode:bpm,medley,nextId,nextTitle:nextId?songs[nextIndex].title:"",fitLyrics:activePlaylist==="main"&&i===3};
+    const entry={id,song:s,payload,row,info,guitar,acoustic,keyboard,blackNumber,redNumber,noteNode,listeningNoteButton,bpmNode:bpm,medley,nextId,nextTitle:nextId?songs[nextIndex].title:""};
     applyStageRow(entry,songTextState(s,payload).stage);
     renderedSongEntries.set(id,entry);
     info.addEventListener("keydown",event=>{
@@ -2322,6 +2319,7 @@ function switchPlaylist(target){
   activePlaylist=activePlaylist===target?"main":target;
   for(const [id,playlist,label] of [["progressBtn","progress","NEXT"],["fredBtn","fred","FRED"]]){
     const button=$(id),active=activePlaylist===playlist;
+    button.textContent=active&&playlist==="progress"?"2026":label;
     button.setAttribute("aria-pressed",String(active));
     button.setAttribute("aria-label",active?"Revenir à la playlist principale":"Afficher la playlist "+label);
     button.title=active?"Revenir à la playlist principale":"Afficher la playlist "+label;
@@ -2369,7 +2367,7 @@ $("formatCase").addEventListener("pointerdown",event=>event.preventDefault());
 $("formatCase").onclick=()=>applySelectionFormat("case");
 $("formatDivider").addEventListener("pointerdown",event=>event.preventDefault());
 $("formatDivider").onclick=()=>applyDivider();
-for(const [id,action] of [...FLOAT_FORMAT_BUTTONS,["floatCase","case"],["floatDivider","divider"],["floatResize","resize"],...RESIZE_ACTIONS,["resizeDone","resizeDone"]]){
+for(const [id,action] of [...FLOAT_FORMAT_BUTTONS,["floatCase","case"],["floatDivider","divider"],["floatSizeDown","sizeDown"],["floatSizeUp","sizeUp"],["floatResize","resize"],...RESIZE_ACTIONS,["resizeDone","resizeDone"]]){
   const button=$(id);
   button.addEventListener("pointerdown",event=>{
     if(!floatingSelection)return;
