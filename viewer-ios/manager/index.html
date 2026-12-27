@@ -392,10 +392,8 @@ body.lyrics-reading.medley-nav-visible .list.lyrics-focused{padding-bottom:calc(
 .subrow.web-medley-part .play-song{width:26px;height:26px;flex:0 0 26px;font-size:13px}
 @media(max-width:350px){.song-tools #newMedleyBtn{padding:0 4px;min-width:30px;font-size:12px}.song-tools{gap:3px}.song-tools .btn{padding-left:5px;padding-right:5px}}
 
-/* Role marker stays out of the stage-only full-screen display. */
-.version-role-badge{position:fixed;z-index:11;top:calc(3px + env(safe-area-inset-top));right:calc(6px + env(safe-area-inset-right));padding:2px 6px;background:#161c21;color:#f7d129;border:1px solid #59636b;border-radius:12px;font-size:10px;font-weight:900;letter-spacing:.04em;line-height:1.2;white-space:nowrap;pointer-events:none}
-body:not(.viewer-bars-hidden){padding-top:calc(env(safe-area-inset-top) + 22px)}
-body.viewer-bars-hidden .version-role-badge{display:none!important}
+/* Role marker remains visible above the floating footer toggle. */
+.version-role-badge{position:fixed;z-index:11;bottom:calc(var(--floating-bottom) + 44px);right:calc(6px + env(safe-area-inset-right));padding:2px 6px;background:#161c21;color:#f7d129;border:1px solid #59636b;border-radius:12px;font-size:10px;font-weight:900;letter-spacing:.04em;line-height:1.2;white-space:nowrap;pointer-events:none}
 /* Manager catalog and MIDI controls: existing colors, no changes to Viewer. */
 #playlistName{border:0;background:transparent;color:inherit;padding:0;cursor:pointer;font:inherit;font-weight:800;font-size:10px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 #playlistName::before{content:"☰ ";color:#f7d129}
@@ -445,7 +443,7 @@ body:not(.lyrics-reading) #list{
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.73</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.74</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
 <button id="addSongToggle" type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="playlistMenuToggle" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">☰</button>
@@ -491,6 +489,7 @@ body:not(.lyrics-reading) #list{
     <button id="quickStageAcoustic" class="quick-stage-choice" type="button" aria-pressed="false" aria-label="Guitare acoustique"><span class="quick-stage-symbol acoustic-guitar-icon guitar-icon-bg" aria-hidden="true"></span>Acoustique</button>
     <button id="quickStageKeyboard" class="quick-stage-choice" type="button" aria-pressed="false" aria-label="Clavier"><span class="quick-stage-symbol" aria-hidden="true">🎹</span>Clavier</button>
   </div>
+  <div class="quick-stage-actions"><button id="quickStageMove" class="btn yellow" type="button" aria-label="Déplacer le titre dans la playlist">↕ Déplacer dans la playlist</button></div>
   <div class="quick-stage-actions"><button id="quickStageDelete" class="btn red" type="button" aria-label="Supprimer le titre de la playlist">🗑 Supprimer</button><button id="quickStageHistory" class="btn dark" type="button">↶ Historique</button></div>
   <p id="quickStageStatus" role="status" hidden></p>
 </dialog>
@@ -1831,7 +1830,7 @@ function bindStageLongPress(entry){
   let timer=0,press=null,consumed=false;
   function cancel(){if(timer){clearTimeout(timer);timer=0;}press=null;}
   function open(){cancel();if(openQuickStage(entry)){consumed=true;return true;}return false;}
-  info.title="Appui long : instruments et suppression";
+  info.title="Appui long : instruments, déplacement et suppression";
   info.addEventListener("pointerdown",event=>{
     cancel();consumed=false;
     if(event.isPrimary===false||event.button!==0||event.target.closest("button"))return;
@@ -3193,7 +3192,7 @@ function openDeletedHistory(){
   if(!$("deletedHistoryDialog").open)$("deletedHistoryDialog").showModal();
 }
 
-// Manager V1.73 — playlist catalog, safe complete backups, and Web MIDI.
+// Manager V1.74 — playlist catalog, safe complete backups, and Web MIDI.
 // These keys never overwrite legacy lyric, formatting or note records during migration.
 const MANAGER_CATALOG_VERSION=1;
 const MANAGER_LIST_KEYS=["main","progress","fred"];
@@ -4091,6 +4090,11 @@ window.addEventListener("resize",scheduleMedleyNavigator,{passive:true});
 $("listeningNotesBtn").onclick=()=>openListeningNotes();
 for(const [id,field] of QUICK_STAGE_FIELDS)$(id).onclick=()=>toggleQuickStage(field);
 $("quickStageClose").onclick=()=>$("quickStageDialog").close();
+$("quickStageMove").onclick=()=>{
+  const target=quickStageTarget,entry=target&&target.code===backupCode()&&target.playlist===activePlaylist?renderedSongEntries.get(target.id):null;
+  if(!entry){$("quickStageStatus").textContent="Ce titre n’est plus disponible."; $("quickStageStatus").hidden=false;return;}
+  $("quickStageDialog").close();openNumberEditor(entry);
+};
 $("quickStageDelete").onclick=quickStageDelete;
 $("quickStageHistory").onclick=openDeletedHistory;
 $("deletedHistoryBtn").onclick=openDeletedHistory;
