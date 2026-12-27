@@ -445,7 +445,7 @@ body:not(.lyrics-reading) #list{
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.72</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.73</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
 <button id="addSongToggle" type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="playlistMenuToggle" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">☰</button>
@@ -459,6 +459,7 @@ body:not(.lyrics-reading) #list{
 <header><h2 id="managerPlaylistsHeading">Playlists</h2><button id="managerPlaylistsClose" class="btn dark" type="button" aria-label="Fermer">✕</button></header>
 <div class="manager-actions"><button id="managerSaveAll" class="btn yellow" type="button">SAVE TOUT</button><button id="managerRestoreOpen" class="btn dark" type="button">↻ RESTAURER</button><button id="managerMidiMenu" class="btn dark" type="button">MIDI</button><button id="managerLibraryOpen" class="btn dark" type="button">Titres +</button><button id="managerAddPlaylist" class="btn red" type="button" aria-label="Ajouter une playlist">+</button></div>
 <p id="managerBackupDate" class="manager-status">Dernier SAVE TOUT : —</p>
+<p id="managerAutoBackupDate" class="manager-status">Sauvegarde auto : —</p>
 <p id="managerLegacyBackup" class="manager-status"></p>
 <div id="managerPlaylistsList"></div>
 <button id="managerResumeAndroid" class="btn dark" type="button" hidden>Reprendre la source Android</button>
@@ -466,7 +467,7 @@ body:not(.lyrics-reading) #list{
 </dialog>
 <dialog id="managerNameDialog" class="manager-dialog" aria-labelledby="managerNameHeading"><header><h2 id="managerNameHeading">Playlist</h2><button id="managerNameCancel" class="btn dark" type="button" aria-label="Annuler">✕</button></header><form id="managerNameForm"><label for="managerPlaylistName">Nom</label><input id="managerPlaylistName" required maxlength="120" type="text" autocomplete="off"><div class="manager-actions"><button class="btn yellow" type="submit">Enregistrer</button></div></form></dialog>
 <dialog id="managerPositionDialog" class="manager-dialog" aria-labelledby="managerPositionTitle"><header><h2 id="managerPositionTitle"></h2><button id="managerPositionCancel" class="btn dark" type="button" aria-label="Annuler">✕</button></header><form id="managerPositionForm"><label for="managerPositionInput">Numéro dans la playlist / preset VC Touch &amp; AX8</label><input id="managerPositionInput" type="number" inputmode="numeric" min="1" step="1" required><p id="managerPositionHelp" class="manager-status"></p><label><input id="managerAlesisPC" type="checkbox">Envoyer un PC à l’Alesis pour ce morceau</label><label for="managerAlesisPreset">PC Alesis (optionnel, vide = numéro de titre)</label><input id="managerAlesisPreset" type="number" inputmode="numeric" min="0" max="127" step="1"><p id="managerPositionError" class="manager-status error" role="alert"></p><div class="manager-actions"><button class="btn yellow" type="submit">Enregistrer</button></div></form></dialog>
-<dialog id="managerRestoreDialog" class="manager-dialog" aria-labelledby="managerRestoreHeading"><header><h2 id="managerRestoreHeading">Restaurer</h2><button id="managerRestoreClose" type="button" class="btn dark" aria-label="Fermer">✕</button></header><label><input id="managerRestoreReplace" type="checkbox">Remplacer aussi les paroles et formatages actuels</label><p class="manager-status">Une copie de sécurité est créée avant toute restauration. Sans cette option, les textes et formats actuels différents sont conservés.</p><div class="manager-actions"><button id="managerRestoreLatest" class="btn yellow" type="button" disabled>Dernier SAVE TOUT</button><button id="managerRestoreFileBtn" class="btn dark" type="button">Fichier JSON</button><input id="managerRestoreFile" type="file" accept=".json,application/json" hidden style="display:none"><button id="managerRestoreBefore" class="btn dark" type="button" disabled>↶ Avant la restauration</button></div><p id="managerRestoreStatus" class="manager-status error" role="status"></p></dialog>
+<dialog id="managerRestoreDialog" class="manager-dialog" aria-labelledby="managerRestoreHeading"><header><h2 id="managerRestoreHeading">Restaurer</h2><button id="managerRestoreClose" type="button" class="btn dark" aria-label="Fermer">✕</button></header><label><input id="managerRestoreReplace" type="checkbox">Remplacer aussi les paroles et formatages actuels</label><p class="manager-status">Une copie de sécurité est créée avant toute restauration. Sans cette option, les textes et formats actuels différents sont conservés.</p><div class="manager-actions"><button id="managerRestoreLatest" class="btn yellow" type="button" disabled>Dernier SAVE TOUT</button><button id="managerRestoreAuto" class="btn dark" type="button" disabled>Sauvegarde auto</button><button id="managerRestoreFileBtn" class="btn dark" type="button">Fichier JSON</button><input id="managerRestoreFile" type="file" accept=".json,application/json" hidden style="display:none"><button id="managerRestoreBefore" class="btn dark" type="button" disabled>↶ Avant la restauration</button></div><p id="managerRestoreStatus" class="manager-status error" role="status"></p></dialog>
 <dialog id="managerMidiDialog" class="manager-dialog" aria-labelledby="managerMidiHeading"><header><h2 id="managerMidiHeading">MIDI</h2><button id="managerMidiClose" class="btn dark" aria-label="Fermer" type="button">✕</button></header><div class="manager-actions"><button id="managerMidiConnect" type="button" class="btn yellow">Connecter MIDI</button></div><label><input id="managerMidiEnabled" type="checkbox">Activer les messages MIDI</label><label><input id="managerMidiClockEnabled" type="checkbox" checked>Horloge Alesis : BPM du titre sélectionné</label><p class="manager-status">Le PC Alesis est envoyé seulement pour les titres cochés (appuie sur leur numéro).</p>
 <div class="manager-midi-device"><strong>VC Touch · CH 7</strong><label>Sortie<select id="midiOut_vc"><option value="auto">Auto (1 sortie)</option><option value="off">Aucune</option></select></label><label>Preset 01<select id="midiOffset_vc"><option value="0">PC 01</option><option value="1">PC 00</option></select></label></div>
 <div class="manager-midi-device"><strong>AX8 · CH 8</strong><label>Sortie<select id="midiOut_ax"><option value="auto">Auto (1 sortie)</option><option value="off">Aucune</option></select></label><label>Preset 01<select id="midiOffset_ax"><option value="0">PC 01</option><option value="1">PC 00</option></select></label></div>
@@ -1949,7 +1950,35 @@ function applyLyricsFocus(){
 function stageKey(code=backupCode()){return "ts_stage_live:"+encodeURIComponent(code)}
 function stagePlaylistName(p){return p==="progress"?"EN COURS":p==="fred"?"WITH FRED":"TS 2026"}
 
-let stageDb=null,stageUid="",stagePending=null,stageConnected=false,stagePublishError="";
+let stageDb=null,stageUid="",stagePending=null,stageConnected=false,stagePublishError="",stageSending=false;
+let stageLiveEnabled=false,stageReady=false,lastStageSignature="",stageRefreshTimer=0;
+function stagePendingKey(code=backupCode()){return "ts_stage_pending:"+encodeURIComponent(code);}
+function managerViewKey(code=backupCode()){return "ts_manager_last_view:"+encodeURIComponent(code);}
+function saveManagerView(){
+  try{localStorage.setItem(managerViewKey(),JSON.stringify({playlist:activePlaylist,songId:selectedState().id||""}));}catch(_){}
+}
+function stageMetadataSignature(state){return JSON.stringify([state.playlist,state.playlistName,state.songId,state.rows]);}
+function restoreManagerLiveState(){
+  const code=backupCode();stagePending=null;stageLiveEnabled=false;stageReady=false;lastStageSignature="";clearTimeout(stageRefreshTimer);
+  try{
+    const previous=JSON.parse(localStorage.getItem(stageKey(code))||"null");
+    if(previous?.version===1&&Array.isArray(previous.rows))lastStageSignature=stageMetadataSignature(previous);
+    const pending=JSON.parse(localStorage.getItem(stagePendingKey(code))||"null");
+    if(pending?.version===1&&Array.isArray(pending.rows)&&typeof pending.eventId==="string"){stagePending={code,state:pending};stageLiveEnabled=true;lastStageSignature=stageMetadataSignature(pending);}
+    const view=JSON.parse(localStorage.getItem(managerViewKey(code))||"null");
+    if(view&&validPlaylistKey(view.playlist)){activePlaylist=view.playlist;selections[activePlaylist]={id:typeof view.songId==="string"&&view.songId?view.songId:null,open:false};if(previous?.version===1&&Array.isArray(previous.rows))stageLiveEnabled=true;}
+  }catch(_){}
+}
+function scheduleStageRefresh(){
+  if(!stageLiveEnabled||!stageReady)return;
+  clearTimeout(stageRefreshTimer);
+  stageRefreshTimer=setTimeout(()=>{
+    if(!stageLiveEnabled||!stageReady||!currentPayload)return;
+    const selected=selectedState().id;
+    const id=selected&&renderedSongEntries.has(selected)?selected:"";
+    publishStageSelection(id,true);
+  },200);
+}
 // Stage metadata only: do not copy any lyrics or formatting into the live message.
 function playlistMedleyParts(song,payload){
   if(isWebMedley(song))return song.webMedleyParts.map((part,index)=>({
@@ -1988,20 +2017,32 @@ async function refreshManagerStageStatus(){
 }
 function sendStagePending(){
   const pending=stagePending;
-  if(!stageDb||!stageConnected||!pending||pending.code!==backupCode())return;
+  if(stageSending||!stageDb||!stageConnected||!pending||pending.code!==backupCode())return;
+  stageSending=true;
   stageDb.ref("liveStage/"+pending.code).set({...pending.state,updatedAt:firebase.database.ServerValue.TIMESTAMP})
-    .then(()=>{if(stagePending===pending){stagePending=null;stageStatus("Pilotage des Viewers connecté.");}})
-    .catch(()=>{if(stagePending===pending)stageStatus("Pilotage à distance non autorisé : vérifier Firebase.");});
+    .then(()=>{
+      if(stagePending===pending){
+        stagePending=null;
+        try{const saved=JSON.parse(localStorage.getItem(stagePendingKey(pending.code))||"null");if(saved?.eventId===pending.state.eventId)localStorage.removeItem(stagePendingKey(pending.code));}catch(_){}
+        stageStatus("Pilotage des Viewers connecté.");
+      }
+    })
+    .catch(()=>{if(stagePending===pending)stageStatus("En attente de connexion ou d’autorisation Firebase.");})
+    .finally(()=>{stageSending=false;if(stagePending&&stagePending!==pending)sendStagePending();});
 }
-function publishStageSelection(id){
-  const code=backupCode(),rows=stageRows();
-  const state={version:1,playlist:MANAGER_LIST_KEYS.includes(activePlaylist)?activePlaylist:"main",playlistName:String($("playlistName").textContent||stagePlaylistName(activePlaylist)),songId:String(id),eventId:Date.now()+"-"+Math.random().toString(36).slice(2),updatedAt:Date.now(),rows};
-  try{localStorage.setItem(stageKey(code),JSON.stringify(state));}catch(_){}
+function publishStageSelection(id,onlyIfChanged=false){
+  const code=backupCode(),rows=stageRows(),songId=String(id||"");
+  if(songId&&!rows.some(row=>row.id===songId))return;
+  const state={version:1,playlist:MANAGER_LIST_KEYS.includes(activePlaylist)?activePlaylist:"main",playlistName:String($("playlistName").textContent||stagePlaylistName(activePlaylist)),songId,eventId:Date.now()+"-"+Math.random().toString(36).slice(2),updatedAt:Date.now(),rows};
+  const signature=stageMetadataSignature(state);
+  if(onlyIfChanged&&signature===lastStageSignature)return;
+  stageLiveEnabled=true;lastStageSignature=signature;saveManagerView();
+  try{localStorage.setItem(stageKey(code),JSON.stringify(state));localStorage.setItem(stagePendingKey(code),JSON.stringify(state));}catch(_){}
   stagePending={code,state};sendStagePending();
 }
 function initManagerStage(db,uid){
   stageDb=db;stageUid=uid;
-  db.ref(".info/connected").on("value",snap=>{stageConnected=snap.val()===true;if(stageConnected)sendStagePending();});
+  db.ref(".info/connected").on("value",snap=>{stageConnected=snap.val()===true;if(stageConnected)sendStagePending();else stageStatus("Hors connexion · dernière playlist conservée.");});
   refreshManagerStageStatus();
 }
 
@@ -2017,7 +2058,9 @@ function selectSong(id,fromNext=false){
   state.open=fromNext||state.id!==id||!state.open;
   state.id=id;
   medleyClockBpm=entry.medley?Number(entry.song.webMedleyParts?.[0]?.record?.bpm)||null:null;
-  publishStageSelection(id);sendMidiPreset(entry);
+  // MIDI is an independent local action, never conditional on the cloud write.
+  try{sendMidiPreset(entry);}catch(_){midiStatusText="MIDI : vérifie les sorties.";refreshMidiControls();}
+  try{publishStageSelection(id);}catch(_){stageStatus("Synchro des Viewers en attente.");}
   for(const item of renderedSongEntries.values()){
     const selected=item.id===id;
     item.row.classList.toggle("selected",selected);
@@ -3150,7 +3193,7 @@ function openDeletedHistory(){
   if(!$("deletedHistoryDialog").open)$("deletedHistoryDialog").showModal();
 }
 
-// Manager V1.72 — playlist catalog, safe complete backups, and Web MIDI.
+// Manager V1.73 — playlist catalog, safe complete backups, and Web MIDI.
 // These keys never overwrite legacy lyric, formatting or note records during migration.
 const MANAGER_CATALOG_VERSION=1;
 const MANAGER_LIST_KEYS=["main","progress","fred"];
@@ -3170,6 +3213,7 @@ function updateCatalog(key,changes,code=backupCode()){
   const state=catalogState(code,true);
   state.items[key]={...state.items[key],...changes,modifiedAt:Date.now()};
   localStorage.setItem(catalogKey(code),JSON.stringify(state));
+  if(code===backupCode()){stageLiveEnabled=true;scheduleStageRefresh();scheduleAutoBackup();}
   return state.items[key];
 }
 function markPlaylistModified(key=activePlaylist){
@@ -3297,7 +3341,8 @@ function activateManagerPlaylist(key,closeMenu=true){
   managerFooterButtons();
   medleyClockBpm=null;
   if(closeMenu&&$("managerPlaylistsDialog").open)$("managerPlaylistsDialog").close();
-  render(currentPayload||{available:false},currentCached);scrollPlaylistTo(0);
+  stageLiveEnabled=true;
+  render(currentPayload||{available:false},currentCached);scrollPlaylistTo(0);saveManagerView();scheduleStageRefresh();
 }
 function openPlaylistManager(){
   if(editingLyrics)return;
@@ -3431,6 +3476,28 @@ async function backupDbOp(key,value,write=false){
   });
 }
 function snapshotKey(kind,code=backupCode()){return kind+":"+code;}
+let autoBackupTimer=0,autoBackupBusy=false,autoBackupSignatureByCode=new Map();
+function scheduleAutoBackup(){
+  clearTimeout(autoBackupTimer);
+  autoBackupTimer=setTimeout(saveAutomaticBackup,1200);
+}
+async function saveAutomaticBackup(){
+  if(autoBackupBusy||!currentPayload)return;
+  const code=backupCode();
+  autoBackupBusy=true;
+  try{
+    const snapshot=makeCompleteSnapshot(code,Date.now(),false);
+    const signature=JSON.stringify([snapshot.payload,snapshot.local.entries]);
+    if(autoBackupSignatureByCode.get(code)===signature)return;
+    await backupDbOp(snapshotKey("auto",code),snapshot,true);
+    autoBackupSignatureByCode.set(code,signature);
+    if(code===backupCode()){
+      $("managerAutoBackupDate").textContent="Sauvegarde auto : "+playlistDate(snapshot.savedAt);
+      $("managerRestoreAuto").disabled=false;
+    }
+  }catch(_){if(code===backupCode())$("managerAutoBackupDate").textContent="Sauvegarde auto indisponible";}
+  finally{autoBackupBusy=false;}
+}
 function makeCompleteSnapshot(code=backupCode(),savedAt=Date.now(),stampLists=false){
   const payload=currentPayload||{available:false};
   const local=makeLocalBackup(localStorage,code,payload,new Date(savedAt).toISOString());
@@ -3461,6 +3528,7 @@ async function refreshCompleteBackupInfo(){
     $("managerBackupDate").textContent=managerBackupDate?"Dernier SAVE TOUT : "+playlistDate(managerBackupDate):"Dernier SAVE TOUT : —";
     $("managerRestoreLatest").disabled=!saved;
     const before=await backupDbOp(snapshotKey("before",code));if(code===backupCode())$("managerRestoreBefore").disabled=!before;
+    const auto=await backupDbOp(snapshotKey("auto",code));if(code===backupCode()){$("managerAutoBackupDate").textContent=auto?.savedAt?"Sauvegarde auto : "+playlistDate(auto.savedAt):"Sauvegarde auto : —";$("managerRestoreAuto").disabled=!auto;}
   }catch(_){$("managerBackupDate").textContent="Sauvegarde locale indisponible sur ce navigateur.";}
 }
 async function saveCompleteBackup(){
@@ -3517,7 +3585,19 @@ async function restoreCompleteSnapshot(snapshot,replaceText=false){
 }
 async function loadManagerBaseline(){
   const code=backupCode();
-  try{const base=await backupDbOp(snapshotKey("baseline",code));if(code===backupCode())managerBaseline=base?.code===code?base:null;}catch(_){}
+  try{
+    const base=await backupDbOp(snapshotKey("baseline",code));if(code!==backupCode())return;
+    managerBaseline=base?.code===code?base:null;
+    if(managerBaseline){currentPayload=managerBaseline.payload;currentCached=true;lastSignature="";render(currentPayload,true);}
+    else if(!currentPayload){
+      const auto=await backupDbOp(snapshotKey("auto",code));
+      if(code===backupCode()&&auto?.code===code&&auto.payload&&!currentPayload){
+        currentPayload=auto.payload;currentCached=true;lastSignature="";render(currentPayload,true);
+        // Recover the source only. Never replace current local edits automatically.
+        try{localStorage.setItem(KEY_CACHE,JSON.stringify(currentPayload));localStorage.setItem(KEY_CACHE_CODE,code);}catch(_){}
+      }
+    }
+  }catch(_){}
 }
 async function handleManagerRestore(kind,file=null){
   try{
@@ -3647,11 +3727,11 @@ function render(payload,cached=false){
     renderedSongEntries=new Map();lastSignature="";
     $("list").classList.remove("lyrics-focused");document.body.classList.remove("lyrics-reading");
     updateZoomControls();updateFooterClearance();$("list").innerHTML='<div class="empty">Playlist vide ou indisponible.</div>';
-    $("playlistName").textContent=String(name).toUpperCase();$("count").textContent="0 titres";updatePlaylistTotal();updateMidiClockForSelection();return;
+    $("playlistName").textContent=String(name).toUpperCase();$("count").textContent="0 titres";updatePlaylistTotal();updateMidiClockForSelection();saveManagerView();scheduleStageRefresh();return;
   }
   const medleySig=songs.filter(song=>isRemoteMedley(song,payload)).map(song=>[song.id,rawMedleyData(song,payload).titles,rawMedleyData(song,payload).parts.length]);
   const sig=activePlaylist+"|"+JSON.stringify(songs)+"|"+name+"|"+JSON.stringify(medleySig);
-  if(sig===lastSignature){refreshSelectedInline(payload);updatePlaylistTotal();updateMidiClockForSelection();return;}
+  if(sig===lastSignature){refreshSelectedInline(payload);updatePlaylistTotal();updateMidiClockForSelection();scheduleStageRefresh();scheduleAutoBackup();return;}
   lastSignature=sig;
   $("playlistName").textContent=String(name).toUpperCase();
   $("count").textContent=songs.length+" titre"+(songs.length>1?"s":"");
@@ -3741,7 +3821,7 @@ function render(payload,cached=false){
   });
   if(!songs.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Aucun titre dans cette playlist.";frag.append(empty);}
   $("list").replaceChildren(frag);
-  applyLyricsFocus();updatePlaylistTotal();updateMidiClockForSelection();
+  applyLyricsFocus();updatePlaylistTotal();updateMidiClockForSelection();saveManagerView();scheduleStageRefresh();scheduleAutoBackup();
 }
 function setSyncBanner(state){
   if(state===syncBannerState&&state!=="pending")return;
@@ -4056,6 +4136,7 @@ $("managerSaveAll").onclick=saveCompleteBackup;
 $("managerRestoreOpen").onclick=()=>{$("managerRestoreReplace").checked=false;$("managerRestoreStatus").textContent="";$("managerRestoreDialog").showModal();refreshCompleteBackupInfo();};
 $("managerRestoreClose").onclick=()=>$("managerRestoreDialog").close();
 $("managerRestoreLatest").onclick=()=>handleManagerRestore("latest");
+$("managerRestoreAuto").onclick=()=>handleManagerRestore("auto");
 $("managerRestoreBefore").onclick=()=>handleManagerRestore("before");
 $("managerRestoreFileBtn").onclick=()=>{$("managerRestoreFile").value="";$("managerRestoreFile").click();};
 $("managerRestoreFile").onchange=e=>{const file=e.target.files?.[0];if(file){if(file.size>100*1024*1024){$("managerRestoreStatus").textContent="Fichier trop volumineux.";return;}handleManagerRestore("file",file);}};
@@ -4126,9 +4207,10 @@ document.addEventListener("fullscreenchange",fullscreenLayoutChanged);
 document.addEventListener("webkitfullscreenchange",fullscreenLayoutChanged);
 updateFullscreenButton();
 $("cancelCode").onclick=()=>$("modal").classList.remove("show");
-$("saveCode").onclick=()=>{const c=cleanCode($("codeInput").value);if(!c){return}setSyncBanner("pending");stagePending=null;stopMidiClock();managerBaseline=null;managerBackupDate=0;localStorage.setItem(KEY_CODE,c);refreshManagerStageStatus();localStorage.removeItem(KEY_CACHE);localStorage.removeItem(KEY_CACHE_CODE);currentPayload=null;currentCached=false;selections={main:{id:null,open:false},progress:{id:null,open:false},fred:{id:null,open:false}};renderedSongEntries=new Map();updatePlaylistTotal();$("modal").classList.remove("show");lastSignature="";loadManagerBaseline().then(()=>sync())};
+$("saveCode").onclick=()=>{const c=cleanCode($("codeInput").value);if(!c){return}if(c===backupCode()){$("modal").classList.remove("show");sync();return;}setSyncBanner("pending");stagePending=null;stopMidiClock();managerBaseline=null;managerBackupDate=0;localStorage.setItem(KEY_CODE,c);refreshManagerStageStatus();localStorage.removeItem(KEY_CACHE);localStorage.removeItem(KEY_CACHE_CODE);currentPayload=null;currentCached=false;selections={main:{id:null,open:false},progress:{id:null,open:false},fred:{id:null,open:false}};renderedSongEntries=new Map();activePlaylist="main";restoreManagerLiveState();updatePlaylistTotal();$("modal").classList.remove("show");lastSignature="";loadManagerBaseline().then(()=>{stageReady=true;scheduleStageRefresh();return sync();})};
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 // Show the last locally saved playlist immediately, then refresh from the cloud.
+restoreManagerLiveState();
 try{
   const savedCode=cleanCode(localStorage.getItem(KEY_CODE)||BOOTSTRAP_CODE);
   const raw=localStorage.getItem(KEY_CACHE);
@@ -4138,20 +4220,26 @@ try{
     render(currentPayload,true);
   }
 }catch(_){currentPayload=null;}
-loadManagerBaseline().then(()=>sync());
-setInterval(sync,8000);
+loadManagerBaseline().then(()=>{stageReady=true;scheduleStageRefresh();return sync();});
+setInterval(()=>{sync();sendStagePending();},8000);
+setInterval(saveAutomaticBackup,30000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)saveAutomaticBackup();});
 // Load nonessential presence SDKs only after the playlist UI is interactive.
 function loadOptionalScript(src){
   return new Promise((resolve,reject)=>{
     const script=document.createElement("script");
     script.src=src;script.async=true;
-    script.onload=resolve;script.onerror=()=>reject(new Error("SDK unavailable"));
+    const timeout=setTimeout(()=>{script.remove();reject(new Error("SDK timeout"));},12000);
+    script.onload=()=>{clearTimeout(timeout);resolve();};script.onerror=()=>{clearTimeout(timeout);script.remove();reject(new Error("SDK unavailable"));};
     document.head.appendChild(script);
   });
 }
 // Firebase presence is initialized only when the project's public web config
 // is supplied. No fictitious counts are displayed while unconfigured.
-(async function initOnlinePresence(){
+let onlinePresenceReady=false,onlinePresenceStarting=false;
+async function initOnlinePresence(){
+  if(onlinePresenceReady||onlinePresenceStarting)return;
+  if(navigator.onLine===false){$("viewerPresence").textContent="Viewers Off";$("topViewerCount").textContent="—";return;}
   const label=$("viewerPresence"),counter=$("topViewerCount");
   function showPresence(n=null){
     const connected=Number.isInteger(n)&&n>=0;
@@ -4161,12 +4249,11 @@ function loadOptionalScript(src){
   }
   const cfg=window.TS_FIREBASE_CONFIG;
   if(!cfg?.apiKey||!cfg?.databaseURL||!cfg?.appId)return;
+  onlinePresenceStarting=true;
   try{
-    if(!window.firebase){
-      await loadOptionalScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js");
-      await loadOptionalScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js");
-      await loadOptionalScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js");
-    }
+    if(!window.firebase)await loadOptionalScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js");
+    if(!window.firebase?.auth)await loadOptionalScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js");
+    if(!window.firebase?.database)await loadOptionalScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js");
     if(!firebase.apps.length)firebase.initializeApp(cfg);
     await firebase.auth().signInAnonymously();
     const uid=firebase.auth().currentUser.uid;
@@ -4176,7 +4263,8 @@ function loadOptionalScript(src){
     const mine=db.ref("presence/"+uid);
     const everyone=db.ref("presence");
     connected.on("value",async snap=>{
-      if(snap.val()!==true)return;
+      if(snap.val()!==true){label.textContent="Viewers Off";showPresence();return;}
+      label.textContent="Viewers On";
       try{
         await mine.onDisconnect().remove();
         await mine.set(firebase.database.ServerValue.TIMESTAMP);
@@ -4186,8 +4274,14 @@ function loadOptionalScript(src){
       const n=snap.numChildren();
       showPresence(n);
     },()=>showPresence());
-  }catch(e){showPresence();}
-})();
+    onlinePresenceReady=true;
+  }catch(e){showPresence();label.textContent="Viewers Off";}
+  finally{onlinePresenceStarting=false;}
+}
+initOnlinePresence();
+window.addEventListener("online",()=>{initOnlinePresence();sync();sendStagePending();});
+window.addEventListener("offline",()=>{$("viewerPresence").textContent="Viewers Off";$("topViewerCount").textContent="—";});
+setInterval(()=>{if(!onlinePresenceReady)initOnlinePresence();},15000);
 
 </script>
 </body>

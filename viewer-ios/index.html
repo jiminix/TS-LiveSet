@@ -427,7 +427,7 @@ body:not(.lyrics-reading) #list{
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.72</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.73</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
 <button id="addSongToggle" hidden inert type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="timerToggle" type="button" aria-pressed="false" aria-label="Afficher les durées des titres" title="Afficher les durées des titres">⏱</button>
@@ -3011,6 +3011,51 @@ function stageKey(code=backupCode()){return "ts_stage_live:"+encodeURIComponent(
 function stagePlaylistName(p){return p==="progress"?"EN COURS":p==="fred"?"WITH FRED":"TS 2026"}
 
 let stageDb=null,stageRef=null,liveStage=null,stageRowsByPlaylist={},stageEventId="";
+let viewerSavedStages={},viewerCacheWrite=Promise.resolve(),viewerCacheReadCode=null;
+function viewerLiveCacheKey(code=backupCode()){return "ts_viewer_live_cache:"+encodeURIComponent(code);}
+function viewerLiveDbOp(code,value){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open("TSLiveViewerCache",1);
+    req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains("stages"))req.result.createObjectStore("stages");};
+    req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error("Stockage occupé"));
+    req.onsuccess=()=>{const db=req.result;
+      try{const tx=db.transaction("stages",value===undefined?"readonly":"readwrite"),store=tx.objectStore("stages"),op=value===undefined?store.get(code):store.put(value,code);
+        tx.oncomplete=()=>{db.close();resolve(op.result);};tx.onabort=tx.onerror=()=>{db.close();reject(tx.error||op.error);};
+      }catch(error){db.close();reject(error);}
+    };
+  });
+}
+function persistViewerStages(){
+  const code=backupCode(),data={version:1,code,latest:liveStage,stages:{...viewerSavedStages}};
+  try{localStorage.setItem(viewerLiveCacheKey(code),JSON.stringify(data));}catch(_){}
+  viewerCacheWrite=viewerCacheWrite.catch(()=>{}).then(()=>viewerLiveDbOp(code,data)).catch(()=>{});
+}
+function restoreViewerStages(data){
+  if(!data||data.version!==1||data.code!==backupCode()||!data.stages)return;
+  for(const key of ["main","progress","fred"]){
+    const state=normalizeLiveStage(data.stages[key]);
+    if(!state||state.playlist!==key)continue;
+    const prev=viewerSavedStages[key];
+    if(!prev||Number(state.updatedAt)>=Number(prev.updatedAt)){
+      viewerSavedStages[key]=state;stageRowsByPlaylist[key]={rows:state.rows,name:state.playlistName};
+    }
+  }
+  const latest=normalizeLiveStage(data.latest);
+  if(latest&&(!liveStage||Number(latest.updatedAt)>Number(liveStage.updatedAt)))acceptStage(latest,false,false);
+  else if(!liveStage&&Object.keys(viewerSavedStages).length){
+    const mostRecent=Object.values(viewerSavedStages).sort((a,b)=>Number(b.updatedAt)-Number(a.updatedAt))[0];
+    acceptStage(mostRecent,false,false);
+  }else if(!currentPayload&&stageRowsByPlaylist[activePlaylist]){
+    lastSignature="";render({available:false},true);
+  }
+}
+function readViewerStageCache(){
+  const code=backupCode();
+  try{restoreViewerStages(JSON.parse(localStorage.getItem(viewerLiveCacheKey(code))||"null"));}catch(_){}
+  if(viewerCacheReadCode===code)return;
+  viewerCacheReadCode=code;
+  viewerLiveDbOp(code).then(data=>{if(code===backupCode())restoreViewerStages(data);}).catch(()=>{});
+}
 function stageActiveId(){return liveStage?.playlist===activePlaylist?liveStage.songId:null}
 function stageButtons(){
   for(const [id,p,label] of [["progressBtn","progress","NEXT"],["fredBtn","fred","FRED"]]){
@@ -3067,21 +3112,31 @@ function viewerMedleyDisclosure(id,index,parts){
   if(!parts.length){const empty=document.createElement("div");empty.className="subrow";empty.textContent="Aucun morceau renseigné.";sub.append(empty);}
   update();return {button,sub};
 }
-function acceptStage(value,remote=false){
-  if(!value||value.version!==1||!["main","progress","fred"].includes(value.playlist)||typeof value.songId!=="string"||typeof value.eventId!=="string")return;
-  if(value.eventId===stageEventId)return;
-  if(liveStage&&Number(value.updatedAt)<Number(liveStage.updatedAt))return;
+function normalizeLiveStage(value){
+  if(!value||value.version!==1||!["main","progress","fred"].includes(value.playlist)||typeof value.songId!=="string"||typeof value.eventId!=="string"||!Number.isFinite(Number(value.updatedAt)))return null;
   const raw=Array.isArray(value.rows)?value.rows:Object.values(value.rows||{});
-  if(!raw.length||raw.length>1000)return;
+  if(raw.length>1000)return null;
   const rows=raw.filter(r=>r&&typeof r.id==="string"&&typeof r.title==="string").map(r=>({id:r.id,title:r.title,bpm:normalizeTempo(r.bpm),disabled:r.disabled===true,mediaUrl:typeof r.mediaUrl==="string"?r.mediaUrl:"",durationSeconds:validDuration(r.durationSeconds)?r.durationSeconds:0,durationMissing:Math.max(0,Number(r.durationMissing)||0),medley:r.medley===true,medleyParts:decodeStageMedleyParts(r.medleyParts),hasNote:r.hasNote===true,liveRow:true}));
-  if(!rows.some(r=>r.id===value.songId))return;
-  stageEventId=value.eventId;liveStage={...value,rows};stageRowsByPlaylist[value.playlist]={rows,name:value.playlistName||stagePlaylistName(value.playlist)};
-  activePlaylist=value.playlist;stageButtons();lastSignature="";
+  if(value.songId&&!rows.some(r=>r.id===value.songId))return null;
+  if(raw.length!==rows.length)return null;
+  return {version:1,playlist:value.playlist,playlistName:String(value.playlistName||stagePlaylistName(value.playlist)),songId:value.songId,eventId:value.eventId,updatedAt:Number(value.updatedAt),rows};
+}
+function acceptStage(value,remote=false,save=true){
+  const state=normalizeLiveStage(value);if(!state)return;
+  if(state.eventId===stageEventId)return;
+  if(liveStage&&state.updatedAt<liveStage.updatedAt)return;
+  stageEventId=state.eventId;liveStage=state;viewerSavedStages[state.playlist]=state;
+  stageRowsByPlaylist[state.playlist]={rows:state.rows,name:state.playlistName};
+  if(save)persistViewerStages();
+  activePlaylist=state.playlist;stageButtons();lastSignature="";
   render(currentPayload||{available:false},currentCached);
-  const el=renderedSongEntries.get(value.songId)?.row;
+  const el=renderedSongEntries.get(state.songId)?.row;
   if(el){const rect=el.getBoundingClientRect(),view=$("list").getBoundingClientRect();if(rect.top<view.top||rect.bottom>view.bottom)el.scrollIntoView({block:"center",behavior:"auto"});}
 }
-function readLocalStage(){try{acceptStage(JSON.parse(localStorage.getItem(stageKey())||"null"));}catch(_){}}
+function readLocalStage(){
+  readViewerStageCache();
+  try{acceptStage(JSON.parse(localStorage.getItem(stageKey())||"null"));}catch(_){}
+}
 function bindViewerStage(){
   if(stageRef)stageRef.off("value");stageRef=null;
   readLocalStage();
@@ -3089,7 +3144,7 @@ function bindViewerStage(){
   stageRef=stageDb.ref("liveStage/"+backupCode());
   stageRef.on("value",s=>acceptStage(s.val(),true),()=>{});
 }
-function resetViewerStage(){liveStage=null;stageRowsByPlaylist={};stageEventId="";expanded.clear();bindViewerStage();}
+function resetViewerStage(){liveStage=null;stageRowsByPlaylist={};viewerSavedStages={};viewerCacheReadCode=null;stageEventId="";expanded.clear();bindViewerStage();}
 window.addEventListener("storage",e=>{if(e.key===stageKey()&&e.newValue){try{acceptStage(JSON.parse(e.newValue));}catch(_){}}});
 
 function render(payload,cached=false){
@@ -3498,7 +3553,7 @@ document.addEventListener("fullscreenchange",fullscreenLayoutChanged);
 document.addEventListener("webkitfullscreenchange",fullscreenLayoutChanged);
 updateFullscreenButton();
 $("cancelCode").onclick=()=>$("modal").classList.remove("show");
-$("saveCode").onclick=()=>{const c=cleanCode($("codeInput").value);if(!c){return}setSyncBanner("pending");localStorage.setItem(KEY_CODE,c);localStorage.removeItem(KEY_CACHE);localStorage.removeItem(KEY_CACHE_CODE);currentPayload=null;currentCached=false;selections={main:{id:null,open:false},progress:{id:null,open:false},fred:{id:null,open:false}};renderedSongEntries=new Map();updatePlaylistTotal();$("modal").classList.remove("show");lastSignature="";resetViewerStage();sync()};
+$("saveCode").onclick=()=>{const c=cleanCode($("codeInput").value);if(!c){return}if(c===backupCode()){$("modal").classList.remove("show");sync();return;}setSyncBanner("pending");localStorage.setItem(KEY_CODE,c);localStorage.removeItem(KEY_CACHE);localStorage.removeItem(KEY_CACHE_CODE);currentPayload=null;currentCached=false;selections={main:{id:null,open:false},progress:{id:null,open:false},fred:{id:null,open:false}};renderedSongEntries=new Map();updatePlaylistTotal();$("modal").classList.remove("show");lastSignature="";resetViewerStage();sync()};
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 // Show the last locally saved playlist immediately, then refresh from the cloud.
 try{
@@ -3518,13 +3573,17 @@ function loadOptionalScript(src){
   return new Promise((resolve,reject)=>{
     const script=document.createElement("script");
     script.src=src;script.async=true;
-    script.onload=resolve;script.onerror=()=>reject(new Error("SDK unavailable"));
+    const timeout=setTimeout(()=>{script.remove();reject(new Error("SDK timeout"));},12000);
+    script.onload=()=>{clearTimeout(timeout);resolve();};script.onerror=()=>{clearTimeout(timeout);script.remove();reject(new Error("SDK unavailable"));};
     document.head.appendChild(script);
   });
 }
 // Firebase presence is initialized only when the project's public web config
 // is supplied. No fictitious counts are displayed while unconfigured.
-(async function initOnlinePresence(){
+let onlinePresenceReady=false,onlinePresenceStarting=false;
+async function initOnlinePresence(){
+  if(onlinePresenceReady||onlinePresenceStarting)return;
+  if(navigator.onLine===false){$("viewerPresence").textContent="Viewers Off";$("topViewerCount").textContent="—";return;}
   const label=$("viewerPresence"),counter=$("topViewerCount");
   function showPresence(n=null){
     const connected=Number.isInteger(n)&&n>=0;
@@ -3534,12 +3593,11 @@ function loadOptionalScript(src){
   }
   const cfg=window.TS_FIREBASE_CONFIG;
   if(!cfg?.apiKey||!cfg?.databaseURL||!cfg?.appId)return;
+  onlinePresenceStarting=true;
   try{
-    if(!window.firebase){
-      await loadOptionalScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js");
-      await loadOptionalScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js");
-      await loadOptionalScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js");
-    }
+    if(!window.firebase)await loadOptionalScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js");
+    if(!window.firebase?.auth)await loadOptionalScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js");
+    if(!window.firebase?.database)await loadOptionalScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js");
     if(!firebase.apps.length)firebase.initializeApp(cfg);
     await firebase.auth().signInAnonymously();
     const uid=firebase.auth().currentUser.uid;
@@ -3549,7 +3607,8 @@ function loadOptionalScript(src){
     const mine=db.ref("presence/"+uid);
     const everyone=db.ref("presence");
     connected.on("value",async snap=>{
-      if(snap.val()!==true)return;
+      if(snap.val()!==true){label.textContent="Viewers Off";showPresence();return;}
+      label.textContent="Viewers On";
       try{
         await mine.onDisconnect().remove();
         await mine.set(firebase.database.ServerValue.TIMESTAMP);
@@ -3559,8 +3618,14 @@ function loadOptionalScript(src){
       const n=snap.numChildren();
       showPresence(n);
     },()=>showPresence());
-  }catch(e){showPresence();}
-})();
+    onlinePresenceReady=true;
+  }catch(e){showPresence();label.textContent="Viewers Off";}
+  finally{onlinePresenceStarting=false;}
+}
+initOnlinePresence();
+window.addEventListener("online",()=>{initOnlinePresence();sync();});
+window.addEventListener("offline",()=>{$("viewerPresence").textContent="Viewers Off";$("topViewerCount").textContent="—";});
+setInterval(()=>{if(!onlinePresenceReady)initOnlinePresence();},15000);
 
 </script>
 </body>
