@@ -32,12 +32,12 @@ button,input{font:inherit}
 .song{display:flex;align-items:center;gap:5px;min-height:43px;padding:4px 4px;border-bottom:1px solid var(--line);background:rgba(17,22,27,.70)}
 .num{width:27px;text-align:center;font-weight:900;font-size:14px;flex:0 0 27px}
 .title{font-weight:800;font-size:clamp(21px,5.2vw,29px);line-height:1.08;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.song-info{display:flex;align-items:center;gap:4px;flex:1;min-width:0}.song-info .title{flex:0 1 auto;min-width:0}.song-meta{display:inline-flex;align-items:center;gap:3px;flex:none;white-space:nowrap;font-size:10px;color:#d9dee2}.song-meta .tempo{font-weight:800;font-size:clamp(17px,4.3vw,23px);line-height:1.1}.song-meta .instr{font-size:12px}.song.disabled .song-meta{color:#939393}
+.song-info{display:flex;align-items:center;gap:4px;flex:1;min-width:0}.song-info .title{flex:0 1 auto;min-width:0}.song-meta{display:inline-flex;align-items:center;gap:3px;flex:none;white-space:nowrap;font-size:10px;color:#d9dee2}.song-meta .tempo{font-weight:800;font-size:clamp(17px,4.3vw,23px);line-height:1.1}.song-meta .instr{font-size:12px}.song.disabled .song-meta{color:#d9dee2}
 .medley{flex:0 0 34px;width:34px;height:32px;padding:0;border:0;border-radius:5px;background:#fff;color:#111;font-size:18px;font-weight:900}
-.song.disabled{opacity:1;background:#303030;color:#939393}.song.disabled .title,.song.disabled .artist,.song.disabled .bpm{color:#939393!important}.song.disabled button:not(.play-song){filter:grayscale(1);opacity:.6}.song.disabled .play-song{filter:none;opacity:1;pointer-events:auto;cursor:pointer}
+.song.disabled{opacity:1;background:#303030;color:#fff}.song.disabled .title,.song.disabled .artist,.song.disabled .bpm{color:#fff!important}.song.disabled button:not(.play-song){filter:grayscale(1);opacity:.6}.song.disabled .play-song{filter:none;opacity:1;pointer-events:auto;cursor:pointer}
 .song.selectable{cursor:pointer}.song.selected,.song.disabled.selected{background:#f7d129;color:#111;box-shadow:inset 0 0 0 1px #f7d129}.song.selected .title,.song.selected .artist,.song.selected .bpm,.song.selected .song-meta{color:#111!important}.song-info[role=button]:focus-visible{outline:2px solid #f7d129;outline-offset:2px}.song.selected .song-info[role=button]:focus-visible{outline-color:#111}
-.play-song{flex:0 0 35px;width:35px;height:32px;border:1px solid #59636b;border-radius:6px;background:#252f38;color:#fff;font-size:17px;font-weight:800;padding:0}
-.play-song:active{background:var(--red)}
+.play-song{flex:0 0 35px;width:35px;height:32px;border:0;border-radius:6px;background:#d91717;color:#fff;font-size:17px;font-weight:800;padding:0;cursor:pointer}
+.play-song:active{background:#a50e0e}.play-song:focus-visible{outline:2px solid #fff;outline-offset:1px}
 .player-card{width:min(580px,100%);background:var(--panel);border-radius:12px;padding:9px}
 #playerModal{align-items:flex-end;padding:0 8px calc(9px + env(safe-area-inset-bottom));background:rgba(0,0,0,.18);pointer-events:none}
 #playerModal .player-card{pointer-events:auto;box-shadow:0 -5px 28px #000a}
@@ -136,7 +136,7 @@ html:-webkit-full-screen{background:#10151a}
 .lyrics-header h2{flex:1;min-width:0;margin:0;font-size:clamp(17px,4.5vw,25px);line-height:1.15;overflow-wrap:anywhere;color:#f7d129}
 .lyrics-header .btn{min-width:40px;height:40px;flex:none;padding:0 6px}
 .song{scroll-margin-top:calc(var(--top-height) + env(safe-area-inset-top))}
-.song:not(.selected) .selected-control,.song:not(.selected) .play-song.no-media{display:none!important}
+.song:not(.selected) .selected-control{display:none!important}
 .song.selected{gap:3px;padding-left:3px;padding-right:3px;flex-wrap:nowrap}
 .song.selected .num{flex:0 0 23px;width:23px}
 .song.selected .play-song{flex:0 0 32px;width:32px;height:34px}
@@ -150,7 +150,7 @@ html:-webkit-full-screen{background:#10151a}
 .song .stage-icon[hidden],.song .stage-red-number[hidden]{display:none!important}
 .song.selected .stage-red-number{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 3px;background:#c62828;color:white;border-radius:3px;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums;flex:none}
 .song.selected .edit-song{width:36px;height:34px;flex:0 0 36px;font-size:21px;padding:0;line-height:1}
-.song.selected .edit-song:disabled,.song .play-song.no-media,.song.disabled .play-song.no-media{opacity:.45;cursor:default}
+.song.selected .edit-song:disabled,.song .play-song:disabled{opacity:.45;cursor:default}
 .song.disabled.selected .edit-song:not(:disabled){filter:none;opacity:1}
 .song.selected .medley{display:none!important}
 .song .notes-song{display:inline-flex;align-items:center;justify-content:center;flex:0 0 max(23px,calc(30px * var(--playlist-scale)));width:max(23px,calc(30px * var(--playlist-scale)));height:max(28px,calc(32px * var(--playlist-scale)));padding:0;border:0;background:transparent;font-size:calc(20px * var(--playlist-scale));line-height:1;cursor:pointer}
@@ -331,7 +331,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.53</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.54</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">+</button>
 <nav id="medleyNavigator" aria-label="Navigation dans le medley" hidden>
   <button id="medleyPrev" class="btn dark" type="button" aria-label="Morceau précédent du medley" title="Précédent">‹</button>
@@ -542,6 +542,17 @@ function youtubeId(url){
     }
   }catch(e){}
   return null;
+}
+function youtubeSearchUrl(song){
+  const title=String(song?.title||"").trim(),artist=typeof song?.artist==="string"?song.artist.trim():"";
+  if(!title)return "";
+  return "https://www.youtube.com/results?search_query="+encodeURIComponent([title,artist].filter(Boolean).join(" "));
+}
+function playOrSearchYouTube(song){
+  if(youtubeId(effectiveMediaUrl(song)))return openPlayer(song);
+  // No guessed video: let the user choose a result if no URL was stored.
+  const url=youtubeSearchUrl(song);
+  if(url)window.open(url,"_blank","noopener,noreferrer");
 }
 function closePlayer(){
   if(playerTicker){clearInterval(playerTicker);playerTicker=null}
@@ -2382,10 +2393,10 @@ function render(payload,cached=false){
     row.append(info,listeningNoteButton);
     const mediaUrl=effectiveMediaUrl(s),hasMedia=Boolean(youtubeId(mediaUrl));
     const play=document.createElement("button");
-    play.className="play-song"+(hasMedia?"":" no-media");play.type="button";play.disabled=!hasMedia;play.textContent="▶";
-    play.title=hasMedia?"Écouter "+(s.title||"le morceau"):"Aucun lien de lecture disponible";
+    play.className="play-song";play.type="button";play.disabled=!hasMedia&&!youtubeSearchUrl(s);play.textContent="▶";
+    play.title=(hasMedia?"Lire sur YouTube : ":"Rechercher sur YouTube : ")+(s.title||"le morceau");
     play.setAttribute("aria-label",play.title);
-    if(hasMedia)play.onclick=()=>openPlayer(s);
+    play.onclick=()=>playOrSearchYouTube(s);
     num.after(play);
     const pencil=document.createElement("button");pencil.type="button";pencil.className="btn dark edit-song selected-control";pencil.textContent="✎";
     pencil.setAttribute("aria-label","Modifier le texte");pencil.title="Modifier le texte";
