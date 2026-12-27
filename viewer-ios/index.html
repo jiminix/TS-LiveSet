@@ -366,13 +366,33 @@ body.lyrics-reading.medley-nav-visible .list.lyrics-focused{padding-bottom:calc(
 .deleted-history-meta{font-size:12px;color:#b9c0c5;margin-top:3px}
 .deleted-history-row .btn{flex:none;min-height:38px;font-size:13px}
 #deletedHistoryStatus{font-size:13px;color:#ffb6b6;margin:8px 0}
+
+#newMedleyBtn[hidden],#medleyPreviewPanel[hidden]{display:none!important}
+#newMedleyBtn{background:#f7d129;color:#111;min-width:37px;padding:2px 6px}
+#medleyBuilderDialog{width:min(560px,calc(100% - 20px));max-height:88dvh}
+#medleyBuilderTitle{font-size:clamp(21px,5.2vw,29px);font-weight:800;text-transform:uppercase}
+#medleyPartList{max-height:48dvh;overflow:auto;margin-top:8px}
+.medley-builder-row{display:flex;align-items:center;gap:6px;border-left:4px solid var(--part-color);background:var(--part-tint);padding:5px 5px 5px 8px;margin:3px 0;border-radius:4px;min-width:0}
+.medley-builder-info{flex:1;min-width:0}
+.medley-builder-name{font-size:16px;font-weight:800;overflow-wrap:anywhere}
+.medley-builder-meta{font-size:12px;color:#d9dee2;margin-top:2px}
+.medley-builder-row .btn{min-height:33px;padding:2px 6px;flex:none;font-size:15px}
+.medley-builder-row .btn:disabled{opacity:.35}
+#medleyBuilderDialog .dialog-actions{flex-wrap:wrap}
+#medleyPreviewPanel{position:relative;isolation:isolate;max-height:42dvh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:7px;padding:7px 10px 7px 15px;background:#10151a;border-radius:5px;font-size:18px;line-height:1.35}
+#medleyPreviewPanel.medley-lyrics{padding-left:15px}
+.subrow.web-medley-part{align-items:center;gap:6px}
+.subrow.web-medley-part .part-title{flex:1;min-width:0;overflow-wrap:anywhere}
+.subrow.web-medley-part .part-meta{font-size:12px;font-weight:800;flex:none;white-space:nowrap}
+.subrow.web-medley-part .play-song{width:26px;height:26px;flex:0 0 26px;font-size:13px}
+@media(max-width:350px){.song-tools #newMedleyBtn{padding:0 4px;min-width:30px;font-size:12px}.song-tools{gap:3px}.song-tools .btn{padding-left:5px;padding-right:5px}}
 </style>
 </head>
 <body>
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.60</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.61</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
 <button id="addSongToggle" type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="timerToggle" type="button" aria-pressed="false" aria-label="Afficher les durées des titres" title="Afficher les durées des titres">⏱</button>
@@ -442,7 +462,7 @@ body.lyrics-reading.medley-nav-visible .list.lyrics-focused{padding-bottom:calc(
       <select id="stageNoteInput" aria-label="Tonalité : choisir ou effacer une note" title="Tonalité (T)"><option value="">T</option><option value="Do">Do</option><option value="Do♯">Do♯</option><option value="Ré">Ré</option><option value="Ré♯">Ré♯</option><option value="Mi">Mi</option><option value="Fa">Fa</option><option value="Fa♯">Fa♯</option><option value="Sol">Sol</option><option value="Sol♯">Sol♯</option><option value="La">La</option><option value="La♯">La♯</option><option value="Si">Si</option></select>
       <input id="stageTempoInput" type="text" inputmode="numeric" maxlength="3" placeholder="—" autocomplete="off" aria-label="Tempo" title="Tempo modifiable">
     </div>
-    <div class="song-tools" aria-label="Informations du morceau"><button id="findLyrics" class="btn dark" type="button" aria-label="Chercher les paroles sur Internet" title="Chercher les paroles">🔎♪</button><button id="findBpm" class="btn dark" type="button" aria-label="Chercher le tempo sur Internet" title="Chercher le BPM">🔎 BPM</button><button id="editSongYouTube" class="btn red" type="button" aria-label="Choisir ou modifier le lien YouTube" title="Lien YouTube">YT</button><label>⏱ <input id="editSongDuration" type="text" placeholder="m:ss" autocomplete="off" aria-label="Durée du morceau en minutes et secondes"></label></div>
+    <div class="song-tools" aria-label="Informations du morceau"><button id="newMedleyBtn" class="btn yellow" type="button" title="Créer un medley" aria-label="Créer un medley" hidden>Medley +</button><button id="findLyrics" class="btn dark" type="button" aria-label="Chercher les paroles sur Internet" title="Chercher les paroles">🔎♪</button><button id="findBpm" class="btn dark" type="button" aria-label="Chercher le tempo sur Internet" title="Chercher le BPM">🔎 BPM</button><button id="editSongYouTube" class="btn red" type="button" aria-label="Choisir ou modifier le lien YouTube" title="Lien YouTube">YT</button><label>⏱ <input id="editSongDuration" type="text" placeholder="m:ss" autocomplete="off" aria-label="Durée du morceau en minutes et secondes"></label></div>
     <div id="lyricsEditor">
       <p id="lyricsEditStatus" role="status" hidden></p>
       <div id="formatSample" hidden></div>
@@ -499,6 +519,14 @@ body.lyrics-reading.medley-nav-visible .list.lyrics-focused{padding-bottom:calc(
 <div id="deletedHistoryList"></div>
 <p id="deletedHistoryStatus" role="status" hidden></p>
 </dialog>
+<dialog id="medleyBuilderDialog" class="local-dialog" aria-labelledby="medleyBuilderHeading">
+<header><h2 id="medleyBuilderHeading">Medley</h2><button id="medleyBuilderClose" class="btn dark" type="button" aria-label="Fermer">✕</button></header>
+<input id="medleyBuilderTitle" type="text" autocomplete="off" placeholder="Titre du medley" aria-label="Titre du medley">
+<div id="medleyPartList"></div>
+<div class="dialog-actions"><button id="medleyPartAdd" class="btn yellow" type="button">+ Morceau</button><button id="medleyBuilderPreview" class="btn dark" type="button">Aperçu</button><button id="medleyBuilderSave" class="btn yellow" type="button" title="Enregistrer le medley">💾 Enregistrer</button></div>
+<p id="medleyBuilderStatus" class="dialog-error" role="alert" hidden></p>
+<div id="medleyPreviewPanel" hidden></div>
+</dialog>
 <script src="https://www.youtube.com/iframe_api" async></script>
 <script src="./firebase-config.js"></script>
 <script>
@@ -525,7 +553,7 @@ let lyricsState=null;
 let editingLyrics=false;
 let initialLyricsInput="";
 let initialStageEdit=null;
-let creatingSong=null,draftMediaUrl=null,initialMediaEdit=null,initialDurationEdit="",metaTarget=null,timerActive=false,playingDuration=null;
+let creatingSong=null,draftMediaUrl=null,initialMediaEdit=null,initialDurationEdit="",initialTitleEdit="",metaTarget=null,timerActive=false,playingDuration=null,medleyBuilder=null;
 let initialFormatEdit="";
 let draftText="";
 let draftFormats={bold:[],italic:[],highlight:[],highlightOrange:[],highlightGray:[],highlightMauve:[],highlightMedleyCyan:[],highlightMedleyOrange:[],highlightMedleyPink:[],highlightMedleyMint:[],highlightMedleyYellow:[],highlightMedleyCoral:[],highlightMedleyBlue:[],highlightMedleyGreen:[]};
@@ -786,6 +814,7 @@ function medleyKey(value){
   return String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim();
 }
 function isCinemaMedley(song){
+  if(Array.isArray(song?.webMedleyParts))return false;
   const title=medleyKey(song?.title);
   return /^MED+D?LEY\b/.test(title)&&/\bCIN(?:E|EMA|EMATOGRAPHIQUE|EMATOGRAPHIE)\b/.test(title);
 }
@@ -1347,8 +1376,8 @@ function managerStage(song,payload){
     stageNote:normalizeStageNote(song?.stageNote??backup?.stageNote),
     bpm:normalizeTempo(song?.bpm??backup?.bpm)||knownMissingTempo};
 }
-function songTextState(song,payload){
-  const key=keyForSong(song),record=readLocalSongRecord(key),baseStage=managerStage(song,payload);
+function songTextState(song,payload,recordOverride=null){
+  const key=keyForSong(song),record=recordOverride??readLocalSongRecord(key),baseStage=managerStage(song,payload);
   const rawLocalText=record!==null?(typeof record.lyrics==="string"?record.lyrics:null):readLocalLyrics(key);
   const localText=rawLocalText===null?null:rawLocalText.replace(/\r\n?/g,"\n");
   const managerText=savedSongText(song,payload).replace(/\r\n?/g,"\n"),content=localText??managerText;
@@ -1529,7 +1558,7 @@ function scheduleHighlightFill(target){
   });
 }
 function refreshHighlightFills(){
-  for(const id of ["inlineLyricsText","lyricsPreview","formatSample"])scheduleHighlightFill($(id));
+  for(const id of ["inlineLyricsText","lyricsPreview","formatSample","medleyPreviewPanel"])scheduleHighlightFill($(id));
 }
 function dividerRanges(text){
   const found=[];
@@ -1598,6 +1627,11 @@ function renderEditorPreview(){
   renderRichLyrics($("lyricsPreview"),draftText||"Texte vide",draftText?draftFormats:null,cinemaMedleySections(lyricsState?.song,lyricsState?.payload,draftText));
 }
 function fillInlineText(text,state){
+  if(isWebMedley(state.song)){
+    const built=buildWebMedleyText(state.song.webMedleyParts);
+    renderRichLyrics(text,built.text,built.formats,built.sections);
+    text.style.fontSize=readingFontSize+"px";text.classList.remove("is-empty");return;
+  }
   const {content,emptyMessage}=lyricsForDisplay(state);
   renderRichLyrics(text,content||emptyMessage,content?state.formats:null,cinemaMedleySections(state.song,state.payload,content));
   text.style.fontSize=readingFontSize+"px";
@@ -1728,7 +1762,7 @@ function buildSelectedDetails(entry){
 }
 function medleyNavigationContext(){
   const state=selectedState(),entry=renderedSongEntries.get(state.id),text=$("inlineLyricsText");
-  if(!state.open||!entry||!isCinemaMedley(entry.song)||!text||!$("list").classList.contains("lyrics-focused"))return null;
+  if(!state.open||!entry||!(isCinemaMedley(entry.song)||isWebMedley(entry.song))||!text||!$("list").classList.contains("lyrics-focused"))return null;
   return {key:activePlaylist+":"+entry.id,text,sections:text._medleySections||[],anchors:text._medleyAnchors||[]};
 }
 function scheduleMedleyNavigator(){
@@ -2430,6 +2464,7 @@ function rememberPlayingDuration(seconds){
   }catch(_){}
 }
 function effectiveDuration(song,payload){
+  if(isWebMedley(song))return webMedleyDuration(song).total||null;
   const local=readLocalSongRecord(keyForSong(song));
   if(validDuration(local?.durationSeconds))return local.durationSeconds;
   const backup=payload?.manager_backup?.songs;
@@ -2440,7 +2475,7 @@ function effectiveDuration(song,payload){
 }
 function durationTotal(entries,payload){
   let total=0,missing=0;
-  for(const entry of entries){const d=effectiveDuration(entry.song,payload||entry.payload);if(d)total+=d;else missing++;}
+  for(const entry of entries){if(isWebMedley(entry.song)){const info=webMedleyDuration(entry.song);total+=info.total;missing+=info.missing;}else{const d=effectiveDuration(entry.song,payload||entry.payload);if(d)total+=d;else missing++;}}
   return {total,missing};
 }
 function totalClock(seconds){
@@ -2452,13 +2487,16 @@ function updatePlaylistTotal(){
   let total=0,missing=0;
   for(const entry of renderedSongEntries.values()){
     const node=entry.durationNode;
+    if(entry.webPartMeta)for(const {part,meta} of entry.webPartMeta){const d=webPartDuration(part);meta.textContent=[part.record?.bpm||"",timerActive?(d?totalClock(d):"—:—"):""].filter(Boolean).join(" · ");}
     if(node)node.hidden=!timerActive;
     if(!timerActive)continue;
-    const duration=effectiveDuration(entry.song,currentPayload||entry.payload);
-    if(duration)total+=duration;else missing++;
+    const medley=isWebMedley(entry.song)?webMedleyDuration(entry.song):null;
+    const duration=medley?medley.total:effectiveDuration(entry.song,currentPayload||entry.payload);
+    if(medley){total+=medley.total;missing+=medley.missing;}
+    else if(duration)total+=duration;else missing++;
     if(node){
-      node.textContent=duration?totalClock(duration):"—:—";
-      node.title=duration?"Durée : "+totalClock(duration):"Durée non renseignée — modifiable dans l’éditeur";
+      node.textContent=duration?totalClock(duration)+(medley?.missing?"+?":""):"—:—";
+      node.title=duration?"Durée : "+totalClock(duration)+(medley?.missing?" (durées manquantes)":""):"Durée non renseignée — modifiable dans l’éditeur";
       node.setAttribute("aria-label",node.title);
     }
   }
@@ -2474,16 +2512,154 @@ function toggleTimer(){
   timerActive=!timerActive;
   updatePlaylistTotal();
 }
+
+function isWebMedley(song){const parts=song?.webMedleyParts;return Array.isArray(parts)&&parts.length>0&&parts.every(part=>part&&typeof part.id==="string"&&typeof part.title==="string"&&part.title.trim()&&part.record&&typeof part.record==="object"&&!Array.isArray(part.record))&&new Set(parts.map(part=>part.id)).size===parts.length;}
+function webPartSong(part){return {id:String(part?.id||""),title:String(part?.title||""),mediaUrl:String(part?.record?.mediaUrl||"")};}
+function webPartDuration(part){
+  const manual=part?.record?.durationSeconds;if(validDuration(manual))return manual;
+  const id=youtubeId(part?.record?.mediaUrl||"");if(!id)return null;
+  try{const duration=Number(localStorage.getItem(videoDurationKey(id)));return validDuration(duration)?duration:null;}catch(_){return null;}
+}
+function webMedleyDuration(song){
+  let total=0,missing=0;
+  for(const part of song.webMedleyParts||[]){const d=webPartDuration(part);if(d)total+=d;else missing++;}
+  return {total,missing};
+}
+function buildWebMedleyText(parts){
+  let text="";
+  const formats=Object.fromEntries(FORMAT_KINDS.map(kind=>[kind,[]])),sections=[];
+  for(const [index,part] of parts.entries()){
+    if(index)text+="\n\n";
+    const title=String(part.title||"Morceau").replace(/\s+/g," ").trim().toUpperCase();
+    const start=text.length;
+    text+=title+" -----\n";
+    formats.bold.push([start,start+title.length]);
+    const content=typeof part.record?.lyrics==="string"?part.record.lyrics:"";
+    let local=normalizedFormats(part.record?.formats,content.length);
+    if(part.record?.chorusAutoVersion!==AUTO_CHORUS_VERSION)local=normalizedFormats({...local,highlight:[...local.highlight,...automaticChorusRanges(content)]},content.length);
+    const offset=text.length;
+    for(const kind of FORMAT_KINDS)for(const [a,b] of local[kind])formats[kind].push([offset+a,offset+b]);
+    text+=content;
+    // The title and its divider form a visible section even with no lyrics.
+    const end=content.length?text.length:offset-1;
+    sections.push({start,end,color:medleyColor(index),index,title:part.title});
+  }
+  return {text,formats:normalizedFormats(formats,text.length),sections};
+}
+function makeWebId(prefix="web-"){
+  return prefix+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2));
+}
+function medleyDraftSignature(builder){return JSON.stringify([$("medleyBuilderTitle").value,builder.parts]);}
+function medleyBuilderError(message){const node=$("medleyBuilderStatus");node.textContent=message;node.hidden=!message;}
+function openMedleyBuilder(song=null,create=null){
+  if(editingLyrics||medleyBuilder)return;
+  const code=backupCode(),playlist=activePlaylist;
+  if(song&&!isWebMedley(song))return;
+  const parts=song?JSON.parse(JSON.stringify(song.webMedleyParts)):[];
+  medleyBuilder={id:song?.id||create?.id||makeWebId(),code,playlist,parts,original:song?JSON.stringify(song):null};
+  $("medleyBuilderTitle").value=String(song?.title||create?.title||"");
+  medleyBuilder.initial=medleyDraftSignature(medleyBuilder);
+  $("medleyPreviewPanel").hidden=true;$("medleyBuilderPreview").textContent="Aperçu";
+  medleyBuilderError("");refreshMedleyBuilder();
+  $("medleyBuilderDialog").showModal();
+  if(!song)$("medleyBuilderTitle").focus();
+}
+function switchNewToMedley(){
+  if(!editingLyrics||!creatingSong||creatingSong.kind==="medleyPart")return;
+  syncDraftFormatting();
+  const create={...creatingSong,title:$("newSongTitle").value.trim()};
+  const otherChanges=draftText!==initialLyricsInput||JSON.stringify(draftFormats)!==initialFormatEdit||JSON.stringify(stageFromEditor())!==initialStageEdit||draftMediaUrl!==initialMediaEdit||$("editSongDuration").value!==initialDurationEdit;
+  if(otherChanges&&!window.confirm("Créer un medley en conservant le titre ? Les autres saisies non enregistrées de ce morceau ne seront pas reprises."))return;
+  finishLyricsEdit();openMedleyBuilder(null,create);
+}
+function openMedleyPart(index=null){
+  const builder=medleyBuilder;
+  if(!builder||editingLyrics||builder.code!==backupCode()||builder.playlist!==activePlaylist)return;
+  const part=index===null?null:builder.parts[index];
+  if(index!==null&&!part)return;
+  const id=part?.id||makeWebId("medley-part-");
+  openSongEditor({id,title:part?.title||"",lyrics:""},currentPayload||{available:false},{kind:"medleyPart",id,code:builder.code,playlist:builder.playlist,builderId:builder.id,part});
+}
+function saveMedleyPartDraft(create,title,record){
+  const builder=medleyBuilder;
+  if(!builder||builder.id!==create.builderId||builder.code!==create.code||builder.playlist!==create.playlist||builder.code!==backupCode()||builder.playlist!==activePlaylist)throw Error("Le medley a changé. Ferme et recommence.");
+  const part={id:create.id,title,record};
+  const index=builder.parts.findIndex(p=>p.id===create.id);
+  if(create.part&&index<0)throw Error("Ce morceau n’est plus dans le medley.");
+  if(index>=0)builder.parts[index]=part;
+  else builder.parts.push(part);
+}
+function refreshMedleyBuilder(){
+  const builder=medleyBuilder;if(!builder)return;
+  const list=$("medleyPartList");list.replaceChildren();medleyBuilderError("");
+  if(!builder.parts.length){const empty=document.createElement("p");empty.className="small";empty.textContent="Ajoute les morceaux du medley dans l’ordre.";list.append(empty);}
+  builder.parts.forEach((part,index)=>{
+    const row=document.createElement("div");row.className="medley-builder-row";
+    const color=medleyColor(index);row.style.setProperty("--part-color",color);row.style.setProperty("--part-tint",medleyTint(color));
+    const info=document.createElement("div");info.className="medley-builder-info";
+    const title=document.createElement("div");title.className="medley-builder-name";title.textContent=(index+1)+". "+part.title.toUpperCase();
+    const duration=webPartDuration(part);
+    const meta=document.createElement("div");meta.className="medley-builder-meta";meta.textContent=[part.record?.bpm?"BPM "+part.record.bpm:"BPM —",duration?totalClock(duration):"—:—",part.record?.mediaUrl?"YT ✓":""].filter(Boolean).join(" · ");
+    info.append(title,meta);row.append(info);
+    const edit=document.createElement("button");edit.className="btn dark";edit.type="button";edit.textContent="✎";edit.title="Modifier "+part.title;edit.setAttribute("aria-label",edit.title);edit.onclick=()=>openMedleyPart(index);
+    const up=document.createElement("button");up.className="btn dark";up.type="button";up.textContent="↑";up.disabled=index===0;up.setAttribute("aria-label","Remonter "+part.title);up.onclick=()=>{[builder.parts[index-1],builder.parts[index]]=[builder.parts[index],builder.parts[index-1]];refreshMedleyBuilder();};
+    const down=document.createElement("button");down.className="btn dark";down.type="button";down.textContent="↓";down.disabled=index===builder.parts.length-1;down.setAttribute("aria-label","Descendre "+part.title);down.onclick=()=>{[builder.parts[index],builder.parts[index+1]]=[builder.parts[index+1],builder.parts[index]];refreshMedleyBuilder();};
+    row.append(edit,up,down);list.append(row);
+  });
+  if(!$("medleyPreviewPanel").hidden)renderMedleyBuilderPreview();
+}
+function renderMedleyBuilderPreview(){
+  const builder=medleyBuilder;if(!builder)return;
+  const built=buildWebMedleyText(builder.parts);
+  renderRichLyrics($("medleyPreviewPanel"),built.text||"Aucun morceau",built.formats,built.sections);
+}
+function toggleMedleyBuilderPreview(){
+  if(!medleyBuilder)return;
+  const panel=$("medleyPreviewPanel");panel.hidden=!panel.hidden;
+  $("medleyBuilderPreview").textContent=panel.hidden?"Aperçu":"Masquer";
+  if(!panel.hidden){renderMedleyBuilderPreview();scheduleHighlightFill(panel);}
+}
+function closeMedleyBuilder(){
+  if(!medleyBuilder||editingLyrics)return;
+  if(medleyDraftSignature(medleyBuilder)!==medleyBuilder.initial&&!window.confirm("Abandonner les modifications non enregistrées du medley ?"))return;
+  medleyBuilder=null;$("medleyBuilderDialog").close();
+}
+function saveMedleyBuilder(){
+  const builder=medleyBuilder;if(!builder||editingLyrics)return;
+  const title=$("medleyBuilderTitle").value.trim();
+  if(!title){medleyBuilderError("Saisis le nom du medley.");$("medleyBuilderTitle").focus();return;}
+  if(!builder.parts.length){medleyBuilderError("Ajoute au moins un morceau.");return;}
+  if(builder.code!==backupCode()||builder.playlist!==activePlaylist){medleyBuilderError("La playlist a changé.");return;}
+  try{
+    const songs=readLocalAddedSongs(builder.playlist,true);
+    const index=songs.findIndex(song=>song.id===builder.id);
+    if(builder.original!==null){
+      if(index<0||JSON.stringify(songs[index])!==builder.original)throw Error("Le medley a changé sur un autre écran. Ferme et rouvre-le.");
+      songs[index]={...songs[index],title,webMedleyParts:builder.parts};
+    }else{
+      if(index>=0)throw Error("Identifiant déjà utilisé.");
+      songs.push({id:builder.id,title,lyrics:"",webMedleyParts:builder.parts});
+    }
+    // A medley and all its parts are one atomic local playlist write.
+    localStorage.setItem(addedSongsKey(builder.playlist),JSON.stringify(songs));
+  }catch(error){medleyBuilderError("Enregistrement impossible : "+String(error.message||error));return;}
+  const id=builder.id,isNew=builder.original===null;
+  medleyBuilder=null;$("medleyBuilderDialog").close();
+  lastSignature="";render(currentPayload||{available:false},currentCached);
+  if(isNew)selectSong(id,true);
+}
+
 function openSongEditor(song,payload,create=null){
   if(editingLyrics)return;
-  lyricsState=songTextState(song,payload);
+  lyricsState=songTextState(song,payload,create?.kind==="medleyPart"?(create.part?.record||{}):null);
   if(!lyricsState.key)return;
   editingLyrics=true;creatingSong=create;
   clearFloatingSelection();
-  $("lyricsTitle").hidden=Boolean(create);$("newSongTitle").hidden=!create;$("newSongTitle").value=create?"":String(song?.title||"");
+  $("lyricsTitle").hidden=Boolean(create);$("newSongTitle").hidden=!create;$("newSongTitle").value=create?(create.kind==="medleyPart"?String(create.part?.title||""):""):String(song?.title||"");
+  initialTitleEdit=$("newSongTitle").value;$("newMedleyBtn").hidden=!create||create.kind==="medleyPart";
   draftMediaUrl=lyricsState.localMediaUrl;initialMediaEdit=draftMediaUrl;
   $("editSongDuration").value=lyricsState.localDuration===null?"":clock(lyricsState.localDuration);initialDurationEdit=$("editSongDuration").value;
-  const known=effectiveDuration(song,payload);$("editSongDuration").placeholder=known?clock(known):"m:ss";updateEditorMediaButton();
+  const known=create?.kind==="medleyPart"?webPartDuration(create.part):effectiveDuration(song,payload);$("editSongDuration").placeholder=known?clock(known):"m:ss";updateEditorMediaButton();
   $("lyricsTitle").textContent=String(song?.title||"Texte").toUpperCase();
   $("lyricsTitle").title=String(song?.title||"Texte");
   $("lyricsInput").value=lyricsState.localText!==null?lyricsState.localText:lyricsState.managerText;
@@ -2513,7 +2689,7 @@ function finishLyricsEdit(){
 function confirmDiscardLyrics(){
   if(!editingLyrics)return true;
   syncDraftFormatting();
-  const dirty=draftText!==initialLyricsInput||JSON.stringify(draftFormats)!==initialFormatEdit||JSON.stringify(stageFromEditor())!==initialStageEdit||draftMediaUrl!==initialMediaEdit||$("editSongDuration").value!==initialDurationEdit||Boolean(creatingSong&&$("newSongTitle").value.trim());
+  const dirty=draftText!==initialLyricsInput||JSON.stringify(draftFormats)!==initialFormatEdit||JSON.stringify(stageFromEditor())!==initialStageEdit||draftMediaUrl!==initialMediaEdit||$("editSongDuration").value!==initialDurationEdit||Boolean(creatingSong&&$("newSongTitle").value!==initialTitleEdit);
   return !dirty||window.confirm("Abandonner les modifications non enregistrées ?");
 }
 function buildLocalSongRecord(state,content,formats,stage,initial,mediaUrl=state.localMediaUrl,duration=state.localDuration){
@@ -2536,6 +2712,16 @@ function buildLocalSongRecord(state,content,formats,stage,initial,mediaUrl=state
   if(validDuration(duration))record.durationSeconds=duration;
   return record;
 }
+function mergeEditorRecord(previous,changes,stage){
+  const record={...previous};
+  const apply=field=>{if(Object.prototype.hasOwnProperty.call(changes,field))record[field]=changes[field];else delete record[field];};
+  if(draftText!==initialLyricsInput||JSON.stringify(draftFormats)!==initialFormatEdit)for(const field of ["lyrics","formats","chorusAutoVersion"])apply(field);
+  const oldStage=JSON.parse(initialStageEdit);
+  for(const field of Object.keys(stage))if(stage[field]!==oldStage[field])apply(field);
+  if(draftMediaUrl!==initialMediaEdit)apply("mediaUrl");
+  if($("editSongDuration").value!==initialDurationEdit)apply("durationSeconds");
+  return record;
+}
 function saveLyricsEdit(){
   if(!editingLyrics||!lyricsState?.key)return;
   syncDraftFormatting();
@@ -2546,6 +2732,11 @@ function saveLyricsEdit(){
   if(create&&(create.code!==backupCode()||create.playlist!==activePlaylist)){lyricsEditStatus("La playlist a changé. Ferme et recommence l’ajout.",true);return;}
   const stage=stageFromEditor();
   let record=buildLocalSongRecord(lyricsState,draftText,draftFormats,stage,initialLyricsInput,draftMediaUrl,duration);
+  if(create?.kind==="medleyPart"){
+    try{if(create.part?.record)record=mergeEditorRecord(create.part.record,record,stage);saveMedleyPartDraft(create,title,record);}
+    catch(error){lyricsEditStatus(String(error.message||error),true);return;}
+    finishLyricsEdit();refreshMedleyBuilder();return;
+  }
   try{
     // A URL, duration or stage-only edit must not rewrite the saved lyric or
     // formatting bytes. Preserve unrelated record fields and reject damage.
@@ -2553,13 +2744,7 @@ function saveLyricsEdit(){
     if(!create&&raw!==null){
       const previous=JSON.parse(raw);
       if(!previous||typeof previous!=="object"||Array.isArray(previous))throw Error("Enregistrement local invalide");
-      const changes=record;record={...previous};
-      const apply=field=>{if(Object.prototype.hasOwnProperty.call(changes,field))record[field]=changes[field];else delete record[field];};
-      if(draftText!==initialLyricsInput||JSON.stringify(draftFormats)!==initialFormatEdit)for(const field of ["lyrics","formats","chorusAutoVersion"])apply(field);
-      const oldStage=JSON.parse(initialStageEdit);
-      for(const field of Object.keys(stage))if(stage[field]!==oldStage[field])apply(field);
-      if(draftMediaUrl!==initialMediaEdit)apply("mediaUrl");
-      if($("editSongDuration").value!==initialDurationEdit)apply("durationSeconds");
+      record=mergeEditorRecord(previous,record,stage);
     }
     if(create){
       const songs=readLocalAddedSongs(create.playlist,true);
@@ -2725,9 +2910,9 @@ function render(payload,cached=false){
     const title=document.createElement("div"); title.className="title"; title.textContent=(s.title||"").toUpperCase();title.title=s.title||"";
     const bpm=document.createElement("button"); bpm.className="tempo";bpm.type="button";bpm.onclick=event=>{event.stopPropagation();openTempoDialog(s,currentPayload||payload);};
     row.append(num);
-    const cinemaData=isCinemaMedley(s)?cinemaMedleyData(s,payload):null;
-    const medleyItems=cinemaData?.titles??(Array.isArray(s.medleyItems)?s.medleyItems:[]);
-    const medley=medleyItems.length>0 && /^med+d?ley\b/i.test(s.title||"");
+    const webMedley=isWebMedley(s),cinemaData=!webMedley&&isCinemaMedley(s)?cinemaMedleyData(s,payload):null;
+    const medleyItems=webMedley?s.webMedleyParts.map(part=>part.title):cinemaData?.titles??(Array.isArray(s.medleyItems)?s.medleyItems:[]);
+    const medley=medleyItems.length>0 && (webMedley||/^med+d?ley\b/i.test(s.title||""));
     if(medley){
       const b=document.createElement("button"); b.className="medley"; b.textContent=expanded.has(id)?"−":"+";
       b.onclick=()=>{expanded.has(id)?expanded.delete(id):expanded.add(id);lastSignature="";render(currentPayload||payload,currentPayload?currentCached:cached)};
@@ -2770,7 +2955,7 @@ function render(payload,cached=false){
     num.after(play);
     const pencil=document.createElement("button");pencil.type="button";pencil.className="btn dark edit-song selected-control";pencil.textContent="✎";
     pencil.setAttribute("aria-label","Modifier le texte");pencil.title="Modifier le texte";
-    pencil.disabled=!keyForSong(s);pencil.onclick=()=>openSongEditor(s,currentPayload||payload);
+    pencil.disabled=!keyForSong(s);pencil.onclick=()=>webMedley?openMedleyBuilder(s):openSongEditor(s,currentPayload||payload);
     row.append(pencil);
     frag.append(row);
     if(isSelected)frag.append(buildSelectedDetails(entry));
@@ -2778,10 +2963,12 @@ function render(payload,cached=false){
       const sub=document.createElement("div"); sub.className="sub";sub.dataset.songFor=id;
       medleyItems.forEach((t,j)=>{
         const r=document.createElement("div"); r.className="subrow";
-        if(cinemaData){const color=medleyColor(cinemaData.colorIndices[j]??j);r.classList.add("cinema-medley-part");r.style.setProperty("--medley-part-color",color);r.style.setProperty("--medley-part-tint",medleyTint(color));}
+        if(cinemaData||webMedley){const color=medleyColor(cinemaData?.colorIndices[j]??j);r.classList.add("cinema-medley-part");r.style.setProperty("--medley-part-color",color);r.style.setProperty("--medley-part-tint",medleyTint(color));}
         const n=document.createElement("span"); n.textContent=(j+1)+".";
         const tx=document.createElement("span"); tx.textContent=(t||"").toUpperCase();
-        r.append(n,tx); sub.append(r);
+        r.append(n,tx);
+        if(webMedley){const part=s.webMedleyParts[j],d=webPartDuration(part);r.classList.add("web-medley-part");tx.className="part-title";const meta=document.createElement("span");meta.className="part-meta";meta.textContent=[part.record?.bpm||"",timerActive?(d?totalClock(d):"—:—"):""].filter(Boolean).join(" · ");r.append(meta);(entry.webPartMeta??=[]).push({part,meta});const play=document.createElement("button");play.className="play-song";play.type="button";play.textContent="▶";play.title="YouTube : "+part.title;play.onclick=()=>playOrSearchYouTube(webPartSong(part));r.append(play);}
+        sub.append(r);
       });
       frag.append(sub);
     }
@@ -2885,7 +3072,7 @@ function makeLocalBackup(storage,code,payload,createdAt){
       if(id)songs.set(id,String(song?.title??""));
     }
   }
-  for(const [key,value] of entries)if(key.startsWith("ts_viewer_added_songs:"+encodeURIComponent(code)+":"))try{for(const song of JSON.parse(value))if(song?.id&&song?.title)songs.set(song.id,song.title);}catch(_){}
+  for(const [key,value] of entries)if(key.startsWith("ts_viewer_added_songs:"+encodeURIComponent(code)+":"))try{for(const song of JSON.parse(value))if(song?.id&&song?.title){songs.set(song.id,song.title);for(const part of song.webMedleyParts||[])if(part?.id&&part?.title)songs.set(part.id,part.title);}}catch(_){}
   return {format:LOCAL_BACKUP_FORMAT,version:1,code,createdAt,entries,songs:[...songs].map(([id,title])=>({id,title}))};
 }
 function validateLocalBackup(data,code){
@@ -2975,6 +3162,12 @@ function openCode(){
   setBackupStatus();$("modal").classList.add("show");
 }
 $("addSongToggle").onclick=openNewSong;
+$("newMedleyBtn").onclick=switchNewToMedley;
+$("medleyBuilderClose").onclick=closeMedleyBuilder;
+$("medleyBuilderDialog").addEventListener("cancel",event=>{event.preventDefault();closeMedleyBuilder();});
+$("medleyPartAdd").onclick=()=>openMedleyPart();
+$("medleyBuilderPreview").onclick=toggleMedleyBuilderPreview;
+$("medleyBuilderSave").onclick=saveMedleyBuilder;
 $("timerToggle").onclick=toggleTimer;
 $("songMetaClose").onclick=()=>$("songMetaDialog").close();
 $("songMetaDialog").addEventListener("close",()=>{metaTarget=null;});
