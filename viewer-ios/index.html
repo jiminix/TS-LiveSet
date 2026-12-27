@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <title>TS Playlist Live Viewer</title>
 <style>
-:root{--bg:#10151a;--panel:#202830;--panel2:#181e23;--text:#fff;--muted:#aeb6bd;--red:#c62828;--line:#303941;--disabled:.5;--playlist-scale:1;--footer-height:49px;--top-height:0px}
+:root{--bg:#10151a;--panel:#202830;--panel2:#181e23;--text:#fff;--muted:#aeb6bd;--red:#c62828;--line:#303941;--disabled:.5;--playlist-scale:1;--footer-height:49px;--floating-bottom:calc(max(var(--footer-height),env(safe-area-inset-bottom)) + 6px);--top-height:0px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;min-height:100%;overscroll-behavior:none}
 body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);background:var(--bg)}
@@ -26,8 +26,8 @@ button,input{font:inherit}
 .banner{margin:1px 6px 0;padding:2px 5px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#171d22;color:#fff;text-align:center;font-size:11px;font-weight:700;line-height:1.2}
 .banner[hidden]{display:none!important}
 .status{display:none}
-.list{padding:0 6px calc(var(--footer-height) + 8px)}
-.list.lyrics-focused{padding-bottom:calc(var(--footer-height) + 10px);overscroll-behavior-y:contain}
+.list{padding:0 6px calc(var(--floating-bottom) + 46px)}
+.list.lyrics-focused{padding-bottom:calc(var(--floating-bottom) + 48px);overscroll-behavior-y:contain}
 .list.lyrics-focused>[data-focus-hidden="true"]{display:none!important}
 .song{display:flex;align-items:center;gap:5px;min-height:43px;padding:4px 4px;border-bottom:1px solid var(--line);background:rgba(17,22,27,.70)}
 .num{width:27px;text-align:center;font-weight:900;font-size:14px;flex:0 0 27px}
@@ -87,7 +87,7 @@ button,input{font:inherit}
 .footer-actions #syncBtn{font-size:19px}
 .footer-actions .btn[aria-pressed="true"]{outline:2px solid #f5f5f5;outline-offset:-2px}
 #listeningNotesBtn{font-size:20px;display:inline-flex;align-items:center;justify-content:center}
-.wall-icon{display:inline-block;width:1.34em;height:1.14em;flex:none;vertical-align:middle;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2024%22%3E%3Cg%20stroke%3D%22%233b2b26%22%20stroke-width%3D%22.8%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M1%2022V12h5V6h10v6h6v-6h5v6h4v10Z%22%20fill%3D%22%23d2c5ad%22%2F%3E%3Cg%20fill%3D%22%23c86642%22%3E%3Crect%20x%3D%221%22%20y%3D%2216%22%20width%3D%229.5%22%20height%3D%226%22%20rx%3D%22.7%22%2F%3E%3Crect%20x%3D%2211.25%22%20y%3D%2216%22%20width%3D%229.5%22%20height%3D%226%22%20rx%3D%22.7%22%2F%3E%3Crect%20x%3D%2221.5%22%20y%3D%2216%22%20width%3D%229.5%22%20height%3D%226%22%20rx%3D%22.7%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%229.25%22%20width%3D%224.3%22%20height%3D%226%22%20rx%3D%22.7%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%229.25%22%20width%3D%229.5%22%20height%3D%226%22%20rx%3D%22.7%22%2F%3E%3Crect%20x%3D%2216.25%22%20y%3D%229.25%22%20width%3D%229.5%22%20height%3D%226%22%20rx%3D%22.7%22%2F%3E%3Crect%20x%3D%2226.5%22%20y%3D%229.25%22%20width%3D%224.5%22%20height%3D%226%22%20rx%3D%22.7%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222.5%22%20width%3D%229.5%22%20height%3D%226%22%20rx%3D%22.7%22%2F%3E%3Crect%20x%3D%2216.25%22%20y%3D%222.5%22%20width%3D%229.5%22%20height%3D%226%22%20rx%3D%22.7%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%23f19b76%22%20stroke-width%3D%22.8%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2017.5h5.5m5%200H19m5%200h5.2M8%2011h5.2m5.3%200H24M8%204h5.2m5.3%200H24%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;pointer-events:none}
+.bulb-icon{display:inline-flex;align-items:center;justify-content:center;line-height:1;font-size:1.04em;flex:none;pointer-events:none}
 #notesDialog{box-sizing:border-box;width:min(560px,calc(100vw - 24px));height:min(440px,calc(var(--notes-viewport-height,100dvh) - 24px));max-height:calc(var(--notes-viewport-height,100dvh) - 24px);padding:0;border:1px solid #59636b;border-radius:12px;background:#202830;color:#fff;overflow:hidden}
 #notesDialog::backdrop{background:#0009}
 #quickStageDialog{width:min(360px,calc(100vw - 24px));max-width:100%;padding:12px;border:1px solid #59636b;border-radius:12px;background:#202830;color:#fff;box-shadow:0 10px 35px #0009}
@@ -120,6 +120,10 @@ html:-webkit-full-screen{background:#10151a}
 .footer-viewers{display:flex;flex-direction:column;align-items:center;gap:1px}
 .footer-viewers #topViewerCount{font-size:12px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
 #viewerFooter{display:grid;grid-template-columns:minmax(86px,1fr) minmax(124px,1.45fr) minmax(49px,.52fr);align-items:center;gap:5px;min-height:46px;position:fixed;left:0;right:0;bottom:0;padding:3px max(5px,env(safe-area-inset-right)) calc(3px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));background:var(--panel);border-top:1px solid #3a444d;text-align:center;color:#b9c0c5;z-index:9}
+#viewerFooter[hidden]{display:none!important}
+#footerToggle{position:fixed;z-index:13;right:calc(6px + env(safe-area-inset-right));bottom:var(--floating-bottom);width:40px;height:40px;min-height:40px;padding:0;border:1px solid #f7d129;border-radius:50%;background:#f7d129;color:#111;box-shadow:0 2px 8px #0009;font-size:27px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+#footerToggle[aria-expanded="true"]{background:#161c21;color:#f7d129}
+#footerToggle:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(max-width:300px){#viewerFooter{grid-template-columns:minmax(86px,1fr) minmax(49px,.6fr);gap:3px}.footer-actions{grid-column:1/-1;grid-row:2;max-width:none}.footer-details{grid-column:2;grid-row:1}}
 @media (max-width:380px){.playname{font-size:18px}.title{font-size:21px}.btn{padding:4px 9px}}
 #lyricsDialog{width:100%;height:100%;height:100dvh;max-width:none;max-height:100%;max-height:100dvh;box-sizing:border-box;margin:0;padding:0;border:0;background:#10151a;color:#fff;overflow:hidden}
@@ -213,9 +217,9 @@ html:-webkit-full-screen{background:#10151a}
 .medley-marks>span{position:absolute;display:block;width:4px;border-radius:2px;pointer-events:none}
 .medley-tints{position:absolute;z-index:-2;left:0;top:0;width:0;height:0;pointer-events:none;user-select:none;-webkit-user-select:none}
 .medley-tints>span{position:absolute;display:block;pointer-events:none}
-#medleyNavigator{position:fixed;z-index:12;right:calc(6px + env(safe-area-inset-right));bottom:calc(var(--footer-height) + 5px);display:flex;align-items:center;gap:3px;padding:3px;width:min(252px,calc(100vw - 12px - env(safe-area-inset-left) - env(safe-area-inset-right)));background:rgba(16,21,26,.94);border:1px solid #59636b;border-radius:8px;box-shadow:0 2px 9px #0008}
+#medleyNavigator{position:fixed;z-index:12;right:calc(53px + env(safe-area-inset-right));bottom:var(--floating-bottom);display:flex;align-items:center;gap:3px;padding:3px;width:min(252px,calc(100vw - 59px - env(safe-area-inset-left) - env(safe-area-inset-right)));background:rgba(16,21,26,.94);border:1px solid #59636b;border-radius:8px;box-shadow:0 2px 9px #0008}
 #medleyNavigator[hidden],body:not(.lyrics-reading) #medleyNavigator{display:none!important}
-body.lyrics-reading.medley-nav-visible .list.lyrics-focused{padding-bottom:calc(var(--footer-height) + 64px)}
+body.lyrics-reading.medley-nav-visible .list.lyrics-focused{padding-bottom:calc(var(--floating-bottom) + 58px)}
 #medleyNavigator .btn{width:37px;min-width:37px;height:40px;padding:0;font-size:23px}
 #medleyNavigator .btn:disabled{opacity:.35}
 #medleyJump{flex:1;min-width:0;height:40px;background:#202830;color:#fff;border:0;border-left:4px solid var(--nav-color,#59636b);border-radius:4px;font-size:12px;font-weight:800;padding:0 3px;text-overflow:ellipsis}
@@ -277,6 +281,9 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 #lyricsEditor{padding:5px 8px;gap:5px}
 .acoustic-guitar-icon{display:inline-block;width:1.16em;height:1.16em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20transform%3D%22rotate(32%2012%2012)%22%3E%3Cpath%20d%3D%22M10%2010C7%209%206%2012%208.5%2014.5C4%2016%205%2022%2012%2022S20%2016%2015.5%2014.5C18%2012%2017%209%2014%2010Z%22%20fill%3D%22%23e1a351%22%20stroke%3D%22%2357361d%22%20stroke-width%3D%221%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%222.5%22%20width%3D%222%22%20height%3D%2213%22%20rx%3D%22.7%22%20fill%3D%22%23996332%22%20stroke%3D%22%2357361d%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M10.5%201h3v3h-3z%22%20fill%3D%22%23bc8148%22%20stroke%3D%22%2357361d%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2215.3%22%20r%3D%222.1%22%20fill%3D%22%23372518%22%2F%3E%3Cpath%20d%3D%22M10%2018.8h4%22%20stroke%3D%22%2357361d%22%20stroke-width%3D%221.3%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;flex:none}
 .guitar-icon-bg,.editor-instrument .guitar-icon-bg{display:inline-flex;align-items:center;justify-content:center;width:1.18em;height:1.18em;flex:none;background-color:#000;border-radius:2px}
+.song .guitar-icon-bg{font-size:calc(20px * var(--playlist-scale));width:1.26em;height:1.23em;text-shadow:0 0 1px #fff8}
+.song.selected .guitar-icon-bg{font-size:calc(clamp(20px,5.6vw,27px) * var(--playlist-scale))}
+.song .acoustic-guitar-icon.guitar-icon-bg{filter:brightness(1.25) saturate(1.2)}
 #selectionToolbar{position:fixed;z-index:40;display:flex;width:max-content;max-width:calc(100vw - 12px);padding:4px;gap:4px;background:#202830;border:1px solid #68747e;border-radius:9px;box-shadow:0 3px 14px #0009;visibility:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #selectionToolbar[hidden],#selectionToolbar [hidden]{display:none!important}
 #selectionToolbar .selection-actions{display:flex;align-items:center;gap:4px}
@@ -324,7 +331,8 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="wall-icon" aria-hidden="true"></span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.50</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.51</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">+</button>
 <nav id="medleyNavigator" aria-label="Navigation dans le medley" hidden>
   <button id="medleyPrev" class="btn dark" type="button" aria-label="Morceau précédent du medley" title="Précédent">‹</button>
   <select id="medleyJump" aria-label="Choisir le morceau du medley"></select>
@@ -809,8 +817,22 @@ function playlistScale(){return Math.max(.62,Math.min(1.18,1+playlistZoom*.076))
 function effectiveLyricsFontSize(){return Math.max(Math.round(MIN_LYRICS_FONT_SIZE*.62),Math.min(Math.round(MAX_LYRICS_FONT_SIZE*1.18),Math.round(lyricsFontSize*playlistScale())))}
 function updateFooterClearance(){
   const footer=$("viewerFooter");
-  if(footer)document.documentElement.style.setProperty("--footer-height",Math.ceil(footer.getBoundingClientRect().height)+"px");
-
+  if(footer)document.documentElement.style.setProperty("--footer-height",(footer.hidden?0:Math.ceil(footer.getBoundingClientRect().height))+"px");
+}
+function setFooterVisible(visible,persist=true){
+  const footer=$("viewerFooter"),toggle=$("footerToggle");
+  footer.hidden=!visible;
+  toggle.setAttribute("aria-expanded",String(visible));
+  const label=visible?"Masquer la barre du bas":"Afficher la barre du bas";
+  toggle.setAttribute("aria-label",label);toggle.title=label;
+  if(persist)try{localStorage.setItem("ts_viewer_footer_hidden",visible?"0":"1")}catch(_){}
+  updateFooterClearance();scheduleMedleyNavigator();
+}
+function initializeFooterToggle(){
+  let visible=true;
+  try{visible=localStorage.getItem("ts_viewer_footer_hidden")!=="1"}catch(_){}
+  setFooterVisible(visible,false);
+  $("footerToggle").onclick=()=>setFooterVisible($("viewerFooter").hidden);
 }
 function applyLyricsFontSize(){
   const size=effectiveLyricsFontSize()+"px";
@@ -2338,7 +2360,7 @@ function render(payload,cached=false){
     const blackNumber=document.createElement("span");blackNumber.className="stage-black-number selected-control";blackNumber.hidden=true;
     const redNumber=document.createElement("span");redNumber.className="stage-red-number selected-control";redNumber.hidden=true;
     const noteNode=document.createElement("span");noteNode.className="stage-note selected-control";noteNode.hidden=true;
-    const listeningNoteButton=document.createElement("button");listeningNoteButton.type="button";listeningNoteButton.className="notes-song";listeningNoteButton.innerHTML='<span class="wall-icon" aria-hidden="true"></span>';
+    const listeningNoteButton=document.createElement("button");listeningNoteButton.type="button";listeningNoteButton.className="notes-song";listeningNoteButton.innerHTML='<span class="bulb-icon" aria-hidden="true">💡</span>';
     listeningNoteButton.title="Notes d’écoute — "+String(s.title||"Morceau");listeningNoteButton.setAttribute("aria-label",listeningNoteButton.title);
     listeningNoteButton.hidden=!hasListeningNotes(s);listeningNoteButton.onclick=()=>openListeningNotes(s);
     meta.append(guitar,acoustic,keyboard,blackNumber,redNumber,noteNode,bpm);
@@ -2548,6 +2570,7 @@ $("lyricsLarger").onclick=()=>updateLyricsSize(2);
 $("playlistZoomMinus").onclick=()=>changeContextZoom(-1);
 $("playlistZoomPlus").onclick=()=>changeContextZoom(1);
 applyPlaylistZoom();
+initializeFooterToggle();
 window.addEventListener("resize",updateFooterClearance);
 if(typeof ResizeObserver==="function")new ResizeObserver(updateFooterClearance).observe($("viewerFooter"));
 $("closePlayer").onclick=closePlayer;
