@@ -10,17 +10,14 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <title>TS Playlist Live Viewer</title>
 <style>
-:root{--bg:#10151a;--panel:#202830;--panel2:#181e23;--text:#fff;--muted:#aeb6bd;--red:#c62828;--line:#303941;--disabled:.5;--playlist-scale:1;--footer-height:60px;--top-height:44px}
+:root{--bg:#10151a;--panel:#202830;--panel2:#181e23;--text:#fff;--muted:#aeb6bd;--red:#c62828;--line:#303941;--disabled:.5;--playlist-scale:1;--footer-height:49px;--top-height:0px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;min-height:100%;overscroll-behavior:none}
 body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);background:var(--bg)}
 button,input{font:inherit}
-.top{position:sticky;top:0;z-index:10;background:var(--panel);padding:2px 6px 2px;border-bottom:1px solid #3a444d}
 .app{display:none}
-.headrow{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:0}
 .playname{font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw;text-align:center}
 .count{font-size:13px;font-weight:800;white-space:nowrap}
-.actions{display:flex;gap:5px;margin-top:2px}
 .btn{border:0;border-radius:6px;background:#fff;color:#111;min-height:28px;padding:2px 9px;font-weight:800}
 .btn.red{background:var(--red);color:#fff}
 .btn.yellow{background:#f7d129;color:#161616}
@@ -78,12 +75,16 @@ button,input{font:inherit}
 .small{color:var(--muted);font-size:12px;line-height:1.35;margin:9px 0 14px}
 .modal-actions{display:flex;gap:8px}
 .modal-actions .btn{flex:1}
-.footer-playlist{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-width:0;flex:0 0 max(35%,124px)}
+.footer-playlist{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-width:0;width:100%;max-width:132px;justify-self:start}
 .footer-name-line{display:flex;align-items:baseline;gap:4px;width:100%;min-width:0}
 .footer-playlist .playname{font-size:10px;max-width:100%;text-align:left;flex:1;min-width:0}
 .footer-playlist .count{font-size:9px;flex:none}
-.footer-zoom{display:flex;gap:5px}
-.footer-zoom .btn{width:38px;height:32px;min-height:32px;padding:0;font-size:19px;line-height:1}
+.footer-zoom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;width:100%}
+.footer-zoom .btn{width:100%;min-width:0;height:30px;min-height:30px;padding:0;font-size:18px;line-height:1}
+.footer-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(23px,.72fr) minmax(0,1fr);gap:3px;align-items:center;width:100%;max-width:230px;justify-self:center}
+.footer-actions .btn{min-width:0;height:30px;min-height:30px;padding:0 2px;font-size:clamp(10px,2.9vw,13px);line-height:1;white-space:nowrap}
+.footer-actions #syncBtn{font-size:19px}
+.footer-actions .btn[aria-pressed="true"]{outline:2px solid #f5f5f5;outline-offset:-2px}
 #listeningNotesBtn{font-size:20px;display:inline-flex;align-items:center;justify-content:center}
 .bulldozer-icon{display:inline-block;width:1.35em;height:1.12em;flex:none;vertical-align:middle;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2024%22%3E%3Cg%20stroke%3D%22%2331343a%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%2215%22%20width%3D%2221%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%2341464d%22%20stroke%3D%22%23828991%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2218.5%22%20r%3D%222%22%20fill%3D%22%23a5a9ae%22%2F%3E%3Ccircle%20cx%3D%2212.5%22%20cy%3D%2218.5%22%20r%3D%222%22%20fill%3D%22%23a5a9ae%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218.5%22%20r%3D%222%22%20fill%3D%22%23a5a9ae%22%2F%3E%3Cpath%20d%3D%22M5%2015V11h4V3h9l3%207h3v7H5Z%22%20fill%3D%22%23f3b827%22%2F%3E%3Cpath%20d%3D%22M11%205h5.5l2%205H11Z%22%20fill%3D%22%23add5e8%22%2F%3E%3Cpath%20d%3D%22M6%203h13%22%20stroke%3D%22%2331343a%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M21%2013l7%204v3l-9-3Z%22%20fill%3D%22%23e69f18%22%2F%3E%3Cpath%20d%3D%22M28%2010h3v12h-6l3-3Z%22%20fill%3D%22%23eeb324%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;pointer-events:none}
 #notesDialog{box-sizing:border-box;width:min(560px,calc(100vw - 24px));height:min(440px,calc(var(--notes-viewport-height,100dvh) - 24px));max-height:calc(var(--notes-viewport-height,100dvh) - 24px);padding:0;border:1px solid #59636b;border-radius:12px;background:#202830;color:#fff;overflow:hidden}
@@ -98,7 +99,13 @@ button,input{font:inherit}
 .notes-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex:none}
 #notesStatus{flex:1;font-size:12px;color:#e3a9a9;margin:0}
 #notesSave{min-width:76px;height:37px}
-.footer-zoom .btn:disabled{opacity:.4}.footer-details{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;flex:1;font-size:10px}.footer-details strong{font-size:11px;white-space:nowrap}.footer-details .footer-version{font-size:10px}footer{display:flex;align-items:stretch;gap:8px;min-height:49px;position:fixed;left:0;right:0;bottom:0;padding:3px 8px calc(3px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid #3a444d;text-align:center;font-size:10px;color:#b9c0c5;z-index:9}
+.footer-zoom .btn:disabled{opacity:.4}
+.footer-details{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;white-space:nowrap;font-size:9px;line-height:1.04}
+.footer-details .footer-version{font-size:10px;font-weight:800}
+.footer-viewers{display:flex;flex-direction:column;align-items:center;gap:1px}
+.footer-viewers #topViewerCount{font-size:12px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
+#viewerFooter{display:grid;grid-template-columns:minmax(86px,1fr) minmax(124px,1.45fr) minmax(49px,.52fr);align-items:center;gap:5px;min-height:46px;position:fixed;left:0;right:0;bottom:0;padding:3px max(5px,env(safe-area-inset-right)) calc(3px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));background:var(--panel);border-top:1px solid #3a444d;text-align:center;color:#b9c0c5;z-index:9}
+@media(max-width:300px){#viewerFooter{grid-template-columns:minmax(86px,1fr) minmax(49px,.6fr);gap:3px}.footer-actions{grid-column:1/-1;grid-row:2;max-width:none}.footer-details{grid-column:2;grid-row:1}}
 @media (max-width:380px){.playname{font-size:18px}.title{font-size:21px}.btn{padding:4px 9px}}
 #lyricsDialog{width:100%;height:100%;height:100dvh;max-width:none;max-height:100%;max-height:100dvh;box-sizing:border-box;margin:0;padding:0;border:0;background:#10151a;color:#fff;overflow:hidden}
 @media(min-width:800px){#lyricsDialog{width:min(100%,calc(1000px * var(--playlist-scale)));height:min(100dvh,calc(1000px * var(--playlist-scale)));margin:auto;border-radius:8px}}
@@ -193,8 +200,9 @@ button,input{font:inherit}
 .medley-marks>span{position:absolute;display:block;width:4px;border-radius:2px;pointer-events:none}
 .medley-tints{position:absolute;z-index:-2;left:0;top:0;width:0;height:0;pointer-events:none;user-select:none;-webkit-user-select:none}
 .medley-tints>span{position:absolute;display:block;pointer-events:none}
-#medleyNavigator{position:fixed;z-index:12;right:calc(6px + env(safe-area-inset-right));bottom:calc(6px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:3px;padding:3px;width:min(252px,calc(100vw - 159px - env(safe-area-inset-left) - env(safe-area-inset-right)));background:rgba(16,21,26,.94);border:1px solid #59636b;border-radius:8px;box-shadow:0 2px 9px #0008}
+#medleyNavigator{position:fixed;z-index:12;right:calc(6px + env(safe-area-inset-right));bottom:calc(var(--footer-height) + 5px);display:flex;align-items:center;gap:3px;padding:3px;width:min(252px,calc(100vw - 12px - env(safe-area-inset-left) - env(safe-area-inset-right)));background:rgba(16,21,26,.94);border:1px solid #59636b;border-radius:8px;box-shadow:0 2px 9px #0008}
 #medleyNavigator[hidden],body:not(.lyrics-reading) #medleyNavigator{display:none!important}
+body.lyrics-reading.medley-nav-visible .list.lyrics-focused{padding-bottom:calc(var(--footer-height) + 64px)}
 #medleyNavigator .btn{width:37px;min-width:37px;height:40px;padding:0;font-size:23px}
 #medleyNavigator .btn:disabled{opacity:.35}
 #medleyJump{flex:1;min-width:0;height:40px;background:#202830;color:#fff;border:0;border-left:4px solid var(--nav-color,#59636b);border-radius:4px;font-size:12px;font-weight:800;padding:0 3px;text-overflow:ellipsis}
@@ -228,14 +236,10 @@ button,input{font:inherit}
 .lyrics-edit-actions .btn{min-height:max(36px,calc(44px * var(--playlist-scale)));font-size:max(12px,calc(14px * var(--playlist-scale)))}
 .stage-edit-choice,.stage-red-label,.format-edit-row .btn{font-size:max(12px,calc(14px * var(--playlist-scale)))}
 #formatSample{font-size:max(12px,calc(16px * var(--playlist-scale)))}
-/* Lyrics mode: keep the sticky top actions; retain the floating zoom buttons. */
-body.lyrics-reading .top{display:block;position:sticky;top:env(safe-area-inset-top);z-index:10}
+/* Lyrics mode: keep a compact bottom control strip and remove the top banner. */
 body.lyrics-reading #banner{display:none!important}
-body.lyrics-reading #viewerFooter{display:block;position:fixed;left:calc(6px + env(safe-area-inset-left));right:auto;bottom:calc(6px + env(safe-area-inset-bottom));width:auto;min-height:0;padding:0;gap:0;border:0;background:transparent;pointer-events:none}
-body.lyrics-reading #viewerFooter .footer-name-line,body.lyrics-reading #viewerFooter .footer-details{display:none!important}
-body.lyrics-reading #viewerFooter .footer-playlist{display:block;width:auto}
-body.lyrics-reading #viewerFooter .footer-zoom{gap:5px;padding:3px;border-radius:8px;background:rgba(16,21,26,.88);box-shadow:0 2px 9px #0008;pointer-events:auto}
-body.lyrics-reading #viewerFooter .footer-zoom .btn{width:42px;height:40px;min-height:40px}
+body.lyrics-reading #viewerFooter .footer-name-line{display:none!important}
+body.lyrics-reading #viewerFooter{min-height:42px}
 body.lyrics-reading .list{--playlist-scale:.72}
 body.lyrics-reading .song{scroll-margin-top:calc(var(--top-height) + env(safe-area-inset-top));min-height:32px}
 body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .title{font-size:15px;line-height:1.1}
@@ -301,20 +305,10 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 </style>
 </head>
 <body>
-<header class="top">
-  
-  
-  <div class="actions">
-    <button id="progressBtn" class="btn red">EN COURS</button>
-    <button id="fredBtn" class="btn yellow">WITH FRED</button>
-    <button id="syncBtn" class="btn dark" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button>
-    <button id="codeBtn" class="btn dark">CODE</button>
-  </div>
-</header>
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulldozer-icon" aria-hidden="true"></span></button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.45 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulldozer-icon" aria-hidden="true"></span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><div class="footer-version">V1.46</div><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <nav id="medleyNavigator" aria-label="Navigation dans le medley" hidden>
   <button id="medleyPrev" class="btn dark" type="button" aria-label="Morceau précédent du medley" title="Précédent">‹</button>
   <select id="medleyJump" aria-label="Choisir le morceau du medley"></select>
@@ -788,8 +782,7 @@ function effectiveLyricsFontSize(){return Math.max(Math.round(MIN_LYRICS_FONT_SI
 function updateFooterClearance(){
   const footer=$("viewerFooter");
   if(footer)document.documentElement.style.setProperty("--footer-height",Math.ceil(footer.getBoundingClientRect().height)+"px");
-  const top=document.querySelector(".top");
-  if(top)document.documentElement.style.setProperty("--top-height",Math.ceil(top.getBoundingClientRect().height)+"px");
+
 }
 function applyLyricsFontSize(){
   const size=effectiveLyricsFontSize()+"px";
@@ -1553,7 +1546,7 @@ function scheduleMedleyNavigator(){
   if(!medleyNavFrame)medleyNavFrame=requestAnimationFrame(()=>{medleyNavFrame=0;syncMedleyNavigator();});
 }
 function medleyHeaderBottom(){
-  return Math.max(0,document.querySelector(".top")?.getBoundingClientRect().bottom||0)+8;
+  return (parseFloat(getComputedStyle(document.body).paddingTop)||0)+8;
 }
 function medleyAnchorTop(text,anchor){
   return text.getBoundingClientRect().top+text.clientTop+anchor.top-text.scrollTop;
@@ -1567,6 +1560,7 @@ function currentMedleyPart(positions,headerBottom,scrollTop,maxScroll,viewportHe
 }
 function syncMedleyNavigator(){
   const nav=$("medleyNavigator"),select=$("medleyJump"),prev=$("medleyPrev"),next=$("medleyNext"),ctx=medleyNavigationContext();
+  document.body.classList.toggle("medley-nav-visible",Boolean(ctx));
   if(!ctx){nav.hidden=true;medleyNavKey="";medleyNavIntent=null;return;}
   nav.hidden=false;
   const key=ctx.key+"|"+JSON.stringify(ctx.sections);
@@ -2326,8 +2320,12 @@ async function sync(){
 
 function switchPlaylist(target){
   activePlaylist=activePlaylist===target?"main":target;
-  $("progressBtn").textContent=activePlaylist==="progress"?"PRINCIPAL":"EN COURS";
-  $("fredBtn").textContent=activePlaylist==="fred"?"PRINCIPAL":"WITH FRED";
+  for(const [id,playlist,label] of [["progressBtn","progress","NEXT"],["fredBtn","fred","FRED"]]){
+    const button=$(id),active=activePlaylist===playlist;
+    button.setAttribute("aria-pressed",String(active));
+    button.setAttribute("aria-label",active?"Revenir à la playlist principale":"Afficher la playlist "+label);
+    button.title=active?"Revenir à la playlist principale":"Afficher la playlist "+label;
+  }
   lastSignature="";
   if(currentPayload){render(currentPayload,currentCached);window.scrollTo(0,0)}
   else $("status").textContent="Synchronisation…";
@@ -2466,6 +2464,12 @@ function loadOptionalScript(src){
 // is supplied. No fictitious counts are displayed while unconfigured.
 (async function initOnlinePresence(){
   const label=$("viewerPresence"),counter=$("topViewerCount");
+  function showPresence(n=null){
+    const connected=Number.isInteger(n)&&n>=0;
+    counter.textContent=connected?String(n):"—";
+    const status=connected?n+" viewer"+(n===1?"":"s")+" connecté"+(n===1?"":"s"):"Présence indisponible";
+    counter.setAttribute("aria-label",status);label.title=status;
+  }
   const cfg=window.TS_FIREBASE_CONFIG;
   if(!cfg?.apiKey||!cfg?.databaseURL||!cfg?.appId)return;
   try{
@@ -2486,14 +2490,13 @@ function loadOptionalScript(src){
       try{
         await mine.onDisconnect().remove();
         await mine.set(firebase.database.ServerValue.TIMESTAMP);
-      }catch(e){label.textContent="Présence indisponible";}
+      }catch(e){showPresence();}
     });
     everyone.on("value",snap=>{
       const n=snap.numChildren();
-      counter.textContent="👥 "+n;
-      label.textContent=n+" viewer"+(n>1?"s":"")+" connecté"+(n>1?"s":"");
-    },()=>{counter.textContent="👥 —";label.textContent="Présence indisponible";});
-  }catch(e){counter.textContent="👥 —";label.textContent="Présence indisponible";}
+      showPresence(n);
+    },()=>showPresence());
+  }catch(e){showPresence();}
 })();
 
 </script>
