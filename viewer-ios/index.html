@@ -131,7 +131,7 @@ button,input{font:inherit}
 .highlight-palette{display:inline-flex;align-items:center;gap:2px;flex:none}
 .btn.highlight-swatch[data-color="highlight"]{background:#f7d129;color:#111}
 .btn.highlight-swatch[data-color="highlightOrange"]{background:#ffad52;color:#111}
-.btn.highlight-swatch[data-color="highlightGray"]{background:#bfc4ca;color:#111}
+.btn.highlight-swatch[data-color="highlightGray"]{background:#92979d;color:#111}
 .btn.highlight-swatch[data-color="highlightMauve"]{background:#c8a9ee;color:#111}
 .btn.highlight-swatch[aria-pressed=true]{box-shadow:inset 0 0 0 2px #111,inset 0 0 0 4px #fff!important}
 .format-edit-row .btn[aria-pressed=true]{box-shadow:inset 0 0 0 2px #f7d129}
@@ -265,7 +265,7 @@ body.lyrics-reading .song .title,body.lyrics-reading .song.selected .song-info .
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.36 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button></div></div><div class="footer-details"><strong>TS PLAYLIST LIVE VIEWER</strong><div class="footer-version">V1.37 · <span id="viewerPresence">Viewers connectés : en attente</span></div></div><span id="topViewerCount" hidden aria-hidden="true"></span></footer>
 
 <div id="modal" class="modal">
   <div class="card">
@@ -693,7 +693,7 @@ function normalizeStageNote(value){
   const note=String(value??"").trim().replace(/#/g,"♯");
   return STAGE_NOTES.includes(note)?note:"";
 }
-const HIGHLIGHT_COLORS={"highlight":"#f7d129","highlightOrange":"#ffad52","highlightGray":"#bfc4ca","highlightMauve":"#c8a9ee"};
+const HIGHLIGHT_COLORS={"highlight":"#f7d129","highlightOrange":"#ffad52","highlightGray":"#92979d","highlightMauve":"#c8a9ee"};
 const HIGHLIGHT_KINDS=Object.keys(HIGHLIGHT_COLORS);
 const FORMAT_KINDS=["bold","italic",...HIGHLIGHT_KINDS];
 const FORMAT_BUTTONS=[["formatBold","bold"],["formatItalic","italic"],["formatHighlight","highlight"],["formatOrange","highlightOrange"],["formatGray","highlightGray"],["formatMauve","highlightMauve"]];
