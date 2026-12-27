@@ -412,6 +412,11 @@ body:not(.lyrics-reading) #list{
   overscroll-behavior-y:none;-webkit-overflow-scrolling:touch;
   padding:0 6px;
 }
+
+/* The Viewer can expand a medley even while its parent title is highlighted. */
+.song.selected .medley{display:inline-grid!important;place-items:center}
+.viewer-medley-parts[hidden]{display:none!important}
+.viewer-medley-part .part-meta{font-size:calc(clamp(13px,3.2vw,17px) * var(--playlist-scale))}
 </style>
 </head>
 <body>
@@ -419,7 +424,7 @@ body:not(.lyrics-reading) #list{
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.70</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.71</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
 <button id="addSongToggle" hidden inert type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="timerToggle" type="button" aria-pressed="false" aria-label="Afficher les durées des titres" title="Afficher les durées des titres">⏱</button>
@@ -3009,13 +3014,63 @@ function stageButtons(){
     const b=$(id),active=activePlaylist===p;b.textContent=active&&p==="progress"?"2026":label;b.setAttribute("aria-pressed",String(active));b.title=active?"Revenir à la playlist principale":"Afficher la playlist "+label;b.setAttribute("aria-label",b.title);
   }
 }
+// Stage metadata only: do not copy any lyrics or formatting into the live message.
+function playlistMedleyParts(song,payload){
+  if(isWebMedley(song))return song.webMedleyParts.map((part,index)=>({
+    title:String(part.title||"Morceau "+(index+1)),bpm:normalizeTempo(part.record?.bpm),color:webPartColor(part,index)
+  }));
+  const state=songTextState(song,payload);
+  const data=remoteMedleyData(song,payload,state.localText??state.managerText);
+  return data.titles.map((title,index)=>{
+    const colorIndex=data.colorIndices?.[index];
+    return {title:String(title||"Morceau "+(index+1)),bpm:"",color:medleyColor(Number.isInteger(colorIndex)&&colorIndex>=0?colorIndex:index)};
+  });
+}
+function decodeStageMedleyParts(value){
+  if(!value||typeof value!=="object")return null;
+  const raw=Array.isArray(value)?value:Object.values(value);
+  return raw.slice(0,1000).filter(part=>part&&typeof part.title==="string"&&part.title.trim()).map((part,index)=>({
+    title:part.title,bpm:normalizeTempo(part.bpm),color:typeof part.color==="string"&&/^#[0-9a-f]{6}$/i.test(part.color)?part.color:medleyColor(index)
+  }));
+}
+function viewerMedleyParts(song,payload,source){
+  if(song.liveRow&&Array.isArray(song.medleyParts))return song.medleyParts;
+  if(!song.liveRow)return playlistMedleyParts(song,payload);
+  // Older stage snapshots have no parts; use the corresponding source medley if available.
+  const sourceSongs=Array.isArray(source?.songs)?source.songs:[];
+  const fallback=sourceSongs.find(item=>String(item?.id??"")===String(song.id))||song;
+  return playlistMedleyParts(applyRemoteMedleyEdit(fallback,payload),payload);
+}
+function viewerMedleyDisclosure(id,index,parts){
+  const key=activePlaylist+"|"+id,button=document.createElement("button"),sub=document.createElement("div");
+  button.type="button";button.className="medley";sub.className="sub viewer-medley-parts";sub.id="viewerMedleyParts-"+index;
+  button.setAttribute("aria-controls",sub.id);
+  function update(){
+    const open=expanded.has(key);
+    button.textContent=open?"−":"+";
+    button.setAttribute("aria-expanded",String(open));button.setAttribute("aria-label",open?"Replier le medley":"Déplier le medley");button.title=open?"Replier le medley":"Déplier le medley";
+    sub.hidden=!open;
+  }
+  button.onclick=()=>{expanded.has(key)?expanded.delete(key):expanded.add(key);update();};
+  parts.forEach((part,j)=>{
+    const row=document.createElement("div");row.className="subrow web-medley-part cinema-medley-part viewer-medley-part";
+    row.style.setProperty("--medley-part-color",part.color);row.style.setProperty("--medley-part-tint",medleyTint(part.color));
+    const number=document.createElement("span");number.textContent=(j+1)+".";
+    const title=document.createElement("span");title.className="part-title";title.textContent=String(part.title||"").toUpperCase();
+    const bpm=document.createElement("span");bpm.className="part-meta";bpm.textContent=part.bpm||"—";
+    bpm.title=part.bpm?"Tempo : "+part.bpm:"Tempo non renseigné";bpm.setAttribute("aria-label",bpm.title);
+    row.append(number,title,bpm);sub.append(row);
+  });
+  if(!parts.length){const empty=document.createElement("div");empty.className="subrow";empty.textContent="Aucun morceau renseigné.";sub.append(empty);}
+  update();return {button,sub};
+}
 function acceptStage(value,remote=false){
   if(!value||value.version!==1||!["main","progress","fred"].includes(value.playlist)||typeof value.songId!=="string"||typeof value.eventId!=="string")return;
   if(value.eventId===stageEventId)return;
   if(liveStage&&Number(value.updatedAt)<Number(liveStage.updatedAt))return;
   const raw=Array.isArray(value.rows)?value.rows:Object.values(value.rows||{});
   if(!raw.length||raw.length>1000)return;
-  const rows=raw.filter(r=>r&&typeof r.id==="string"&&typeof r.title==="string").map(r=>({id:r.id,title:r.title,bpm:normalizeTempo(r.bpm),disabled:r.disabled===true,mediaUrl:typeof r.mediaUrl==="string"?r.mediaUrl:"",durationSeconds:validDuration(r.durationSeconds)?r.durationSeconds:0,durationMissing:Math.max(0,Number(r.durationMissing)||0),medley:r.medley===true,hasNote:r.hasNote===true,liveRow:true}));
+  const rows=raw.filter(r=>r&&typeof r.id==="string"&&typeof r.title==="string").map(r=>({id:r.id,title:r.title,bpm:normalizeTempo(r.bpm),disabled:r.disabled===true,mediaUrl:typeof r.mediaUrl==="string"?r.mediaUrl:"",durationSeconds:validDuration(r.durationSeconds)?r.durationSeconds:0,durationMissing:Math.max(0,Number(r.durationMissing)||0),medley:r.medley===true,medleyParts:decodeStageMedleyParts(r.medleyParts),hasNote:r.hasNote===true,liveRow:true}));
   if(!rows.some(r=>r.id===value.songId))return;
   stageEventId=value.eventId;liveStage={...value,rows};stageRowsByPlaylist[value.playlist]={rows,name:value.playlistName||stagePlaylistName(value.playlist)};
   activePlaylist=value.playlist;stageButtons();lastSignature="";
@@ -3031,7 +3086,7 @@ function bindViewerStage(){
   stageRef=stageDb.ref("liveStage/"+backupCode());
   stageRef.on("value",s=>acceptStage(s.val(),true),()=>{});
 }
-function resetViewerStage(){liveStage=null;stageRowsByPlaylist={};stageEventId="";bindViewerStage();}
+function resetViewerStage(){liveStage=null;stageRowsByPlaylist={};stageEventId="";expanded.clear();bindViewerStage();}
 window.addEventListener("storage",e=>{if(e.key===stageKey()&&e.newValue){try{acceptStage(JSON.parse(e.newValue));}catch(_){}}});
 
 function render(payload,cached=false){
@@ -3046,7 +3101,12 @@ function render(payload,cached=false){
   const name=snapshot?.name||source?.playlist_name||stagePlaylistName(activePlaylist);
   const selected=stageActiveId();
   selections[activePlaylist]={id:selected,open:false};
-  const signature=JSON.stringify([activePlaylist,name,selected,songs]);
+  const medleyPartsById=new Map();
+  songs.forEach((song,i)=>{
+    const medley=song.liveRow?song.medley:(isWebMedley(song)||isRemoteMedley(song,payload));
+    if(medley)medleyPartsById.set(String(song.id||("song-"+i)),viewerMedleyParts(song,payload,source));
+  });
+  const signature=JSON.stringify([activePlaylist,name,selected,songs,[...medleyPartsById]]);
   if(signature===lastSignature){updatePlaylistTotal();refreshListeningNoteMarks();return;}
   lastSignature=signature;
   $("list").classList.remove("lyrics-focused");document.body.classList.remove("lyrics-reading");
@@ -3066,8 +3126,12 @@ function render(payload,cached=false){
     if(!medley){const bpm=document.createElement("span");bpm.className="tempo";const tempo=s.liveRow?s.bpm:(readLocalSongRecord(keyForSong(s))?.bpm??managerStage(s,payload).bpm);bpm.textContent=tempo||"—";meta.append(bpm);}
     const listeningNoteButton=document.createElement("button");listeningNoteButton.type="button";listeningNoteButton.className="notes-song";listeningNoteButton.innerHTML='<span class="bulb-icon" aria-hidden="true">💡</span>';listeningNoteButton.title="Notes d’écoute — "+String(s.title||"Morceau");listeningNoteButton.setAttribute("aria-label",listeningNoteButton.title);listeningNoteButton.hidden=!hasListeningNotes(s);listeningNoteButton.onclick=()=>openListeningNotes(s);
     meta.append(listeningNoteButton);
-    info.append(title,meta,durationNode);row.append(num,play,info);
+    info.append(title,meta,durationNode);row.append(num,play);
+    const disclosure=medley?viewerMedleyDisclosure(id,i,medleyPartsById.get(id)||[]):null;
+    if(disclosure)row.append(disclosure.button);
+    row.append(info);
     const entry={id,song:s,payload,row,info,medley,listeningNoteButton,playButton:play,durationNode};renderedSongEntries.set(id,entry);refreshPlayButton(entry);frag.append(row);
+    if(disclosure)frag.append(disclosure.sub);
   });
   if(!songs.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Aucun titre dans cette playlist.";frag.append(empty);}
   $("list").replaceChildren(frag);updateZoomControls();updateFooterClearance();updatePlaylistTotal();

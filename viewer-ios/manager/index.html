@@ -442,7 +442,7 @@ body:not(.lyrics-reading) #list{
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.70</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.71</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
 <button id="addSongToggle" type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="playlistMenuToggle" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">☰</button>
@@ -1947,13 +1947,25 @@ function stageKey(code=backupCode()){return "ts_stage_live:"+encodeURIComponent(
 function stagePlaylistName(p){return p==="progress"?"EN COURS":p==="fred"?"WITH FRED":"TS 2026"}
 
 let stageDb=null,stageUid="",stagePending=null,stageConnected=false,stagePublishError="";
+// Stage metadata only: do not copy any lyrics or formatting into the live message.
+function playlistMedleyParts(song,payload){
+  if(isWebMedley(song))return song.webMedleyParts.map((part,index)=>({
+    title:String(part.title||"Morceau "+(index+1)),bpm:normalizeTempo(part.record?.bpm),color:webPartColor(part,index)
+  }));
+  const state=songTextState(song,payload);
+  const data=remoteMedleyData(song,payload,state.localText??state.managerText);
+  return data.titles.map((title,index)=>{
+    const colorIndex=data.colorIndices?.[index];
+    return {title:String(title||"Morceau "+(index+1)),bpm:"",color:medleyColor(Number.isInteger(colorIndex)&&colorIndex>=0?colorIndex:index)};
+  });
+}
 function stageRows(){
   return [...renderedSongEntries.values()].map(entry=>{
     const song=entry.song,payload=currentPayload||entry.payload;
     const record=readLocalSongRecord(keyForSong(song));
     const medley=Boolean(entry.medley),duration=medley&&isWebMedley(song)?webMedleyDuration(song):null;
     const seconds=duration?duration.total:effectiveDuration(song,payload);
-    return {id:String(entry.id),title:String(song.title||""),bpm:medley?"":normalizeTempo(record?.bpm??managerStage(song,payload).bpm),disabled:Boolean(song.disabled),mediaUrl:effectiveMediaUrl(song)||"",durationSeconds:validDuration(seconds)?seconds:0,durationMissing:duration?duration.missing:(validDuration(seconds)?0:1),medley,hasNote:hasListeningNotes(song)};
+    return {id:String(entry.id),title:String(song.title||""),bpm:medley?"":normalizeTempo(record?.bpm??managerStage(song,payload).bpm),disabled:Boolean(song.disabled),mediaUrl:effectiveMediaUrl(song)||"",durationSeconds:validDuration(seconds)?seconds:0,durationMissing:duration?duration.missing:(validDuration(seconds)?0:1),medley,hasNote:hasListeningNotes(song),...(medley?{medleyParts:playlistMedleyParts(song,payload)}:{})};
   });
 }
 function stageStatus(message){
@@ -2916,6 +2928,7 @@ function saveMedleyBuilder(){
   medleyBuilder=null;$("medleyBuilderDialog").close();
   lastSignature="";render(currentPayload||{available:false},currentCached);
   if(isNew)selectSong(id,true);
+  else if(selectedState().id&&renderedSongEntries.has(selectedState().id))publishStageSelection(selectedState().id);
 }
 
 function openSongEditor(song,payload,create=null){
@@ -3134,7 +3147,7 @@ function openDeletedHistory(){
   if(!$("deletedHistoryDialog").open)$("deletedHistoryDialog").showModal();
 }
 
-// Manager V1.70 — playlist catalog, safe complete backups, and Web MIDI.
+// Manager V1.71 — playlist catalog, safe complete backups, and Web MIDI.
 // These keys never overwrite legacy lyric, formatting or note records during migration.
 const MANAGER_CATALOG_VERSION=1;
 const MANAGER_LIST_KEYS=["main","progress","fred"];
