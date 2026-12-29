@@ -454,7 +454,7 @@ body:not(.lyrics-reading) #list{
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.76</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.77</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
 <button id="addSongToggle" type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="playlistMenuToggle" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">☰</button>
@@ -477,7 +477,7 @@ body:not(.lyrics-reading) #list{
 <dialog id="managerNameDialog" class="manager-dialog" aria-labelledby="managerNameHeading"><header><h2 id="managerNameHeading">Playlist</h2><button id="managerNameCancel" class="btn dark" type="button" aria-label="Annuler">✕</button></header><form id="managerNameForm"><label for="managerPlaylistName">Nom</label><input id="managerPlaylistName" required maxlength="120" type="text" autocomplete="off"><div class="manager-actions"><button class="btn yellow" type="submit">Enregistrer</button></div></form></dialog>
 <dialog id="managerPositionDialog" class="manager-dialog" aria-labelledby="managerPositionTitle"><header><h2 id="managerPositionTitle"></h2><button id="managerPositionCancel" class="btn dark" type="button" aria-label="Annuler">✕</button></header><form id="managerPositionForm"><label for="managerPositionInput">Numéro dans la playlist / preset VC Touch &amp; AX8</label><input id="managerPositionInput" type="number" inputmode="numeric" min="1" step="1" required><p id="managerPositionHelp" class="manager-status"></p><label><input id="managerAlesisPC" type="checkbox">Envoyer un PC à l’Alesis pour ce morceau</label><label for="managerAlesisPreset">PC Alesis (optionnel, vide = numéro de titre)</label><input id="managerAlesisPreset" type="number" inputmode="numeric" min="0" max="127" step="1"><p id="managerPositionError" class="manager-status error" role="alert"></p><div class="manager-actions"><button class="btn yellow" type="submit">Enregistrer</button></div></form></dialog>
 <dialog id="managerRestoreDialog" class="manager-dialog" aria-labelledby="managerRestoreHeading"><header><h2 id="managerRestoreHeading">Restaurer</h2><button id="managerRestoreClose" type="button" class="btn dark" aria-label="Fermer">✕</button></header><label><input id="managerRestoreReplace" type="checkbox">Remplacer aussi les paroles et formatages actuels</label><p class="manager-status">Une copie de sécurité est créée avant toute restauration. Sans cette option, les textes et formats actuels différents sont conservés.</p><div class="manager-actions"><button id="managerRestoreLatest" class="btn yellow" type="button" disabled>Dernier SAVE TOUT</button><button id="managerRestoreAuto" class="btn dark" type="button" disabled>Sauvegarde auto</button><button id="managerRestoreFileBtn" class="btn dark" type="button">Fichier JSON</button><input id="managerRestoreFile" type="file" accept=".json,application/json" hidden style="display:none"><button id="managerRestoreBefore" class="btn dark" type="button" disabled>↶ Avant la restauration</button></div><p id="managerRestoreStatus" class="manager-status error" role="status"></p></dialog>
-<dialog id="managerMidiDialog" class="manager-dialog" aria-labelledby="managerMidiHeading"><header><h2 id="managerMidiHeading">MIDI</h2><button id="managerMidiClose" class="btn dark" aria-label="Fermer" type="button">✕</button></header><div class="manager-actions"><button id="managerMidiConnect" type="button" class="btn yellow">Connecter MIDI</button></div><label><input id="managerMidiEnabled" type="checkbox">Activer les messages MIDI</label><label><input id="managerMidiClockEnabled" type="checkbox" checked>Horloge Alesis : BPM du titre sélectionné</label><p class="manager-status">Le PC Alesis est envoyé seulement pour les titres cochés (appuie sur leur numéro).</p>
+<dialog id="managerMidiDialog" class="manager-dialog" aria-labelledby="managerMidiHeading"><header><h2 id="managerMidiHeading">MIDI</h2><button id="managerMidiClose" class="btn dark" aria-label="Fermer" type="button">✕</button></header><div class="manager-actions"><button id="managerMidiConnect" type="button" class="btn yellow">Connecter MIDI</button></div><label><input id="managerMidiEnabled" type="checkbox">Activer les messages MIDI</label><label><input id="managerMidiClockEnabled" type="checkbox" checked>Horloge Alesis : suivre le BPM du titre actif</label><p class="manager-status">Touche le BPM du titre pour changer le tempo en direct. L’horloge va vers la sortie Alesis choisie, même sans changement de kit. Le PC (canal 1) reste réservé aux titres cochés.</p>
 <div class="manager-midi-device"><strong>VC Touch · CH 7</strong><label>Sortie<select id="midiOut_vc"><option value="auto">Auto (1 sortie)</option><option value="off">Aucune</option></select></label><label>Preset 01<select id="midiOffset_vc"><option value="0">PC 01</option><option value="1">PC 00</option></select></label></div>
 <div class="manager-midi-device"><strong>AX8 · CH 8</strong><label>Sortie<select id="midiOut_ax"><option value="auto">Auto (1 sortie)</option><option value="off">Aucune</option></select></label><label>Preset 01<select id="midiOffset_ax"><option value="0">PC 01</option><option value="1">PC 00</option></select></label></div>
 <div class="manager-midi-device"><strong>Alesis Strike MultiPad · CH 1</strong><label>Sortie<select id="midiOut_alesis"><option value="auto">Auto (1 sortie)</option><option value="off">Aucune</option></select></label><label>Preset 01<select id="midiOffset_alesis"><option value="0">PC 01</option><option value="1">PC 00</option></select></label></div>
@@ -2076,7 +2076,9 @@ function selectSong(id,fromNext=false){
   if(prior)prior.remove();
   state.open=fromNext||state.id!==id||!state.open;
   state.id=id;
-  medleyClockBpm=entry.medley?Number(entry.song.webMedleyParts?.[0]?.record?.bpm)||null:null;
+  medleyClockPart=0;
+  // Retire les anciens ticks avant les Program Change éventuels sur la même sortie.
+  updateMidiClockForSelection();
   // MIDI is an independent local action, never conditional on the cloud write.
   try{sendMidiPreset(entry);}catch(_){midiStatusText="MIDI : vérifie les sorties.";refreshMidiControls();}
   try{publishStageSelection(id);}catch(_){stageStatus("Synchro des Viewers en attente.");}
@@ -3359,7 +3361,7 @@ function activateManagerPlaylist(key,closeMenu=true){
   if(editingLyrics)return;
   activePlaylist=key;selectedState();expanded.clear();lastSignature="";
   managerFooterButtons();
-  medleyClockBpm=null;
+  medleyClockPart=0;
   if(closeMenu&&$("managerPlaylistsDialog").open)$("managerPlaylistsDialog").close();
   stageLiveEnabled=true;
   render(currentPayload||{available:false},currentCached);scrollPlaylistTo(0);saveManagerView();scheduleStageRefresh();
@@ -3658,45 +3660,49 @@ async function resumeAndroidSource(){
 // MIDI: identical preset number on three channels, with independent 0/1 conventions.
 const MIDI_DEVICES=[{key:"vc",label:"VC Touch",channel:7},{key:"ax",label:"AX8",channel:8},{key:"alesis",label:"Alesis",channel:1}];
 let midiAccess=null,midiStatusText="",midiLastSent="",midiClock=null,midiClockStatus="";
-let medleyClockBpm=null;
+let medleyClockPart=0;
 function stopMidiClock(message="Horloge arrêtée"){
   if(midiClock){clearTimeout(midiClock.timer);try{midiClock.port.clear();}catch(_){}midiClock=null;}
   midiClockStatus=message;
   const display=$("managerMidiClockStatus");if(display)display.textContent=message;
 }
 function startMidiClock(port,bpm){
-  if(midiClock&&midiClock.port.id===port.id&&midiClock.bpm===bpm)return;
+  if(midiClock&&midiClock.port===port&&midiClock.bpm===bpm)return;
   stopMidiClock();
   const clock={port,bpm,interval:60000/(bpm*24),next:performance.now()+12,timer:0};
   midiClock=clock;
   function tick(){
     if(midiClock!==clock)return;
-    const now=performance.now(),horizon=now+95;
-    if(clock.next<now)clock.next=now+4;
+    const now=performance.now(),horizon=now+112;
+    if(clock.next<now)clock.next=now+4; // Ne pas envoyer de rafale après un retard du navigateur.
     try{while(clock.next<horizon){clock.port.send([0xf8],clock.next);clock.next+=clock.interval;}}
     catch(_){stopMidiClock("Horloge MIDI interrompue : sortie déconnectée");return;}
     clock.timer=setTimeout(tick,22);
   }
-  midiClockStatus="Horloge Alesis : "+bpm+"";
+  midiClockStatus="Horloge Alesis : "+bpm+" BPM · "+(port.name||"sortie MIDI");
   if($("managerMidiClockStatus"))$("managerMidiClockStatus").textContent=midiClockStatus;
   tick();
 }
 function updateMidiClockForSelection(){
   const settings=midiSettings(),entry=renderedSongEntries.get(selectedState().id);
-  if(!settings.enabled||settings.clock===false||!midiAccess||document.hidden){stopMidiClock("Horloge Alesis inactive");return;}
+  if(!settings.enabled||settings.clock===false||!midiAccess){stopMidiClock("Horloge Alesis inactive");return;}
+  if(document.hidden){stopMidiClock("Horloge Alesis en pause : garde le Manager au premier plan");return;}
   if(!entry){stopMidiClock("Sélectionne un morceau");return;}
   const route=settings.devices?.alesis||{output:"auto"};
   const port=midiPort(route.output||"auto",midiOutputs());
   if(!port){stopMidiClock("Sélectionne la sortie Alesis");return;}
-  const tempo=entry.medley?medleyClockBpm:Number(readLocalSongRecord(keyForSong(entry.song))?.bpm??managerStage(entry.song,currentPayload||entry.payload).bpm);
+  const songTempo=normalizeTempo(songTextState(entry.song,currentPayload||entry.payload).stage.bpm);
+  const part=entry.medley?entry.song.webMedleyParts?.[medleyClockPart]:null;
+  const partTempo=part?normalizeTempo(part.record?.bpm??part.bpm):"";
+  const tempo=Number(partTempo||songTempo);
   if(!Number.isFinite(tempo)||tempo<1||tempo>999){stopMidiClock("Tempo non renseigné pour ce morceau");return;}
   startMidiClock(port,tempo);
 }
 function setMedleyClockPart(index){
   const entry=renderedSongEntries.get(selectedState().id);
   if(!entry?.medley)return;
-  const part=entry.song.webMedleyParts?.[index];
-  medleyClockBpm=part?Number(part.record?.bpm||part.bpm)||null:null;
+  if(!Number.isInteger(index)||index<0)return;
+  medleyClockPart=index;
   updateMidiClockForSelection();
 }
 function midiSettingsKey(){return "ts_manager_midi:"+encodeURIComponent(backupCode());}
@@ -3752,7 +3758,7 @@ function sendMidiPreset(entry){
   for(const message of messages)try{message.port.send(message.bytes);sent.push("Ch"+message.device.channel+" PC "+String(message.pc).padStart(2,"0"));}catch(_){}
   midiLastSent="Preset "+String(entry.position).padStart(2,"0")+" : "+(sent.length?sent.join(" · "):"aucun message envoyé");
   midiStatusText=sent.length===expected?sent.length+" PC envoyé(s)":sent.length+" PC envoyé(s) sur "+expected+" — vérifie les sorties et la plage 0–127";
-  refreshMidiControls();updateMidiClockForSelection();
+  refreshMidiControls();
 }
 function openManagerMidi(){$("managerMidiDialog").showModal();refreshMidiControls();}
 
@@ -3915,7 +3921,7 @@ async function sync(){
 function switchPlaylist(target){
   const next=activePlaylist===target?"main":target;
   if(catalogPlaylist(next)?.archived)return;
-  medleyClockBpm=null;activateManagerPlaylist(next);sync();
+  medleyClockPart=0;activateManagerPlaylist(next);sync();
 }
 const LOCAL_BACKUP_FORMAT="TS-Playlist-Live-local";
 function backupCode(){return cleanCode(localStorage.getItem(KEY_CODE)||BOOTSTRAP_CODE);}
