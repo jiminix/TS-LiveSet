@@ -464,12 +464,12 @@ body:not(.lyrics-reading) #list{
 @media (min-width: 520px) {
   [data-manager-tablet] #banner {font-size:13px;padding:4px 8px}
   [data-manager-tablet] body:not(.lyrics-reading) #list {padding-inline:clamp(10px,2.1vw,36px);padding-bottom:54px}
-  [data-manager-tablet] .song {min-height:56px;gap:10px;padding-block:5px}
-  [data-manager-tablet] .song button.num {min-width:44px;min-height:44px;font-size:16px}
-  [data-manager-tablet] .song .play-song,[data-manager-tablet] .song .medley {width:44px;height:44px;flex-basis:44px}
-  [data-manager-tablet] .song-info {gap:8px;min-height:44px}
+  [data-manager-tablet] .song {min-height:38px;gap:10px;padding-block:1px}
+  [data-manager-tablet] .song button.num {min-width:44px;min-height:32px;font-size:16px}
+  [data-manager-tablet] .song .play-song,[data-manager-tablet] .song .medley {width:44px;height:32px;flex-basis:44px}
+  [data-manager-tablet] .song-info {gap:8px;min-height:32px}
   [data-manager-tablet] .song-meta {gap:6px}
-  [data-manager-tablet] .song .guitar-icon-bg {font-size:calc(34px * var(--playlist-scale));width:1.26em;height:1.23em}
+  [data-manager-tablet] .song .guitar-icon-bg {font-size:calc(34px * var(--playlist-scale));width:1.26em;height:1em}
   [data-manager-tablet] .song.selected .guitar-icon-bg {font-size:calc(38px * var(--playlist-scale))}
   [data-manager-tablet] #viewerFooter {grid-template-columns:minmax(142px,1fr) minmax(195px,2fr) minmax(80px,1fr);gap:10px;padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
   [data-manager-tablet] .footer-playlist {max-width:225px}
@@ -486,7 +486,7 @@ body:not(.lyrics-reading) #list{
   [data-manager-tablet] body.lyrics-reading .song.selected #tabletReadingZoom {
     display:flex;flex:none;justify-content:flex-end;align-items:center;gap:4px;padding:0;margin-inline-start:auto
   }
-  [data-manager-tablet] #tabletReadingZoom .btn {min-width:44px;height:44px;padding:0 10px;font-size:26px;line-height:1}
+  [data-manager-tablet] #tabletReadingZoom .btn {min-width:44px;height:32px;min-height:32px;padding:0 10px;font-size:26px;line-height:1}
   [data-manager-tablet] #tabletReadingZoom .btn:disabled {opacity:.45}
   [data-manager-tablet] body.lyrics-reading #playlistZoomMinus,[data-manager-tablet] body.lyrics-reading #playlistZoomPlus {display:none!important}
   [data-manager-tablet] body.lyrics-reading #inlineLyricsText:not(.medley-lyrics):not(.is-empty) {
