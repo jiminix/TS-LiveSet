@@ -482,14 +482,13 @@ body:not(.lyrics-reading) #list{
   [data-manager-tablet] #medleyNavigator {right:calc(58px + env(safe-area-inset-right))}
   [data-manager-tablet] .version-role-badge {bottom:calc(var(--floating-bottom) + 48px)}
   /* Un texte, deux colonnes dans l'ordre de lecture. Les medleys conservent leurs repères et leur navigation. */
-  [data-manager-tablet] body.lyrics-reading #tabletReadingZoom {
-    position:sticky;top:env(safe-area-inset-top,0px);z-index:16;display:flex;justify-content:flex-end;align-items:center;
-    gap:6px;padding:2px max(8px,env(safe-area-inset-right));background:var(--bg);height:48px
+  [data-manager-tablet] body.lyrics-reading .song.selected {position:sticky;top:env(safe-area-inset-top,0px);z-index:16}
+  [data-manager-tablet] body.lyrics-reading .song.selected #tabletReadingZoom {
+    display:flex;flex:none;justify-content:flex-end;align-items:center;gap:4px;padding:0;margin-inline-start:auto
   }
   [data-manager-tablet] #tabletReadingZoom .btn {min-width:44px;height:44px;padding:0 10px;font-size:26px;line-height:1}
   [data-manager-tablet] #tabletReadingZoom .btn:disabled {opacity:.45}
   [data-manager-tablet] body.lyrics-reading #playlistZoomMinus,[data-manager-tablet] body.lyrics-reading #playlistZoomPlus {display:none!important}
-  [data-manager-tablet] body.lyrics-reading .song {scroll-margin-top:calc(48px + env(safe-area-inset-top))}
   [data-manager-tablet] body.lyrics-reading #inlineLyricsText:not(.medley-lyrics):not(.is-empty) {
     column-count:2;column-gap:28px;column-rule:1px solid #59636b;column-fill:balance;
   }
@@ -833,6 +832,8 @@ function openPlayer(song){
 }
 
 const $=id=>document.getElementById(id);
+const tabletReadingZoomElement=$("tabletReadingZoom");
+const tabletReadingMinusButton=$("tabletReadingMinus"),tabletReadingPlusButton=$("tabletReadingPlus");
 $("playerToggle").onclick=()=>{if(!playerReady)return;try{ytPlayer.getPlayerState()===1?ytPlayer.pauseVideo():ytPlayer.playVideo();updatePlayerProgress()}catch(e){}};
 $("playerBack").onclick=()=>skipPlayer(-10);
 $("playerForward").onclick=()=>skipPlayer(10);
@@ -1128,8 +1129,8 @@ function updateZoomControls(){
   plus.disabled=reading?readingFontSize>=MAX_LYRICS_FONT_SIZE:playlistZoom>=2;
   minus.setAttribute("aria-label",reading?"Réduire les paroles":"Réduire le zoom de la playlist");
   plus.setAttribute("aria-label",reading?"Agrandir les paroles":"Agrandir le zoom de la playlist");
-  $("tabletReadingMinus").disabled=readingFontSize<=MIN_LYRICS_FONT_SIZE;
-  $("tabletReadingPlus").disabled=readingFontSize>=MAX_LYRICS_FONT_SIZE;
+  tabletReadingMinusButton.disabled=readingFontSize<=MIN_LYRICS_FONT_SIZE;
+  tabletReadingPlusButton.disabled=readingFontSize>=MAX_LYRICS_FONT_SIZE;
 }
 function applyPlaylistZoom(){
   const scale=String(playlistScale());
@@ -1957,7 +1958,9 @@ function scheduleMedleyNavigator(){
   if(!medleyNavFrame)medleyNavFrame=requestAnimationFrame(()=>{medleyNavFrame=0;syncMedleyNavigator();});
 }
 function medleyHeaderBottom(){
-  return (parseFloat(getComputedStyle(document.body).paddingTop)||0)+8+($("tabletReadingZoom")?.offsetHeight||0);
+  const row=tabletReadingZoomElement.closest(".song");
+  const stickyHeight=tabletReadingZoomElement.offsetHeight&&row?row.offsetHeight:0;
+  return (parseFloat(getComputedStyle(document.body).paddingTop)||0)+8+stickyHeight;
 }
 function medleyAnchorTop(text,anchor){
   return text.getBoundingClientRect().top+text.clientTop+anchor.top-text.scrollTop;
@@ -2017,6 +2020,8 @@ function applyLyricsFocus(){
   const following=locked&&entry.nextId?renderedSongEntries.get(entry.nextId):null;
   list.classList.toggle("lyrics-focused",locked);
   document.body.classList.toggle("lyrics-reading",locked);
+  if(locked){if(tabletReadingZoomElement.parentElement!==entry.row)entry.row.append(tabletReadingZoomElement);}
+  else if(tabletReadingZoomElement.nextElementSibling!==list)list.before(tabletReadingZoomElement);
   updateZoomControls();
   updateFooterClearance();
   for(const child of list.children){
@@ -4235,8 +4240,8 @@ $("lyricsSmaller").onclick=()=>updateLyricsSize(-2);
 $("lyricsLarger").onclick=()=>updateLyricsSize(2);
 $("playlistZoomMinus").onclick=()=>changeContextZoom(-1);
 $("playlistZoomPlus").onclick=()=>changeContextZoom(1);
-$("tabletReadingMinus").onclick=()=>changeContextZoom(-1);
-$("tabletReadingPlus").onclick=()=>changeContextZoom(1);
+tabletReadingMinusButton.onclick=()=>changeContextZoom(-1);
+tabletReadingPlusButton.onclick=()=>changeContextZoom(1);
 applyPlaylistZoom();
 initializeFooterToggle();
 window.addEventListener("resize",updateFooterClearance);
