@@ -12,6 +12,18 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <title>TS Live Manager</title>
+<script>
+/* Named entry to the same Manager: keep its origin, backups and sync keys. */
+(function () {
+  function applyTabletLayout() {
+    var root = document.documentElement;
+    if (location.hash === "#tablette") root.setAttribute("data-manager-tablet", "");
+    else root.removeAttribute("data-manager-tablet");
+  }
+  applyTabletLayout();
+  window.addEventListener("hashchange", applyTabletLayout);
+})();
+</script>
 <style>
 :root{--bg:#10151a;--panel:#202830;--panel2:#181e23;--text:#fff;--muted:#aeb6bd;--red:#c62828;--line:#303941;--disabled:.5;--playlist-scale:1;--playlist-title-scale:1;--footer-height:49px;--floating-bottom:calc(max(var(--footer-height),env(safe-area-inset-bottom)) + 6px);--top-height:0px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -446,6 +458,29 @@ body:not(.lyrics-reading) #list{
   flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;
   overscroll-behavior-y:none;-webkit-overflow-scrolling:touch;
   padding:0 6px;
+}
+/* Opt-in touch layout; standard Manager and Viewer are unaffected. */
+@media (min-width: 520px) {
+  [data-manager-tablet] #banner {font-size:13px;padding:4px 8px}
+  [data-manager-tablet] body:not(.lyrics-reading) #list {padding-inline:clamp(10px,2.1vw,36px);padding-bottom:54px}
+  [data-manager-tablet] .song {min-height:56px;gap:10px;padding-block:5px}
+  [data-manager-tablet] .song button.num {min-width:44px;min-height:44px;font-size:16px}
+  [data-manager-tablet] .song .play-song,[data-manager-tablet] .song .medley {width:44px;height:44px;flex-basis:44px}
+  [data-manager-tablet] .song-info {gap:8px;min-height:44px}
+  [data-manager-tablet] .song-meta {gap:6px}
+  [data-manager-tablet] #viewerFooter {grid-template-columns:minmax(142px,1fr) minmax(195px,2fr) minmax(80px,1fr);gap:10px;padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+  [data-manager-tablet] .footer-playlist {max-width:225px}
+  [data-manager-tablet] #playlistName {font-size:14px}
+  [data-manager-tablet] .footer-playlist .count {font-size:12px}
+  [data-manager-tablet] .footer-actions {max-width:480px;gap:7px}
+  [data-manager-tablet] .footer-actions .btn,[data-manager-tablet] .footer-zoom .btn {height:44px;min-height:44px;font-size:16px}
+  [data-manager-tablet] #addSongToggle,[data-manager-tablet] #playlistMenuToggle,[data-manager-tablet] #timerToggle,[data-manager-tablet] #footerToggle {width:44px;height:44px;min-height:44px}
+  [data-manager-tablet] #timerToggle[aria-pressed=true] {width:max-content}
+  [data-manager-tablet] #medleyNavigator {right:calc(58px + env(safe-area-inset-right))}
+  [data-manager-tablet] .version-role-badge {bottom:calc(var(--floating-bottom) + 48px)}
+  [data-manager-tablet] .manager-dialog {width:min(94vw,740px)}
+  [data-manager-tablet] .manager-dialog .btn {min-height:44px}
+  [data-manager-tablet] .manager-dialog select,[data-manager-tablet] .manager-dialog input:not([type=checkbox]) {min-height:44px}
 }
 </style>
 </head>
