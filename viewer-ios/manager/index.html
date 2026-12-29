@@ -480,6 +480,10 @@ body:not(.lyrics-reading) #list{
   [data-manager-tablet] #timerToggle[aria-pressed=true] {width:max-content}
   [data-manager-tablet] #medleyNavigator {right:calc(58px + env(safe-area-inset-right))}
   [data-manager-tablet] .version-role-badge {bottom:calc(var(--floating-bottom) + 48px)}
+  /* Un texte, deux colonnes dans l'ordre de lecture. Les medleys conservent leurs repères et leur navigation. */
+  [data-manager-tablet] body.lyrics-reading #inlineLyricsText:not(.medley-lyrics):not(.is-empty) {
+    column-count:2;column-gap:28px;column-rule:1px solid #59636b;column-fill:balance;
+  }
   [data-manager-tablet] .manager-dialog {width:min(94vw,740px)}
   [data-manager-tablet] .manager-dialog .btn {min-height:44px}
   [data-manager-tablet] .manager-dialog select,[data-manager-tablet] .manager-dialog input:not([type=checkbox]) {min-height:44px}
@@ -1677,7 +1681,17 @@ function updateHighlightFill(target){
         bottom:rect.bottom-bounds.top-target.clientTop+target.scrollTop,highlighted,start:startOfHighlight,end:endOfHighlight,kind});
     }
   }
-  const tails=highlightBackgroundRects(runs,rightEdge,parseFloat(style.lineHeight)||0,parseFloat(style.paddingTop)||0,target.scrollHeight-(parseFloat(style.paddingBottom)||0));
+  // Balance independently: lines at the same height in different columns are not the same line.
+  const columns=Number(style.columnCount),gap=parseFloat(style.columnGap)||0,paddingLeft=parseFloat(style.paddingLeft)||0;
+  const topLimit=parseFloat(style.paddingTop)||0,bottomLimit=target.scrollHeight-(parseFloat(style.paddingBottom)||0);
+  const lineHeight=parseFloat(style.lineHeight)||0;
+  let tails;
+  if(columns===2){
+    const columnWidth=(rightEdge-paddingLeft-gap)/2,firstRight=paddingLeft+columnWidth,split=firstRight+gap/2;
+    const leftRuns=runs.filter(run=>run.left<split),rightRuns=runs.filter(run=>run.left>=split);
+    tails=highlightBackgroundRects(leftRuns,firstRight,lineHeight,topLimit,bottomLimit)
+      .concat(highlightBackgroundRects(rightRuns,rightEdge,lineHeight,topLimit,bottomLimit));
+  }else tails=highlightBackgroundRects(runs,rightEdge,lineHeight,topLimit,bottomLimit);
   target._highlightBands=tails;
   // A decorative layer has no text nodes, so selection offsets, copy/paste,
   // Undo and the stored formatting ranges are unchanged.
@@ -4200,6 +4214,7 @@ window.visualViewport?.addEventListener("resize",updateEditorViewport,{passive:t
 window.visualViewport?.addEventListener("scroll",updateEditorViewport,{passive:true});
 window.addEventListener("resize",scheduleFloatingPosition,{passive:true});
 window.addEventListener("resize",refreshHighlightFills,{passive:true});
+window.addEventListener("hashchange",refreshHighlightFills);
 window.visualViewport?.addEventListener("resize",scheduleFloatingPosition,{passive:true});
 window.visualViewport?.addEventListener("resize",refreshHighlightFills,{passive:true});
 window.visualViewport?.addEventListener("scroll",scheduleFloatingPosition,{passive:true});
