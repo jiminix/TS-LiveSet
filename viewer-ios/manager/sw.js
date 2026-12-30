@@ -1,5 +1,5 @@
-const CACHE="ts-playlist-manager-web-v016";
-const ASSETS=["./","./index.html","./firebase-config.js","./manifest.webmanifest","./icon.svg","./tequila-viewer.svg","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png"];
+const CACHE="ts-playlist-manager-web-v017";
+const ASSETS=["./","./index.html","./firebase-config.js","./manifest.webmanifest","./manifest-tablet.webmanifest","./icon.svg","./tequila-viewer.svg","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png"];
 const SCOPE=new URL(self.registration.scope);
 const SHELL=new URL("./",SCOPE).href;
 const INDEX=new URL("./index.html",SCOPE).href;
@@ -10,7 +10,7 @@ self.addEventListener("activate",e=>e.waitUntil(caches.keys()
     .map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 async function cachedShell(request){
   const c=await caches.open(CACHE);
-  return await c.match(request)||await c.match(SHELL)||await c.match(INDEX)||new Response("Manager indisponible hors connexion.",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}});
+  return await c.match(SHELL)||await c.match(request)||await c.match(INDEX)||new Response("Manager indisponible hors connexion.",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}});
 }
 async function freshShell(request){
   try{
