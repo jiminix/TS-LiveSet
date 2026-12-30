@@ -443,7 +443,8 @@ body.lyrics-reading.medley-nav-visible .list.lyrics-focused{padding-bottom:calc(
 #playlistName{border:0;background:transparent;color:inherit;padding:0;cursor:pointer;font:inherit;font-weight:800;font-size:10px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 #playlistName::before{content:"☰ ";color:#f7d129}
 button.num{border:0;background:transparent;color:inherit;padding:0;font-family:inherit;cursor:pointer;min-height:32px}
-button.num:focus-visible,#playlistName:focus-visible{outline:2px solid #f7d129;outline-offset:1px}
+button.num .vc-pc187{display:block;font-size:calc(8px * var(--playlist-scale,1));line-height:1.15;opacity:.8;font-weight:600;white-space:nowrap}
+ button.num:focus-visible,#playlistName:focus-visible{outline:2px solid #f7d129;outline-offset:1px}
 .song.selected button.num{color:#111}
 .manager-dialog{width:min(96vw,640px);max-width:96vw;max-height:90dvh;padding:12px;border:1px solid #4b525b;border-radius:12px;background:#14191e;color:#f5f5f5;overflow:auto;box-sizing:border-box}
 .manager-dialog::backdrop{background:#000b}
@@ -514,7 +515,7 @@ body:not(.lyrics-reading) #list{
   [data-manager-tablet] #timerToggle[aria-pressed=true] {width:max-content}
   [data-manager-tablet] #medleyNavigator {right:calc(58px + env(safe-area-inset-right))}
   [data-manager-tablet] .version-role-badge {bottom:calc(var(--floating-bottom) + 48px)}
-  [data-manager-tablet] .version-role-badge::after {content:" TABLETTE · 1.86"}
+  [data-manager-tablet] .version-role-badge::after {content:" TABLETTE · 1.87"}
   [data-manager-tablet] body.lyrics-reading>.version-role-badge {display:none}
   [data-manager-tablet] #tabletReadingZoom .tablet-reading-manager {flex:none;white-space:nowrap;line-height:1.2;font-size:10px;font-weight:900;padding:3px 4px;border-radius:6px;color:#f7d129;background:#161c21}
   /* Un texte, deux colonnes dans l'ordre de lecture. Les medleys conservent leurs repères et leur navigation. */
@@ -563,9 +564,9 @@ body:not(.lyrics-reading) #list{
 <span class="version-role-badge" aria-label="Version manager">MANAGER</span>
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
-<nav id="tabletReadingZoom" aria-label="Zoom des paroles"><span class="tablet-reading-manager" title="TS Live Manager Tablette V1.86">MANAGER · 1.86</span><button id="tabletReadingMinus" class="btn dark" type="button" aria-label="Réduire les paroles">−</button><button id="tabletReadingPlus" class="btn" type="button" aria-label="Agrandir les paroles">+</button></nav>
+<nav id="tabletReadingZoom" aria-label="Zoom des paroles"><span class="tablet-reading-manager" title="TS Live Manager Tablette V1.87">MANAGER · 1.87</span><button id="tabletReadingMinus" class="btn dark" type="button" aria-label="Réduire les paroles">−</button><button id="tabletReadingPlus" class="btn" type="button" aria-label="Agrandir les paroles">+</button></nav>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.86</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.87</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
 <button id="addSongToggle" type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="playlistMenuToggle" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">☰</button>
@@ -586,13 +587,13 @@ body:not(.lyrics-reading) #list{
 <p id="managerPlaylistsStatus" class="manager-status" role="status" hidden></p>
 </dialog>
 <dialog id="managerNameDialog" class="manager-dialog" aria-labelledby="managerNameHeading"><header><h2 id="managerNameHeading">Playlist</h2><button id="managerNameCancel" class="btn dark" type="button" aria-label="Annuler">✕</button></header><form id="managerNameForm"><label for="managerPlaylistName">Nom</label><input id="managerPlaylistName" required maxlength="120" type="text" autocomplete="off"><div class="manager-actions"><button class="btn yellow" type="submit">Enregistrer</button></div></form></dialog>
-<dialog id="managerPositionDialog" class="manager-dialog" aria-labelledby="managerPositionTitle"><header><h2 id="managerPositionTitle"></h2><button id="managerPositionCancel" class="btn dark" type="button" aria-label="Annuler">✕</button></header><form id="managerPositionForm"><label for="managerPositionInput">Numéro dans la playlist / preset VC Touch &amp; AX8</label><input id="managerPositionInput" type="number" inputmode="numeric" min="1" step="1" required><p id="managerPositionHelp" class="manager-status"></p><label><input id="managerAlesisPC" type="checkbox">Envoyer un PC à l’Alesis pour ce morceau</label><label for="managerAlesisPreset">PC Alesis (optionnel, vide = numéro de titre)</label><input id="managerAlesisPreset" type="number" inputmode="numeric" min="0" max="127" step="1"><p id="managerPositionError" class="manager-status error" role="alert"></p><div class="manager-actions"><button class="btn yellow" type="submit">Enregistrer</button></div></form></dialog>
+<dialog id="managerPositionDialog" class="manager-dialog" aria-labelledby="managerPositionTitle"><header><h2 id="managerPositionTitle"></h2><button id="managerPositionCancel" class="btn dark" type="button" aria-label="Annuler">✕</button></header><form id="managerPositionForm"><label for="managerPositionInput">Position dans la playlist</label><input id="managerPositionInput" type="number" inputmode="numeric" min="1" step="1" required><p id="managerPositionHelp" class="manager-status"></p><p id="managerFixedVcPc187" class="manager-status"></p><label><input id="managerAlesisPC" type="checkbox">Envoyer un PC à l’Alesis pour ce morceau</label><label for="managerAlesisPreset">PC Alesis (optionnel, vide = numéro de titre)</label><input id="managerAlesisPreset" type="number" inputmode="numeric" min="0" max="127" step="1"><p id="managerPositionError" class="manager-status error" role="alert"></p><div class="manager-actions"><button class="btn yellow" type="submit">Enregistrer</button></div></form></dialog>
 <dialog id="managerRestoreDialog" class="manager-dialog" aria-labelledby="managerRestoreHeading"><header><h2 id="managerRestoreHeading">Restaurer</h2><button id="managerRestoreClose" type="button" class="btn dark" aria-label="Fermer">✕</button></header><label><input id="managerRestoreReplace" type="checkbox">Remplacer aussi les paroles et formatages actuels</label><p class="manager-status">Une copie de sécurité est créée avant toute restauration. Sans cette option, les textes et formats actuels différents sont conservés.</p><div class="manager-actions"><button id="managerRestoreLatest" class="btn yellow" type="button" disabled>Dernier SAVE TOUT</button><button id="managerRestoreAuto" class="btn dark" type="button" disabled>Sauvegarde auto</button><button id="managerRestoreFileBtn" class="btn dark" type="button">Fichier JSON</button><input id="managerRestoreFile" type="file" accept=".json,application/json" hidden style="display:none"><button id="managerRestoreBefore" class="btn dark" type="button" disabled>↶ Avant la restauration</button></div><p id="managerRestoreStatus" class="manager-status error" role="status"></p></dialog>
 <dialog id="managerMidiDialog" class="manager-dialog" aria-labelledby="managerMidiHeading"><header><h2 id="managerMidiHeading">MIDI</h2><button id="managerMidiClose" class="btn dark" aria-label="Fermer" type="button">✕</button></header><div class="manager-actions"><button id="managerMidiConnect" type="button" class="btn yellow">Connecter MIDI</button><button id="managerBleConnect185" type="button" class="btn yellow">Bluetooth MIDI</button></div><label><input id="managerMidiEnabled" type="checkbox">Activer les messages MIDI</label><label><input id="managerMidiClockEnabled" type="checkbox" checked>Horloge Alesis : suivre le BPM du titre actif</label><label><input id="managerVcTempoDirect186" type="checkbox" checked>Tempo direct VC Touch (Bluetooth)</label><p class="manager-status">Avec le tempo direct, le VC Touch produit l’horloge sur son MIDI OUT 2. Il conserve son tempo lorsque le Manager est déconnecté. Décoche cette option pour revenir à l’horloge Bluetooth classique.</p><p class="manager-status">Touche le BPM du titre pour changer le tempo en direct. L’horloge va vers la sortie Alesis choisie, même sans changement de kit. Le PC (canal 1) reste réservé aux titres cochés.</p>
-<div class="manager-midi-device"><strong>VC Touch · CH 7</strong><label>Sortie<select id="midiOut_vc"><option value="auto">Auto (1 sortie)</option><option value="off">Aucune</option></select></label><label>Preset 01<select id="midiOffset_vc"><option value="0">PC 01</option><option value="1">PC 00</option></select></label></div>
+<div class="manager-midi-device"><strong>VC Touch · CH 7</strong><label>Sortie<select id="midiOut_vc"><option value="auto">Auto (1 sortie)</option><option value="off">Aucune</option></select></label><label>Convention initiale<select id="midiOffset_vc"><option value="0">PC 01</option><option value="1">PC 00</option></select></label></div>
 <div class="manager-midi-device"><strong>AX8 · CH 8</strong><label>Sortie<select id="midiOut_ax"><option value="auto">Auto (1 sortie)</option><option value="off">Aucune</option></select></label><label>Preset 01<select id="midiOffset_ax"><option value="0">PC 01</option><option value="1">PC 00</option></select></label></div>
 <div class="manager-midi-device"><strong>Alesis Strike MultiPad · CH 1</strong><label>Sortie<select id="midiOut_alesis"><option value="auto">Auto (1 sortie)</option><option value="off">Aucune</option></select></label><label>Preset 01<select id="midiOffset_alesis"><option value="0">PC 01</option><option value="1">PC 00</option></select></label></div>
-<p id="managerMidiStatus" class="manager-status" role="status"></p><p id="managerMidiLast" class="manager-status"></p><p id="managerMidiClockStatus" class="manager-status" role="status"></p></dialog>
+<p id="managerVcPcStatus187" class="manager-status" role="status"></p><details id="managerVcPcReserved187" hidden><summary id="managerVcPcReservedTitle187">PC réservés</summary><p id="managerVcPcReservedList187" class="manager-status" style="white-space:pre-line"></p></details><p id="managerMidiStatus" class="manager-status" role="status"></p><p id="managerMidiLast" class="manager-status"></p><p id="managerMidiClockStatus" class="manager-status" role="status"></p></dialog>
 <dialog id="managerLibraryDialog" class="manager-dialog" aria-labelledby="managerLibraryHeading"><header><h2 id="managerLibraryHeading">Ajouter des titres</h2><button id="managerLibraryClose" class="btn dark" type="button" aria-label="Fermer">✕</button></header><label for="managerLibrarySearch">Rechercher</label><input id="managerLibrarySearch" type="search" autocomplete="off"><div id="managerLibraryList"></div><p id="managerLibraryStatus" class="manager-status" role="status"></p><div class="manager-actions"><button id="managerLibraryAdd" class="btn yellow" type="button">Ajouter (0)</button></div></dialog>
 
 <dialog id="notesDialog" aria-labelledby="notesTitle">
@@ -3357,7 +3358,7 @@ function refreshDeletedHistory(){
       const title=document.createElement("div");title.className="deleted-history-title";title.textContent=entry.title.toUpperCase();
       const meta=document.createElement("div");meta.className="deleted-history-meta";
       const date=new Date(entry.deletedAt);
-      meta.textContent=deletedPlaylistName(entry.playlist)+(Number.isFinite(date.getTime())?" · "+date.toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"");
+      meta.textContent=deletedPlaylistName(entry.playlist)+(Number.isFinite(date.getTime())?" · "+date.toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"")+(currentVcPc187(entry.id)!==null?" · VC "+vcPcText187(currentVcPc187(entry.id))+" conservé":"");
       info.append(title,meta);
       const restore=document.createElement("button");restore.className="btn yellow";restore.type="button";restore.textContent="↶ Restaurer";restore.setAttribute("aria-label","Restaurer "+entry.title+" dans "+deletedPlaylistName(entry.playlist));
       restore.onclick=()=>{
@@ -3592,6 +3593,88 @@ function togglePlaylistArchive(item){
     managerFooterButtons();lastSignature="";render(currentPayload||{available:false},currentCached);refreshPlaylistManager();
   }catch(error){managerListStatus("Impossible : "+String(error.message||error),true);}
 }
+// Manager V1.87: les PC du VC-Touch sont des identifiants de Song, pas des positions.
+const VC_SONG_MAX_PC187=98; // Le firmware VC-Touch dispose de 99 Songs (PC 0–98).
+let vcPcView187=null;
+function vcPcText187(pc){return Number.isInteger(pc)?"PC "+String(pc).padStart(2,"0"):"PC —";}
+function readVcRegistry187(state){
+  const reg=state?.vcPrograms187;
+  if(reg===undefined)return null;
+  if(!reg||reg.version!==1||![0,1].includes(reg.offset)||!Array.isArray(reg.records))throw Error("Registre PC VC-Touch invalide.");
+  const ids=new Set(),pcs=new Set();
+  for(const item of reg.records){
+    if(!item||typeof item.id!=="string"||!item.id||typeof item.title!=="string"||!Number.isInteger(item.pc)||item.pc<0||item.pc>VC_SONG_MAX_PC187||ids.has(item.id)||pcs.has(item.pc))throw Error("Registre PC VC-Touch invalide ou en conflit.");
+    ids.add(item.id);pcs.add(item.pc);
+  }
+  return reg;
+}
+function allocateVcPrograms187(previous,rows,offset){
+  const first=!previous,reg=previous?{...previous,records:previous.records.map(x=>({...x}))}:{version:1,offset,records:[]};
+  const byId=new Map(reg.records.map(x=>[x.id,x])),used=new Set(reg.records.map(x=>x.pc)),active=new Set(),unassigned=[];
+  const candidates=Array.from({length:VC_SONG_MAX_PC187+1},(_,i)=>(i+(reg.offset===1?0:1))%(VC_SONG_MAX_PC187+1));
+  for(const row of rows){
+    const id=String(row.id??"").trim();if(!id||active.has(id))continue;
+    active.add(id);
+    const title=String(row.title||"Morceau"),known=byId.get(id);
+    if(known){known.title=title;continue;}
+    const preferred=row.position-reg.offset;
+    const pc=first&&Number.isInteger(preferred)&&preferred>=0&&preferred<=VC_SONG_MAX_PC187&&!used.has(preferred)?preferred:candidates.find(n=>!used.has(n));
+    if(pc===undefined){unassigned.push({id,title});continue;}
+    const item={id,pc,title};reg.records.push(item);byId.set(id,item);used.add(pc);
+  }
+  return {reg,byId,active,unassigned};
+}
+function syncVcPrograms187(payload){
+  const code=backupCode();
+  try{
+    const state=catalogState(code,true),previous=readVcRegistry187(state);
+    const lists=managerCatalog(payload,false),rows=[];
+    // La playlist principale est toujours prioritaire pour figer ses anciens PC.
+    for(const list of lists){
+      playlistSongs(list.key,payload).forEach((song,i)=>rows.push({id:song.id,title:song.title,position:i+1}));
+    }
+    const offset=Number(midiSettings().devices?.vc?.offset)===1?1:0;
+    if(!previous&&!lists.some(list=>list.available))return {code,reg:null,byId:new Map(),active:new Set(),unassigned:[],error:"Attente de la playlist pour initialiser les PC."};
+    const view=allocateVcPrograms187(previous,rows,offset);
+    if(!previous||JSON.stringify(previous)!==JSON.stringify(view.reg)){
+      state.vcPrograms187=view.reg;
+      localStorage.setItem(catalogKey(code),JSON.stringify(state));
+      scheduleAutoBackup();
+    }
+    return {code,...view};
+  }catch(error){return {code,reg:null,byId:new Map(),active:new Set(),unassigned:[],error:String(error.message||error)};}
+}
+function currentVcPc187(id){
+  try{return readVcRegistry187(catalogState(backupCode(),true))?.records.find(x=>x.id===String(id))?.pc??null;}
+  catch(_){return null;}
+}
+function refreshVcPcSummary187(){
+  const view=vcPcView187,status=$("managerVcPcStatus187"),details=$("managerVcPcReserved187");
+  if(!status||!details)return;
+  if(!view||view.code!==backupCode()||!view.reg){
+    status.textContent=view?.error||"Les PC fixes seront initialisés avec la playlist.";
+    details.hidden=true;return;
+  }
+  const reserved=view.reg.records.filter(x=>!view.active.has(x.id)).sort((a,b)=>a.pc-b.pc);
+  status.textContent=(view.reg.records.length-reserved.length)+" PC actifs · "+reserved.length+" réservés · "+(VC_SONG_MAX_PC187+1-view.reg.records.length)+" libres."+(view.unassigned.length?" Attention : "+view.unassigned.length+" titre(s) sans PC (99 Songs maximum).":"");
+  $("managerVcPcReservedTitle187").textContent="PC réservés ("+reserved.length+")";
+  $("managerVcPcReservedList187").textContent=reserved.map(x=>vcPcText187(x.pc)+" — "+x.title).join("\n");
+  details.hidden=!reserved.length;
+}
+// Une restauration ne doit ni libérer un PC, ni écraser un PC déjà attribué.
+function mergeVcRegistryForRestore187(current,next){
+  const oldState=current===null?null:JSON.parse(current),newState=next===null?null:JSON.parse(next);
+  const oldReg=readVcRegistry187(oldState),newReg=readVcRegistry187(newState);
+  if(!oldReg)return next;
+  const merged={...(newReg||oldReg),offset:oldReg.offset,records:oldReg.records.map(x=>({...x}))};
+  const ids=new Set(merged.records.map(x=>x.id)),used=new Set(merged.records.map(x=>x.pc));
+  for(const item of newReg?.records||[]){
+    if(ids.has(item.id))continue;
+    if(used.has(item.pc))throw Error("Restauration refusée : "+vcPcText187(item.pc)+" est déjà réservé à un autre titre VC-Touch.");
+    merged.records.push({...item});ids.add(item.id);used.add(item.pc);
+  }
+  return JSON.stringify({...newState||{version:1,items:{}},vcPrograms187:merged});
+}
 function songAlesisConfig(id,code=backupCode()){
   const data=catalogState(code).alesisSongs?.[String(id)];
   return data&&typeof data==="object"?data:{enabled:false,preset:null};
@@ -3607,6 +3690,7 @@ function openNumberEditor(entry){
   $("managerPositionTitle").textContent=entry.song.title||"Morceau";
   const input=$("managerPositionInput");input.max=String(renderedSongEntries.size);input.value=String(entry.position);
   $("managerPositionHelp").textContent="Position 1–"+renderedSongEntries.size+" · les autres titres se décalent automatiquement.";
+  $("managerFixedVcPc187").textContent="VC-Touch : "+vcPcText187(currentVcPc187(entry.id))+" · numéro fixe, indépendant de la position.";
   const ales=songAlesisConfig(entry.id);
   $("managerAlesisPC").checked=ales.enabled===true;
   $("managerAlesisPreset").value=ales.preset==null?"":String(ales.preset);
@@ -3761,8 +3845,9 @@ function restoreSnapshotEntries(snapshot,replaceText){
   let kept=0;
   try{
     for(const key of keys){
-      const current=localStorage.getItem(key),next=desired.has(key)?desired.get(key):null;
+      const current=localStorage.getItem(key);let next=desired.has(key)?desired.get(key):null;
       original.set(key,current);
+      if(key===catalogKey(code))next=mergeVcRegistryForRestore187(current,next);
       if(!replaceText&&!isPlaylistBackupKey(key,code)&&current!==null){if(next!==current)kept++;continue;}
       if(next===null){if(current!==null)localStorage.removeItem(key);}
       else if(next!==current)localStorage.setItem(key,next);
@@ -3906,11 +3991,11 @@ function saveMidiSettings(){
 function midiOutputs(){return midiAccess?[...midiAccess.outputs.values()].filter(port=>port.state!=="disconnected"):[];}
 function midiPort(output,ports){return output==="auto"?(ports.length===1?ports[0]:null):ports.find(port=>port.id===output)||null;}
 function midiProgram(position,offset){const value=position-offset;return Number.isInteger(value)&&value>=0&&value<=127?value:null;}
-function midiMessages(position,settings,ports,alesis={enabled:false,preset:null}){
+function midiMessages(position,settings,ports,alesis={enabled:false,preset:null},vcPc=null){
   return MIDI_DEVICES.flatMap(d=>{
     const route=settings.devices?.[d.key]||{output:"auto",offset:0};
     if(d.key==="alesis"&&!alesis.enabled)return [];
-    const port=midiPort(route.output||"auto",ports),pc=d.key==="alesis"&&Number.isInteger(alesis.preset)&&alesis.preset>=0&&alesis.preset<=127?alesis.preset:midiProgram(position,Number(route.offset)===1?1:0);
+    const port=midiPort(route.output||"auto",ports),pc=d.key==="vc"?(Number.isInteger(vcPc)&&vcPc>=0&&vcPc<=VC_SONG_MAX_PC187?vcPc:null):d.key==="alesis"&&Number.isInteger(alesis.preset)&&alesis.preset>=0&&alesis.preset<=127?alesis.preset:midiProgram(position,Number(route.offset)===1?1:0);
     return port&&pc!==null?[{device:d,port,pc,bytes:[0xc0+d.channel-1,pc]}]:[];
   });
 }
@@ -3923,7 +4008,9 @@ function refreshMidiControls(){
     select.replaceChildren(new Option("Auto (1 sortie)","auto"),new Option("Aucune","off"),...ports.map(p=>new Option(p.name||p.id,p.id)));
     if(route.output&&!["auto","off"].includes(route.output)&&!ports.some(p=>p.id===route.output))select.append(new Option("Sortie indisponible",route.output));
     select.value=route.output||"auto";offset.value=String(Number(route.offset)===1?1:0);
+    if(d.key==="vc"){const reg=vcPcView187?.code===backupCode()?vcPcView187.reg:null;offset.disabled=!!reg;if(reg)offset.value=String(reg.offset);}
   }
+  refreshVcPcSummary187();
   $("managerMidiStatus").textContent=midiStatusText||(midiAccess?ports.length+" sortie(s) MIDI détectée(s)":"MIDI non connecté");
   $("managerMidiLast").textContent=midiLastSent;$("managerMidiClockStatus").textContent=midiClockStatus;
   $("managerMidiMenu").textContent="MIDI"+(midiAccess&&enabled.checked?" ●":"");
@@ -4030,9 +4117,9 @@ function sendMidiPreset(entry){
   if(!entry||!Number.isInteger(entry.position)||settings.enabled!==true)return;
   if(!midiAccess){midiStatusText="MIDI : connecte les sorties dans le menu.";refreshMidiControls();return;}
   const ales=songAlesisConfig(entry.id),expected=ales.enabled?3:2;
-  const messages=midiMessages(entry.position,settings,midiOutputs(),ales),sent=[];
+  const vcPc=currentVcPc187(entry.id),messages=midiMessages(entry.position,settings,midiOutputs(),ales,vcPc),sent=[];
   for(const message of messages)try{message.port.send(message.bytes);sent.push("Ch"+message.device.channel+" PC "+String(message.pc).padStart(2,"0"));}catch(_){}
-  midiLastSent="Preset "+String(entry.position).padStart(2,"0")+" : "+(sent.length?sent.join(" · "):"aucun message envoyé");
+  midiLastSent="Position "+String(entry.position).padStart(2,"0")+" · VC "+vcPcText187(vcPc)+" : "+(sent.length?sent.join(" · "):"aucun message envoyé");
   midiStatusText=sent.length===expected?sent.length+" PC envoyé(s)":sent.length+" PC envoyé(s) sur "+expected+" — vérifie les sorties et la plage 0–127";
   refreshMidiControls();
 }
@@ -4043,6 +4130,8 @@ function render(payload,cached=false){
   if(!source||source.archived){const next=managerCatalog(payload,false)[0];if(next){activePlaylist=next.key;source=next;}}
   const added=readLocalAddedSongs(activePlaylist);
   const songs=playlistSongs(activePlaylist,payload);
+  vcPcView187=syncVcPrograms187(payload);
+  refreshVcPcSummary187();
   const name=source?.name||stagePlaylistName(activePlaylist);
   managerFooterButtons();
   if(!source?.available&&!added.length&&!songs.length){
@@ -4052,7 +4141,7 @@ function render(payload,cached=false){
     $("playlistName").textContent=String(name).toUpperCase();$("count").textContent="0 titres";updatePlaylistTotal();updateMidiClockForSelection();saveManagerView();scheduleStageRefresh();return;
   }
   const medleySig=songs.filter(song=>isRemoteMedley(song,payload)).map(song=>[song.id,rawMedleyData(song,payload).titles,rawMedleyData(song,payload).parts.length]);
-  const sig=activePlaylist+"|"+JSON.stringify(songs)+"|"+name+"|"+JSON.stringify(medleySig);
+  const sig=activePlaylist+"|"+JSON.stringify(songs)+"|"+name+"|"+JSON.stringify(medleySig)+"|"+JSON.stringify(songs.map(song=>vcPcView187.byId.get(String(song.id))?.pc??null));
   if(sig===lastSignature){refreshSelectedInline(payload);updatePlaylistTotal();updateMidiClockForSelection();scheduleStageRefresh();scheduleAutoBackup();return;}
   lastSignature=sig;
   $("playlistName").textContent=String(name).toUpperCase();
@@ -4070,7 +4159,7 @@ function render(payload,cached=false){
     row.classList.add("selectable");
     const activateSong=()=>selectSong(id);
     row.addEventListener("click",event=>{if(!event.target.closest("button"))activateSong()});
-    const num=document.createElement("button");num.type="button";num.className="num";num.textContent=String(i+1).padStart(2,"0");num.title="Modifier la position / le preset";num.setAttribute("aria-label","Position "+(i+1)+" — "+String(s.title||"Morceau"));num.onclick=()=>openNumberEditor(renderedSongEntries.get(id));
+    const num=document.createElement("button");num.type="button";num.className="num";num.textContent=String(i+1).padStart(2,"0");const fixedPc=vcPcView187.byId.get(id)?.pc??null;const pcLabel=document.createElement("small");pcLabel.className="vc-pc187";pcLabel.textContent=vcPcText187(fixedPc).replace(" ","");num.append(pcLabel);num.title="Modifier la position · VC "+vcPcText187(fixedPc);num.setAttribute("aria-label","Position "+(i+1)+" · VC "+vcPcText187(fixedPc)+" — "+String(s.title||"Morceau"));num.onclick=()=>openNumberEditor(renderedSongEntries.get(id));
     const title=document.createElement("div"); title.className="title"; title.textContent=(s.title||"").toUpperCase();title.title=s.title||"";
     const bpm=document.createElement("button"); bpm.className="tempo";bpm.type="button";bpm.onclick=event=>{event.stopPropagation();openTempoDialog(s,currentPayload||payload);};
     row.append(num);
