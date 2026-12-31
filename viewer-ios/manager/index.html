@@ -403,6 +403,10 @@ body.lyrics-reading.medley-nav-visible .list.lyrics-focused{padding-bottom:calc(
 #songMetaKeypad .bpm-key-function{font-size:15px}
 
 .quick-stage-actions{display:flex;gap:7px;margin-top:8px}
+#quickStageRenameForm[hidden]{display:none!important}
+#quickStageRenameForm{margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
+#quickStageRenameInput{width:100%;min-width:0;background:#11171b;color:#fff;border:1px solid #59636b;border-radius:6px;padding:8px;font:inherit;font-size:16px}
+#quickStageRenameForm .btn{min-height:40px}
 .quick-stage-actions .btn{flex:1;min-height:37px;font-size:13px}
 .quick-stage-move{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:7px;align-items:stretch;margin-top:8px}
 .quick-stage-move .btn{min-height:46px;padding:4px 8px;font-size:23px;font-weight:900;line-height:1.1}
@@ -516,7 +520,7 @@ body:not(.lyrics-reading) #list{
   [data-manager-tablet] #timerToggle[aria-pressed=true] {width:max-content}
   [data-manager-tablet] #medleyNavigator {right:calc(58px + env(safe-area-inset-right))}
   [data-manager-tablet] .version-role-badge {bottom:calc(var(--floating-bottom) + 48px)}
-  [data-manager-tablet] .version-role-badge::after {content:" TABLETTE · 1.92"}
+  [data-manager-tablet] .version-role-badge::after {content:" TABLETTE · 1.93"}
   [data-manager-tablet] body.lyrics-reading>.version-role-badge {display:none}
   [data-manager-tablet] #tabletReadingZoom .tablet-reading-manager {flex:none;white-space:nowrap;line-height:1.2;font-size:10px;font-weight:900;padding:3px 4px;border-radius:6px;color:#f7d129;background:#161c21}
   /* Un texte, deux colonnes dans l'ordre de lecture. Les medleys conservent leurs repères et leur navigation. */
@@ -565,9 +569,9 @@ body:not(.lyrics-reading) #list{
 <span class="version-role-badge" aria-label="Version manager">MANAGER</span>
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
-<nav id="tabletReadingZoom" aria-label="Zoom des paroles"><span class="tablet-reading-manager" title="TS Live Manager Tablette V1.92">MANAGER · 1.92</span><button id="tabletReadingMinus" class="btn dark" type="button" aria-label="Réduire les paroles">−</button><button id="tabletReadingPlus" class="btn" type="button" aria-label="Agrandir les paroles">+</button></nav>
+<nav id="tabletReadingZoom" aria-label="Zoom des paroles"><span class="tablet-reading-manager" title="TS Live Manager Tablette V1.93">MANAGER · 1.93</span><button id="tabletReadingMinus" class="btn dark" type="button" aria-label="Réduire les paroles">−</button><button id="tabletReadingPlus" class="btn" type="button" aria-label="Agrandir les paroles">+</button></nav>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.92</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.93</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
 <button id="addSongToggle" type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="playlistMenuToggle" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">☰</button>
@@ -618,6 +622,8 @@ body:not(.lyrics-reading) #list{
     <button id="quickStageMove" class="btn yellow" type="button" aria-label="Choisir la position dans la playlist" title="Choisir la position">N° —</button>
     <button id="quickStageMoveDown" class="btn dark" type="button" aria-label="Descendre d’une position" title="Descendre d’une position">↓</button>
   </div>
+  <div class="quick-stage-actions"><button id="quickStageRename" class="btn yellow" type="button">✎ Renommer le titre</button></div>
+  <form id="quickStageRenameForm" hidden><input id="quickStageRenameInput" type="text" maxlength="160" autocomplete="off" required aria-label="Nouveau nom du morceau"><button class="btn yellow" type="submit">OK</button></form>
   <div class="quick-stage-actions"><button id="quickStageDelete" class="btn red" type="button" aria-label="Supprimer le titre de la playlist">🗑 Supprimer</button><button id="quickStageHistory" class="btn dark" type="button">↶ Historique</button></div>
   <p id="quickStageStatus" role="status" hidden></p>
 </dialog>
@@ -1032,7 +1038,7 @@ function medleyKey(value){
 }
 function isCinemaMedley(song){
   if(Array.isArray(song?.webMedleyParts))return false;
-  const title=medleyKey(song?.title);
+  const title=medleyKey(sourceSongTitle193(song));
   return /^MED+D?LEY\b/.test(title)&&/\bCIN(?:E|EMA|EMATOGRAPHIQUE|EMATOGRAPHIE)\b/.test(title);
 }
 function medleyHeadingKey(line){
@@ -1085,7 +1091,7 @@ function rawMedleyData(song,payload){
 function isRemoteMedley(song,payload){
   if(isWebMedley(song))return false;
   const {titles,parts}=rawMedleyData(song,payload);
-  return /^MED+D?LEY\b/.test(medleyKey(song?.title))||titles.length>0||parts.length>0;
+  return /^MED+D?LEY\b/.test(medleyKey(sourceSongTitle193(song)))||titles.length>0||parts.length>0;
 }
 function cinemaMedleyData(song,payload){
   const {titles,parts}=rawMedleyData(song,payload);
@@ -1619,7 +1625,7 @@ function readLocalSongRecord(key){
 function managerStage(song,payload){
   const id=String(song?.id??"").trim(),records=payload?.manager_backup?.songs;
   const backup=id&&Array.isArray(records)?records.find(item=>String(item?.id??"").trim()===id):null;
-  const normalizedTitle=String(song?.title||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim();
+  const normalizedTitle=String(sourceSongTitle193(song)||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim();
   const knownMissingTempo=normalizedTitle.includes("DAME DE HAUTE SAVOIE")?"134":normalizedTitle.includes("SLEDGEHAMMER")?"96":"";
   return {stageGuitar:(song?.stageGuitar??backup?.stageGuitar)===true,
     stageAcoustic:(song?.stageAcoustic??backup?.stageAcoustic)===true,
@@ -1946,6 +1952,7 @@ function updateQuickStageButtons(){
   const pos=entry?.position;
   $("quickStageMove").textContent=entry?"N° "+String(pos).padStart(2,"0"):"N° —";
   $("quickStageMove").disabled=!entry;
+  $("quickStageRename").disabled=!entry;
   $("quickStageMoveUp").disabled=!entry||pos<=1;
   $("quickStageMoveDown").disabled=!entry||pos>=renderedSongEntries.size;
 }
@@ -1957,6 +1964,8 @@ function openQuickStage(entry){
   $("quickStageTitle").textContent=String(entry.song.title||"Morceau").toUpperCase();
   $("quickStageTitle").title=String(entry.song.title||"Morceau");
   $("quickStageStatus").hidden=true;
+  $("quickStageRenameForm").hidden=true;
+  $("quickStageRenameInput").value=String(entry.song.title||"");
   updateQuickStageButtons();
   $("quickStageDialog").showModal();
   return true;
@@ -1990,12 +1999,38 @@ function toggleQuickStage(field){
     status.hidden=true;
   }catch(_){status.textContent="Impossible d’enregistrer cette modification.";status.hidden=false;}
 }
+function openQuickStageRename193(){
+  const target=quickStageTarget,entry=target?.code===backupCode()&&target.playlist===activePlaylist?renderedSongEntries.get(target.id):null;
+  if(!entry)return;
+  $("quickStageRenameForm").hidden=false;
+  const input=$("quickStageRenameInput");input.value=String(entry.song.title||"");input.focus();input.select();
+}
+function saveQuickStageRename193(event){
+  event.preventDefault();
+  const status=$("quickStageStatus"),target=quickStageTarget;
+  try{
+    if(!target||target.code!==backupCode()||target.playlist!==activePlaylist)throw Error("La playlist a changé.");
+    const entry=renderedSongEntries.get(target.id),title=$("quickStageRenameInput").value.trim();
+    if(!entry)throw Error("Ce titre n’est plus disponible.");
+    if(!title||title.length>160)throw Error("Saisis un titre entre 1 et 160 caractères.");
+    if(title!==entry.song.title){
+      const state=catalogState(target.code,true);
+      state.songTitles193={...state.songTitles193,[entry.id]:title};
+      localStorage.setItem(catalogKey(target.code),JSON.stringify(state));
+      scheduleAutoBackup();
+      lastSignature="";render(currentPayload||entry.payload||{available:false},currentCached);
+    }
+    $("quickStageTitle").textContent=title.toUpperCase();$("quickStageTitle").title=title;
+    $("quickStageRenameForm").hidden=true;updateQuickStageButtons();
+    status.textContent="Titre enregistré.";status.hidden=false;
+  }catch(error){status.textContent=String(error.message||error);status.hidden=false;}
+}
 function bindStageLongPress(entry){
   const info=entry.info;
   let timer=0,press=null,consumed=false;
   function cancel(){if(timer){clearTimeout(timer);timer=0;}press=null;}
   function open(){cancel();if(openQuickStage(entry)){consumed=true;return true;}return false;}
-  info.title="Appui long : instruments, déplacement et suppression";
+  info.title="Appui long : renommer, instruments, déplacement et suppression";
   info.addEventListener("pointerdown",event=>{
     cancel();consumed=false;
     if(event.isPrimary===false||event.button!==0||event.target.closest("button"))return;
@@ -3452,12 +3487,21 @@ function orderedPlaylistRows(songs,meta){
   const ranks=new Map(order.map((id,i)=>[id,i]));
   return songs.map((song,i)=>({song,i})).sort((a,b)=>(ranks.get(String(a.song.id))??order.length+a.i)-(ranks.get(String(b.song.id))??order.length+b.i)||a.i-b.i).map(item=>item.song);
 }
+function sourceSongTitle193(song){return song?.sourceTitle193??song?.title;}
+function applySongTitle193(song,titles){
+  const id=String(song?.id??"");
+  const title=titles&&Object.prototype.hasOwnProperty.call(titles,id)?titles[id]:null;
+  if(typeof title!=="string"||!title.trim()||title===song.title)return song;
+  return {...song,sourceTitle193:sourceSongTitle193(song),title};
+}
 function availableSongLibrary(payload=currentPayload||{}){
   const library=new Map();
   const add=items=>{for(const song of items||[]){const id=String(song?.id??"");if(!id||!song.title)continue;const existing=library.get(id);library.set(id,{...existing,...song,id});}};
   add(Array.isArray(payload?.manager_backup?.songs)?payload.manager_backup.songs:[]);
   for(const list of catalogSource(payload))add(list.rows);
   for(const list of managerCatalog(payload,true))add(readLocalAddedSongs(list.key));
+  const aliases=catalogState().songTitles193;
+  for(const [id,song] of library)library.set(id,applySongTitle193(song,aliases));
   return library;
 }
 function copiedSongOwner(id,payload=currentPayload||{}){
@@ -3473,7 +3517,8 @@ function playlistSongs(key,payload=currentPayload||{}){
   let copied=[];
   if(extras.length){const library=availableSongLibrary(payload);copied=extras.filter(id=>!seen.has(id)&&library.has(id)).map(id=>applyRemoteMedleyEdit({...library.get(id),disabled:false},payload));}
   const songs=[...remote,...added,...copied].filter(s=>!isLocallyDeleted(s,key));
-  return orderedPlaylistRows(songs,p?.meta);
+  const aliases=catalogState().songTitles193;
+  return orderedPlaylistRows(songs.map(song=>applySongTitle193(song,aliases)),p?.meta);
 }
 let libraryTarget=null,librarySelected=new Set();
 function openPlaylistLibrary(){
@@ -3594,7 +3639,7 @@ function togglePlaylistArchive(item){
     managerFooterButtons();lastSignature="";render(currentPayload||{available:false},currentCached);refreshPlaylistManager();
   }catch(error){managerListStatus("Impossible : "+String(error.message||error),true);}
 }
-// Manager V1.92: les PC du VC-Touch sont des identifiants de Song, pas des positions.
+// Manager V1.93: les PC du VC-Touch sont des identifiants de Song, pas des positions.
 const VC_SONG_MAX_PC187=98; // Le firmware VC-Touch dispose de 99 Songs (PC 0–98).
 let vcPcView187=null;
 function vcPcText187(pc){return Number.isInteger(pc)?"PC "+String(pc).padStart(2,"0"):"PC —";}
@@ -4669,6 +4714,8 @@ $("quickStageMove").onclick=()=>{
 };
 $("quickStageDelete").onclick=quickStageDelete;
 $("quickStageHistory").onclick=openDeletedHistory;
+$("quickStageRename").onclick=openQuickStageRename193;
+$("quickStageRenameForm").onsubmit=saveQuickStageRename193;
 $("deletedHistoryBtn").onclick=openDeletedHistory;
 $("deletedHistoryClose").onclick=()=>$("deletedHistoryDialog").close();
 $("quickStageDialog").addEventListener("close",()=>{quickStageTarget=null;});
