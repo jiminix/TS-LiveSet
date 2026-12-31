@@ -366,7 +366,10 @@ body.lyrics-reading .song{scroll-margin-top:calc(var(--top-height) + env(safe-ar
 #playlistMenuToggle:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #managerMidiMenu{left:calc(100px + env(safe-area-inset-left))}
 #managerMidiMenu svg{width:26px;height:26px;pointer-events:none}
-#moveModeToggle205{left:calc(147px + env(safe-area-inset-left));font-size:24px}
+#moveTimerGroup208{position:fixed;z-index:13;left:calc(147px + env(safe-area-inset-left));right:calc(53px + env(safe-area-inset-right));bottom:var(--floating-bottom);display:flex;align-items:center;justify-content:center;gap:3px;pointer-events:none;--move-circle208:40px}
+#moveTimerGroup208 #moveModeToggle205,#moveTimerGroup208 #timerToggle{position:static;flex:0 0 auto;margin:0;pointer-events:auto}
+#moveTimerGroup208 #timerToggle[aria-pressed=true]{flex:0 1 auto;max-width:calc(100% - var(--move-circle208) - 3px)}
+#moveModeToggle205{font-size:24px}
 #moveModeToggle205[aria-pressed=true]{background:#f7d129;color:#111}
 #moveModeHint205{flex:none;padding:6px 10px;background:#f7d129;color:#111;font-size:13px;font-weight:800;text-align:center}
 #moveModeHint205[hidden]{display:none!important}
@@ -375,6 +378,14 @@ body.move-mode205 #list>.song.move-source205{outline:2px solid #f7d129;outline-o
 body.move-mode205 #list>.song.move-source205 button.num{color:#f7d129}
 body.move-mode205 #list>.sub{display:none!important}
 body.move-mode205 #list .song button{pointer-events:none}
+.move-row-controls208{display:flex;align-items:center;gap:3px;flex:none}
+.move-row-controls208[hidden]{display:none!important}
+body.move-mode205 #list .song .move-row-controls208 button{pointer-events:auto;display:grid;place-items:center;width:34px;height:34px;min-height:34px;flex:0 0 34px;border:1px solid #f7d129;border-radius:6px;background:#161c21;color:#f7d129;font:800 22px/1 system-ui,sans-serif;padding:0;touch-action:manipulation}
+body.move-mode205 #list .song .move-row-controls208 button:disabled{opacity:.35}
+body.move-mode205 #list .song .move-row-controls208 button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+body.move-mode205 #list>.song .play-song{display:none}
+body.move-mode205 #list>.song .song-info .title{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
+@media(min-width:520px){[data-manager-tablet] body.move-mode205 #list .song .move-row-controls208 button{width:42px;height:42px;min-height:42px;flex-basis:42px;font-size:26px}}
 #moveModeToggle205:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #managerMidiMenu[data-midi-active="true"]::after{content:"";position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%;background:#f7d129;pointer-events:none}
 #managerMidiMenu:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -385,7 +396,7 @@ body.move-mode205 #list .song button{pointer-events:none}
 #addSongToggle,#playlistMenuToggle,#managerMidiMenu,#moveModeToggle205,#timerToggle,#footerToggle{width:36px;height:36px;min-height:36px}
 #playlistMenuToggle{left:calc(48px + env(safe-area-inset-left))}
 #managerMidiMenu{left:calc(90px + env(safe-area-inset-left))}
-#moveModeToggle205{left:calc(132px + env(safe-area-inset-left))}
+#moveTimerGroup208{left:calc(132px + env(safe-area-inset-left));right:calc(48px + env(safe-area-inset-right));--move-circle208:36px}
 #timerToggle{left:calc(174px + env(safe-area-inset-left));right:calc(48px + env(safe-area-inset-right))}
 #timerToggle[aria-pressed=true]{min-width:36px;max-width:calc(100vw - 222px - env(safe-area-inset-left) - env(safe-area-inset-right));padding:0 6px}
 }
@@ -586,11 +597,11 @@ body:not(.lyrics-reading) #list{
   [data-manager-tablet] .footer-actions .btn,[data-manager-tablet] .footer-zoom .btn {height:44px;min-height:44px;font-size:16px}
   [data-manager-tablet] #addSongToggle,[data-manager-tablet] #playlistMenuToggle,[data-manager-tablet] #managerMidiMenu,[data-manager-tablet] #moveModeToggle205,[data-manager-tablet] #timerToggle,[data-manager-tablet] #footerToggle {width:44px;height:44px;min-height:44px}
   [data-manager-tablet] #managerMidiMenu svg {width:29px;height:29px}
-  [data-manager-tablet] #timerToggle {left:calc(198px + env(safe-area-inset-left));right:calc(57px + env(safe-area-inset-right))}
+  [data-manager-tablet] #moveTimerGroup208 {left:calc(147px + env(safe-area-inset-left));right:calc(57px + env(safe-area-inset-right));--move-circle208:44px}
   [data-manager-tablet] #timerToggle[aria-pressed=true] {width:max-content;max-width:calc(100vw - 255px - env(safe-area-inset-left) - env(safe-area-inset-right))}
   [data-manager-tablet] #medleyNavigator {right:calc(58px + env(safe-area-inset-right))}
   [data-manager-tablet] .version-role-badge {bottom:calc(var(--floating-bottom) + 48px)}
-  [data-manager-tablet] .version-role-badge::after {content:" TABLETTE · 2.07"}
+  [data-manager-tablet] .version-role-badge::after {content:" TABLETTE · 2.08"}
   [data-manager-tablet] body.lyrics-reading>.version-role-badge {display:none}
   [data-manager-tablet] #tabletReadingZoom .tablet-reading-manager {flex:none;white-space:nowrap;line-height:1.2;font-size:10px;font-weight:900;padding:3px 4px;border-radius:6px;color:#f7d129;background:#161c21}
   /* Un texte, deux colonnes dans l'ordre de lecture. Les medleys conservent leurs repères et leur navigation. */
@@ -640,15 +651,15 @@ body:not(.lyrics-reading) #list{
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <div id="moveModeHint205" role="status" hidden></div>
-<nav id="tabletReadingZoom" aria-label="Zoom des paroles"><span class="tablet-reading-manager" title="TS Live Manager Tablette V2.07">MANAGER · 2.07</span><button id="tabletReadingMinus" class="btn dark" type="button" aria-label="Réduire les paroles">−</button><button id="tabletReadingPlus" class="btn" type="button" aria-label="Agrandir les paroles">+</button></nav>
+<nav id="tabletReadingZoom" aria-label="Zoom des paroles"><span class="tablet-reading-manager" title="TS Live Manager Tablette V2.08">MANAGER · 2.08</span><button id="tabletReadingMinus" class="btn dark" type="button" aria-label="Réduire les paroles">−</button><button id="tabletReadingPlus" class="btn" type="button" aria-label="Agrandir les paroles">+</button></nav>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V2.07</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V2.08</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
 <button id="addSongToggle" type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="playlistMenuToggle" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">☰</button>
 <button id="managerMidiMenu" type="button" aria-label="Réglages MIDI" title="Réglages MIDI"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="16" cy="16" r="13" stroke-width="1.8"/><path d="M12 5.2v2.6h8V5.2" stroke-width="1.5" stroke-linejoin="round"/><g fill="currentColor" stroke="none"><circle cx="7.5" cy="16" r="2"/><circle cx="10" cy="22.2" r="2"/><circle cx="16" cy="24.8" r="2"/><circle cx="22" cy="22.2" r="2"/><circle cx="24.5" cy="16" r="2"/></g></svg></button>
-<button id="moveModeToggle205" type="button" aria-label="Déplacer des titres" title="Déplacer des titres" aria-pressed="false">↕</button>
-<button id="timerToggle" type="button" aria-pressed="false" aria-label="Afficher les durées des titres" title="Afficher les durées des titres">⏱</button>
+<div id="moveTimerGroup208"><button id="moveModeToggle205" type="button" aria-label="Déplacer des titres" title="Déplacer des titres" aria-pressed="false">↕</button>
+<button id="timerToggle" type="button" aria-pressed="false" aria-label="Afficher les durées des titres" title="Afficher les durées des titres">⏱</button></div>
 <nav id="medleyNavigator" aria-label="Navigation dans le medley" hidden>
   <button id="medleyPrev" class="btn dark" type="button" aria-label="Morceau précédent du medley" title="Précédent">‹</button>
   <select id="medleyJump" aria-label="Choisir le morceau du medley"></select>
@@ -3763,7 +3774,7 @@ function togglePlaylistArchive(item){
     managerFooterButtons();lastSignature="";render(currentPayload||{available:false},currentCached);refreshPlaylistManager();
   }catch(error){managerListStatus("Impossible : "+String(error.message||error),true);}
 }
-// Manager V2.07: les PC du VC-Touch sont des identifiants de Song, pas des positions.
+// Manager V2.08: les PC du VC-Touch sont des identifiants de Song, pas des positions.
 const VC_SONG_MAX_PC187=98; // Le firmware VC-Touch dispose de 99 Songs (PC 0–98).
 let vcPcView187=null;
 function vcPcText187(pc){return Number.isInteger(pc)?"PC "+String(pc).padStart(2,"0"):"PC —";}
@@ -4043,8 +4054,15 @@ function refreshMoveMode205(){
   button.setAttribute("aria-pressed",String(Boolean(moveMode205)));
   button.title=moveMode205?"Terminer le déplacement":"Déplacer des titres";button.setAttribute("aria-label",button.title);
   document.body.classList.toggle("move-mode205",Boolean(moveMode205));hint.hidden=!moveMode205;
-  hint.textContent=source?"« "+source.song.title+" » : touche la position de destination.":"Déplacer : touche un titre, puis la position souhaitée. ↕ pour terminer.";
-  for(const entry of renderedSongEntries.values())entry.row.classList.toggle("move-source205",Boolean(source&&source.id===entry.id));
+  hint.textContent=source?"« "+source.song.title+" » : touche la position de destination.":"Déplacer : + monte, − descend (enregistré immédiatement) ; ou touche un titre puis sa destination. ↕ pour terminer.";
+  for(const entry of renderedSongEntries.values()){
+    entry.row.classList.toggle("move-source205",Boolean(source&&source.id===entry.id));
+    if(entry.moveControls208){
+      entry.moveControls208.root.hidden=!moveMode205;
+      entry.moveControls208.up.disabled=entry.position<=1;
+      entry.moveControls208.down.disabled=entry.position>=renderedSongEntries.size;
+    }
+  }
 }
 function exitMoveMode205(){if(moveMode205){moveMode205=null;refreshMoveMode205();}}
 function toggleMoveMode205(){
@@ -4068,6 +4086,28 @@ function moveModeChoose205(id){
     refreshMoveMode205();
   }catch(error){refreshMoveMode205();$("moveModeHint205").textContent="Déplacement impossible : "+String(error.message||error);}
 }
+function makeMoveControls208(entry){
+  const root=document.createElement("div");root.className="move-row-controls208";root.hidden=true;
+  const make=(delta,label,symbol)=>{
+    const b=document.createElement("button");b.type="button";b.dataset.moveStep208=String(delta);b.textContent=symbol;
+    b.title=label+" "+String(entry.song.title||"ce titre");b.setAttribute("aria-label",b.title);
+    return b;
+  };
+  const up=make(-1,"Monter","+"),down=make(1,"Descendre","−");
+  root.append(up,down);return {root,up,down};
+}
+function moveModeStep208(id,delta){
+  if(!moveMode205||moveMode205.code!==backupCode()||moveMode205.playlist!==activePlaylist||!renderedSongEntries.has(id)){exitMoveMode205();return;}
+  if(delta!==-1&&delta!==1)return;
+  const ids=[...renderedSongEntries.keys()],position=ids.indexOf(id)+1+delta;
+  if(position<1||position>ids.length)return;
+  try{
+    moveMode205.source=null;
+    const moved=applyPlaylistReorder(moveIdToPosition(ids,id,position),id,null,false);
+    refreshMoveMode205();
+    $("moveModeHint205").textContent="Enregistré · "+String(moved?.song.title||"Titre")+" → "+position+" · + monte / − descend";
+  }catch(error){refreshMoveMode205();$("moveModeHint205").textContent="Déplacement impossible : "+String(error.message||error);}
+}
 function moveModeEvent205(event){
   if(!moveMode205)return;
   const row=event.target.closest?.("#list>.song");
@@ -4076,7 +4116,11 @@ function moveModeEvent205(event){
   event.stopImmediatePropagation();
   if(event.type==="pointerdown")return; // Preserve touch scrolling.
   event.preventDefault();
-  if(event.type==="click"||event.type==="keydown")moveModeChoose205(row.dataset.songId);
+  if(event.type==="click"||event.type==="keydown"){
+    const step=event.target.closest?.("[data-move-step208]");
+    if(step){if(!step.disabled)moveModeStep208(row.dataset.songId,Number(step.dataset.moveStep208));}
+    else moveModeChoose205(row.dataset.songId);
+  }
 }
 function moveQuickStage(delta){
   const target=quickStageTarget,entry=target&&target.code===backupCode()&&target.playlist===activePlaylist?renderedSongEntries.get(target.id):null;
@@ -4651,6 +4695,7 @@ function render(payload,cached=false){
       else if(event.key==="Enter"||event.key===" "){event.preventDefault();activateSong()}
     });
     row.append(info);
+    entry.moveControls208=makeMoveControls208(entry);row.append(entry.moveControls208.root);
     const play=document.createElement("button");
     play.className="play-song";play.type="button";play.textContent="▶";entry.playButton=play;refreshPlayButton(entry);
     play.onclick=()=>playOrSearchYouTube(s);
