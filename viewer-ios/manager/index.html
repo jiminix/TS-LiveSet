@@ -118,9 +118,7 @@ button,input{font:inherit}
 .footer-playlist .count{font-size:9px;flex:none}
 .footer-zoom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;width:100%}
 .footer-zoom .btn{width:100%;min-width:0;height:30px;min-height:30px;padding:0;font-size:18px;line-height:1}
-.footer-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(23px,.72fr) repeat(2,minmax(0,1fr));gap:3px;align-items:center;width:100%;max-width:290px;justify-self:center}
-.footer-actions #managerMidiMenu{position:relative}
-.footer-actions #managerMidiMenu[data-midi-active="true"]::after{content:"";position:absolute;right:2px;top:2px;width:5px;height:5px;border-radius:50%;background:#f7d129;pointer-events:none}
+.footer-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(23px,.72fr) minmax(0,1fr);gap:3px;align-items:center;width:100%;max-width:230px;justify-self:center}
 .footer-actions .btn{min-width:0;height:30px;min-height:30px;padding:0 2px;font-size:clamp(10px,2.9vw,13px);line-height:1;white-space:nowrap}
 .footer-actions #syncBtn{font-size:19px}
 .footer-actions .btn[aria-pressed="true"]{outline:2px solid #f5f5f5;outline-offset:-2px}
@@ -157,7 +155,7 @@ button,input{font:inherit}
 html:-webkit-full-screen{background:#10151a}
 .footer-viewers{display:flex;flex-direction:column;align-items:center;gap:1px}
 .footer-viewers #topViewerCount{font-size:12px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
-#viewerFooter{display:grid;grid-template-columns:minmax(86px,1fr) minmax(143px,1.65fr) minmax(49px,.52fr);align-items:center;gap:5px;min-height:46px;position:fixed;left:0;right:0;bottom:0;padding:3px max(5px,env(safe-area-inset-right)) calc(3px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));background:var(--panel);border-top:1px solid #3a444d;text-align:center;color:#b9c0c5;z-index:9}
+#viewerFooter{display:grid;grid-template-columns:minmax(86px,1fr) minmax(124px,1.45fr) minmax(49px,.52fr);align-items:center;gap:5px;min-height:46px;position:fixed;left:0;right:0;bottom:0;padding:3px max(5px,env(safe-area-inset-right)) calc(3px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));background:var(--panel);border-top:1px solid #3a444d;text-align:center;color:#b9c0c5;z-index:9}
 #viewerFooter[hidden]{display:none!important}
 #footerToggle{position:fixed;z-index:13;right:calc(6px + env(safe-area-inset-right));bottom:var(--floating-bottom);width:40px;height:40px;min-height:40px;padding:0;border:1px solid #f7d129;border-radius:50%;background:#f7d129;color:#111;box-shadow:0 2px 8px #0009;font-size:27px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
 #footerToggle[aria-expanded="true"]{background:#161c21;color:#f7d129}
@@ -362,13 +360,16 @@ body.lyrics-reading .song{scroll-margin-top:calc(var(--top-height) + env(safe-ar
 .song.selected .stage-black-number{display:inline-flex;align-items:center;justify-content:center;min-width:max(18px,calc(24px * var(--playlist-scale)));height:max(18px,calc(24px * var(--playlist-scale)));padding:0 3px;background:#080b0e;color:#fff;border-radius:3px;font-size:calc(13px * var(--playlist-scale));font-weight:900;font-variant-numeric:tabular-nums;flex:none}
 
 /* Local web-manager additions */
-#addSongToggle,#playlistMenuToggle,#timerToggle{position:fixed;z-index:13;bottom:var(--floating-bottom);width:40px;height:40px;min-height:40px;padding:0;border:1px solid #f7d129;border-radius:50%;background:#161c21;color:#f7d129;box-shadow:0 2px 8px #0009;font-size:23px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+#addSongToggle,#playlistMenuToggle,#managerMidiMenu,#timerToggle{position:fixed;z-index:13;bottom:var(--floating-bottom);width:40px;height:40px;min-height:40px;padding:0;border:1px solid #f7d129;border-radius:50%;background:#161c21;color:#f7d129;box-shadow:0 2px 8px #0009;font-size:23px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
 #addSongToggle{left:calc(6px + env(safe-area-inset-left))}
 #playlistMenuToggle{left:calc(53px + env(safe-area-inset-left));font-size:23px}
 #playlistMenuToggle:focus-visible{outline:2px solid #fff;outline-offset:2px}
-#timerToggle{left:calc(100px + env(safe-area-inset-left));right:calc(53px + env(safe-area-inset-right));margin-inline:auto;transform:none;font-size:21px}
-#addSongToggle[hidden],#playlistMenuToggle[hidden],#timerToggle[hidden],#newSongTitle[hidden],.song-duration[hidden]{display:none!important}
-#timerToggle[aria-pressed="true"]{width:max-content;min-width:40px;max-width:calc(100vw - 153px - env(safe-area-inset-left) - env(safe-area-inset-right));padding:0 10px;border-radius:20px;font-size:clamp(15px,4.2vw,20px);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#managerMidiMenu{left:calc(100px + env(safe-area-inset-left));font-size:11px;letter-spacing:-.02em}
+#managerMidiMenu[data-midi-active="true"]::after{content:"";position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%;background:#f7d129;pointer-events:none}
+#managerMidiMenu:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#timerToggle{left:calc(147px + env(safe-area-inset-left));right:calc(53px + env(safe-area-inset-right));margin-inline:auto;transform:none;font-size:21px}
+#addSongToggle[hidden],#playlistMenuToggle[hidden],#managerMidiMenu[hidden],#timerToggle[hidden],#newSongTitle[hidden],.song-duration[hidden]{display:none!important}
+#timerToggle[aria-pressed="true"]{width:max-content;min-width:40px;max-width:calc(100vw - 200px - env(safe-area-inset-left) - env(safe-area-inset-right));padding:0 10px;border-radius:20px;font-size:clamp(15px,4.2vw,20px);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .song-duration{flex:none;white-space:nowrap;font-size:calc(clamp(12px,3.7vw,16px) * var(--playlist-scale));font-weight:750;font-variant-numeric:tabular-nums;line-height:1.1;color:#d9dee2}
 .song.selected .song-duration{color:#111}
 body.lyrics-reading .song-duration{font-size:12px}
@@ -545,11 +546,13 @@ body:not(.lyrics-reading) #list{
   [data-manager-tablet] .footer-playlist .count {font-size:12px}
   [data-manager-tablet] .footer-actions {max-width:480px;gap:7px}
   [data-manager-tablet] .footer-actions .btn,[data-manager-tablet] .footer-zoom .btn {height:44px;min-height:44px;font-size:16px}
-  [data-manager-tablet] #addSongToggle,[data-manager-tablet] #playlistMenuToggle,[data-manager-tablet] #timerToggle,[data-manager-tablet] #footerToggle {width:44px;height:44px;min-height:44px}
-  [data-manager-tablet] #timerToggle[aria-pressed=true] {width:max-content}
+  [data-manager-tablet] #addSongToggle,[data-manager-tablet] #playlistMenuToggle,[data-manager-tablet] #managerMidiMenu,[data-manager-tablet] #timerToggle,[data-manager-tablet] #footerToggle {width:44px;height:44px;min-height:44px}
+  [data-manager-tablet] #managerMidiMenu {font-size:12px}
+  [data-manager-tablet] #timerToggle {left:calc(151px + env(safe-area-inset-left));right:calc(57px + env(safe-area-inset-right))}
+  [data-manager-tablet] #timerToggle[aria-pressed=true] {width:max-content;max-width:calc(100vw - 208px - env(safe-area-inset-left) - env(safe-area-inset-right))}
   [data-manager-tablet] #medleyNavigator {right:calc(58px + env(safe-area-inset-right))}
   [data-manager-tablet] .version-role-badge {bottom:calc(var(--floating-bottom) + 48px)}
-  [data-manager-tablet] .version-role-badge::after {content:" TABLETTE · 2.03"}
+  [data-manager-tablet] .version-role-badge::after {content:" TABLETTE · 2.04"}
   [data-manager-tablet] body.lyrics-reading>.version-role-badge {display:none}
   [data-manager-tablet] #tabletReadingZoom .tablet-reading-manager {flex:none;white-space:nowrap;line-height:1.2;font-size:10px;font-weight:900;padding:3px 4px;border-radius:6px;color:#f7d129;background:#161c21}
   /* Un texte, deux colonnes dans l'ordre de lecture. Les medleys conservent leurs repères et leur navigation. */
@@ -598,12 +601,13 @@ body:not(.lyrics-reading) #list{
 <span class="version-role-badge" aria-label="Version manager">MANAGER</span>
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
-<nav id="tabletReadingZoom" aria-label="Zoom des paroles"><span class="tablet-reading-manager" title="TS Live Manager Tablette V2.03">MANAGER · 2.03</span><button id="tabletReadingMinus" class="btn dark" type="button" aria-label="Réduire les paroles">−</button><button id="tabletReadingPlus" class="btn" type="button" aria-label="Agrandir les paroles">+</button></nav>
+<nav id="tabletReadingZoom" aria-label="Zoom des paroles"><span class="tablet-reading-manager" title="TS Live Manager Tablette V2.04">MANAGER · 2.04</span><button id="tabletReadingMinus" class="btn dark" type="button" aria-label="Réduire les paroles">−</button><button id="tabletReadingPlus" class="btn" type="button" aria-label="Agrandir les paroles">+</button></nav>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button><button id="managerMidiMenu" class="btn dark" type="button" aria-label="Réglages MIDI" title="Réglages MIDI">MIDI</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V2.03</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V2.04</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
 <button id="addSongToggle" type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="playlistMenuToggle" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">☰</button>
+<button id="managerMidiMenu" type="button" aria-label="Réglages MIDI" title="Réglages MIDI">MIDI</button>
 <button id="timerToggle" type="button" aria-pressed="false" aria-label="Afficher les durées des titres" title="Afficher les durées des titres">⏱</button>
 <nav id="medleyNavigator" aria-label="Navigation dans le medley" hidden>
   <button id="medleyPrev" class="btn dark" type="button" aria-label="Morceau précédent du medley" title="Précédent">‹</button>
@@ -1231,7 +1235,7 @@ function setFooterVisible(visible,persist=true){
   const footer=$("viewerFooter"),toggle=$("footerToggle");
   footer.hidden=!visible;
   document.body.classList.toggle("viewer-bars-hidden",!visible);
-  $("addSongToggle").hidden=$("playlistMenuToggle").hidden=$("timerToggle").hidden=!visible;
+  $("addSongToggle").hidden=$("playlistMenuToggle").hidden=$("managerMidiMenu").hidden=$("timerToggle").hidden=!visible;
   toggle.textContent=visible?"−":"+";
   toggle.setAttribute("aria-expanded",String(visible));
   const label=visible?"Masquer les bandeaux":"Afficher les bandeaux";
@@ -3712,7 +3716,7 @@ function togglePlaylistArchive(item){
     managerFooterButtons();lastSignature="";render(currentPayload||{available:false},currentCached);refreshPlaylistManager();
   }catch(error){managerListStatus("Impossible : "+String(error.message||error),true);}
 }
-// Manager V2.03: les PC du VC-Touch sont des identifiants de Song, pas des positions.
+// Manager V2.04: les PC du VC-Touch sont des identifiants de Song, pas des positions.
 const VC_SONG_MAX_PC187=98; // Le firmware VC-Touch dispose de 99 Songs (PC 0–98).
 let vcPcView187=null;
 function vcPcText187(pc){return Number.isInteger(pc)?"PC "+String(pc).padStart(2,"0"):"PC —";}
