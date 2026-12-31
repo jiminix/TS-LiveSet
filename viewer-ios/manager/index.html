@@ -518,21 +518,25 @@ button.num{border:0;background:transparent;color:inherit;padding:0;font-family:i
 #managerMidiDialog header .btn{min-height:32px;font-size:clamp(8px,2.7vw,11px);padding:1px}
 #managerMidiDialog #managerMidiGuideOpen194,#managerMidiDialog #managerMidiClose{font-size:16px}
 }
-#managerMidiDialog .midi-options206{display:grid;grid-template-columns:.94fr 1.22fr 1fr;gap:4px;align-items:stretch;margin:5px 0 2px}
+#managerMidiDialog .midi-options206{display:grid;grid-template-columns:.94fr 1.22fr 1fr 30px;gap:4px;align-items:stretch;margin:5px 0 2px}
 #managerMidiDialog .midi-options206 label{display:flex;align-items:center;justify-content:center;gap:3px;margin:0;min-width:0;min-height:36px;padding:3px 1px;border-radius:5px;background:#202830;font-size:clamp(10px,2.9vw,13px);line-height:1.16;font-weight:700}
 #managerMidiDialog .midi-options206 input{flex:none;width:16px;height:16px;margin:0}
-#managerMidiInfo206{margin:2px 0 5px}
-#managerMidiInfo206 summary{list-style:none;display:grid;place-items:center;width:34px;min-height:28px;margin-left:auto;border:1px solid #59636b;border-radius:50%;color:#f7d129;cursor:pointer;font-size:20px;font-weight:800;line-height:1}
-#managerMidiInfo206 summary::-webkit-details-marker{display:none}
-#managerMidiInfo206 summary:focus-visible{outline:2px solid #f7d129;outline-offset:2px}
-#managerMidiInfo206[open] summary{background:#f7d129;color:#111}
-#managerMidiInfo206 div{border:1px solid #46515a;border-radius:6px;background:#202830;margin-top:5px;padding:5px 8px}
-
-#managerMidiTitlesOpen203{width:100%;margin-top:10px;min-height:42px}
-#managerMidiTitles203{width:min(96vw,860px);padding:0 10px 12px}
-#managerMidiTitles203 header{position:sticky;top:0;z-index:3;background:#14191e;padding:10px 0;margin:0;border-bottom:1px solid #49545d}
-#managerMidiTitles203 header .btn{flex:none;min-height:38px;font-size:13px}
-#managerMidiTitles203 h2{font-size:18px}
+#managerMidiInfoToggle211{display:grid;place-items:center;align-self:center;width:30px;height:30px;min-height:30px;padding:0;border:1px solid #59636b;border-radius:50%;background:#161c21;color:#f7d129;cursor:pointer;font-size:19px;font-weight:800;line-height:1}
+#managerMidiInfoToggle211:focus-visible{outline:2px solid #f7d129;outline-offset:2px}
+#managerMidiInfoToggle211[aria-expanded=true]{background:#f7d129;color:#111}
+#managerMidiInfo206{border:1px solid #46515a;border-radius:6px;background:#202830;margin:4px 0 5px;padding:5px 8px}
+#managerMidiInfo206[hidden],#managerMidiSettings211[hidden],#managerMidiTitles203[hidden]{display:none!important}
+.midi-dialog-top211{position:sticky;top:0;z-index:3;background:#14191e;padding-bottom:4px}
+.midi-tabs211{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:3px 0 4px}
+.midi-tabs211 .btn{min-height:35px;background:#202830;color:#f7d129;border:1px solid #59636b;font-size:14px}
+.midi-tabs211 .btn[aria-selected=true]{background:#f7d129;color:#111;border-color:#f7d129}
+.midi-tabs211 .btn:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#managerMidiTitles203{width:100%;padding:0}
+@media(max-width:350px){
+#managerMidiDialog .midi-options206{grid-template-columns:.94fr 1.22fr 1fr 25px;gap:3px}
+#managerMidiInfoToggle211{width:25px;height:25px;min-height:25px;font-size:16px}
+#managerMidiDialog .midi-options206 input{width:14px;height:14px}
+}
 #managerMidiTitles203 table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(11px,1.9vw,15px)}
 #managerMidiTitles203 th,#managerMidiTitles203 td{border-bottom:1px solid #3b4149;padding:7px 3px;text-align:center;overflow-wrap:anywhere}
 #managerMidiTitles203 thead th{background:#242a30;color:#f7d129;vertical-align:bottom}
@@ -611,7 +615,7 @@ body:not(.lyrics-reading) #list{
   [data-manager-tablet] #managerTop210 #timerToggle[aria-pressed=true] {width:max-content;font-size:17px}
   [data-manager-tablet] #medleyNavigator {right:calc(58px + env(safe-area-inset-right))}
   [data-manager-tablet] .version-role-badge {bottom:calc(var(--floating-bottom) + 48px)}
-  [data-manager-tablet] .version-role-badge::after {content:" TABLETTE · 2.10"}
+  [data-manager-tablet] .version-role-badge::after {content:" TABLETTE · 2.11"}
   [data-manager-tablet] body.lyrics-reading>.version-role-badge {display:none}
   [data-manager-tablet] #tabletReadingZoom .tablet-reading-manager {flex:none;white-space:nowrap;line-height:1.2;font-size:10px;font-weight:900;padding:3px 4px;border-radius:6px;color:#f7d129;background:#161c21}
   /* Un texte, deux colonnes dans l'ordre de lecture. Les medleys conservent leurs repères et leur navigation. */
@@ -661,9 +665,9 @@ body:not(.lyrics-reading) #list{
 <div id="managerTop210"><div id="banner" class="banner">Synchro au Manager : en cours</div><button id="timerToggle" type="button" aria-pressed="false" aria-label="Afficher les durées des titres" title="Afficher les durées des titres">⏱</button></div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <div id="moveModeHint205" role="status" hidden></div>
-<nav id="tabletReadingZoom" aria-label="Zoom des paroles"><span class="tablet-reading-manager" title="TS Live Manager Tablette V2.10">MANAGER · 2.10</span><button id="tabletReadingMinus" class="btn dark" type="button" aria-label="Réduire les paroles">−</button><button id="tabletReadingPlus" class="btn" type="button" aria-label="Agrandir les paroles">+</button></nav>
+<nav id="tabletReadingZoom" aria-label="Zoom des paroles"><span class="tablet-reading-manager" title="TS Live Manager Tablette V2.11">MANAGER · 2.11</span><button id="tabletReadingMinus" class="btn dark" type="button" aria-label="Réduire les paroles">−</button><button id="tabletReadingPlus" class="btn" type="button" aria-label="Agrandir les paroles">+</button></nav>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V2.10</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V2.11</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
 <button id="addSongToggle" type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="playlistMenuToggle" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">☰</button>
@@ -687,12 +691,12 @@ body:not(.lyrics-reading) #list{
 <dialog id="managerNameDialog" class="manager-dialog" aria-labelledby="managerNameHeading"><header><h2 id="managerNameHeading">Playlist</h2><button id="managerNameCancel" class="btn dark" type="button" aria-label="Annuler">✕</button></header><form id="managerNameForm"><label for="managerPlaylistName">Nom</label><input id="managerPlaylistName" required maxlength="120" type="text" autocomplete="off"><div class="manager-actions"><button class="btn yellow" type="submit">Enregistrer</button></div></form></dialog>
 <dialog id="managerPositionDialog" class="manager-dialog" aria-labelledby="managerPositionTitle"><header><h2 id="managerPositionTitle"></h2><button id="managerPositionCancel" class="btn dark" type="button" aria-label="Annuler">✕</button></header><form id="managerPositionForm"><label for="managerPositionInput">Position dans la playlist</label><input id="managerPositionInput" type="number" inputmode="numeric" min="1" step="1" required><p id="managerPositionHelp" class="manager-status"></p><p id="managerFixedVcPc187" class="manager-status"></p><div id="managerReassignVc188" style="border-top:1px solid #3b4149;border-bottom:1px solid #3b4149;padding:8px 0;margin:6px 0"><label for="managerReservedVc188">Réutiliser le PC d’un ancien titre</label><select id="managerReservedVc188"><option value="">Aucun PC réservé</option></select><label id="managerReleaseVcLabel188" hidden><input id="managerReleaseVc188" type="checkbox">Libérer mon PC actuel (seulement s’il n’est pas utilisé sur le VC-Touch)</label><div class="manager-actions"><button type="button" class="btn yellow" id="managerApplyReservedVc188" disabled>Réattribuer le PC</button></div><p id="managerReassignVcStatus188" class="manager-status" role="status"></p></div><label><input id="managerAlesisPC" type="checkbox">Envoyer un PC à l’Alesis pour ce morceau</label><label for="managerAlesisPreset">PC Alesis (optionnel, vide = numéro de titre)</label><input id="managerAlesisPreset" type="number" inputmode="numeric" min="0" max="127" step="1"><p id="managerPositionError" class="manager-status error" role="alert"></p><div class="manager-actions"><button class="btn yellow" type="submit">Enregistrer</button></div></form></dialog>
 <dialog id="managerRestoreDialog" class="manager-dialog" aria-labelledby="managerRestoreHeading"><header><h2 id="managerRestoreHeading">Restaurer</h2><button id="managerRestoreClose" type="button" class="btn dark" aria-label="Fermer">✕</button></header><label><input id="managerRestoreReplace" type="checkbox">Remplacer aussi les paroles et formatages actuels</label><p class="manager-status">Une copie de sécurité est créée avant toute restauration. Sans cette option, les textes et formats actuels différents sont conservés.</p><div class="manager-actions"><button id="managerRestoreLatest" class="btn yellow" type="button" disabled>Dernier SAVE TOUT</button><button id="managerRestoreAuto" class="btn dark" type="button" disabled>Sauvegarde auto</button><button id="managerRestoreFileBtn" class="btn dark" type="button">Fichier JSON</button><input id="managerRestoreFile" type="file" accept=".json,application/json" hidden style="display:none"><button id="managerRestoreBefore" class="btn dark" type="button" disabled>↶ Avant la restauration</button></div><p id="managerRestoreStatus" class="manager-status error" role="status"></p></dialog>
-<dialog id="managerMidiDialog" class="manager-dialog" aria-labelledby="managerMidiHeading"><header><h2 id="managerMidiHeading">MIDI PART</h2><button id="managerMidiGuideOpen194" class="btn yellow" type="button" aria-label="Guide de connexion tablette et VC Touch" title="Guide TAB/VCT">?</button><button id="managerMidiConnect" type="button" class="btn yellow" title="Connecter une sortie MIDI">PLUG MIDI</button><button id="managerBleConnect185" type="button" class="btn yellow" title="Connecter Bluetooth MIDI">PLUG BLUETOOTH</button><button id="managerMidiClose" class="btn dark" aria-label="Fermer" type="button">✕</button></header><div class="midi-options206"><label title="Activer les messages MIDI"><input id="managerMidiEnabled" type="checkbox" aria-label="Activer les messages MIDI"><span>Mess Midi</span></label><label title="Horloge Alesis : suivre le BPM du titre actif"><input id="managerMidiClockEnabled" type="checkbox" checked aria-label="Horloge Alesis : suivre le BPM du titre actif"><span>Horloge Alexis</span></label><label title="Tempo direct VC Touch (Bluetooth)"><input id="managerVcTempoDirect186" type="checkbox" checked aria-label="Tempo direct VC Touch (Bluetooth)"><span>Tempo VCT</span></label></div><details id="managerMidiInfo206"><summary title="Explications MIDI" aria-label="Explications MIDI">ℹ</summary><div><p class="manager-status">Tempo VCT : envoie directement le BPM au VC Touch, qui conserve son tempo lorsque le Manager est déconnecté. Décoche cette option pour revenir à l’horloge Bluetooth classique. La transmission de l’horloge vers l’Alesis dépend de la sortie et du câblage choisis.</p><p class="manager-status">Double-clique ou touche deux fois le BPM du titre pour changer le tempo en direct. L’horloge va vers la sortie Alesis choisie, même sans changement de kit. Le PC (canal 1) reste réservé aux titres cochés.</p></div></details>
+<dialog id="managerMidiDialog" class="manager-dialog" aria-labelledby="managerMidiHeading"><div class="midi-dialog-top211"><header><h2 id="managerMidiHeading">MIDI PART</h2><button id="managerMidiGuideOpen194" class="btn yellow" type="button" aria-label="Guide de connexion tablette et VC Touch" title="Guide TAB/VCT">?</button><button id="managerMidiConnect" type="button" class="btn yellow" title="Connecter une sortie MIDI">MIDI</button><button id="managerBleConnect185" type="button" class="btn yellow" title="Connecter Bluetooth MIDI">BLUETOOTH</button><button id="managerMidiClose" class="btn dark" aria-label="Fermer" type="button">✕</button></header><div class="midi-tabs211" role="tablist" aria-label="Onglets MIDI"><button id="managerMidiSettingsTab211" class="btn" type="button" role="tab" aria-selected="true" aria-controls="managerMidiSettings211">SETTINGS</button><button id="managerMidiTitlesOpen203" class="btn" type="button" role="tab" aria-selected="false" aria-controls="managerMidiTitles203" tabindex="-1">PC / CC</button></div></div><section id="managerMidiSettings211" role="tabpanel" aria-labelledby="managerMidiSettingsTab211"><div class="midi-options206"><label title="Activer les messages MIDI"><input id="managerMidiEnabled" type="checkbox" aria-label="Activer les messages MIDI"><span>Mess Midi</span></label><label title="Horloge Alesis : suivre le BPM du titre actif"><input id="managerMidiClockEnabled" type="checkbox" checked aria-label="Horloge Alesis : suivre le BPM du titre actif"><span>Horloge Alexis</span></label><label title="Tempo direct VC Touch (Bluetooth)"><input id="managerVcTempoDirect186" type="checkbox" checked aria-label="Tempo direct VC Touch (Bluetooth)"><span>Tempo VCT</span></label><button id="managerMidiInfoToggle211" type="button" aria-controls="managerMidiInfo206" aria-expanded="false" title="Explications MIDI" aria-label="Explications MIDI">ℹ</button></div><div id="managerMidiInfo206" hidden><p class="manager-status">Tempo VCT : envoie directement le BPM au VC Touch, qui conserve son tempo lorsque le Manager est déconnecté. Décoche cette option pour revenir à l’horloge Bluetooth classique. La transmission de l’horloge vers l’Alesis dépend de la sortie et du câblage choisis.</p><p class="manager-status">Double-clique ou touche deux fois le BPM du titre pour changer le tempo en direct. L’horloge va vers la sortie Alesis choisie, même sans changement de kit. Le PC (canal 1) reste réservé aux titres cochés.</p></div>
 <div class="manager-midi-device"><strong>VC Touch · CH 7</strong><label>Sortie<select id="midiOut_vc"><option value="auto">Auto (1 sortie)</option><option value="off">Aucune</option></select></label><label>Convention initiale<select id="midiOffset_vc"><option value="0">PC 01</option><option value="1">PC 00</option></select></label><button id="managerVcAlign192" class="btn yellow" type="button" hidden style="display:none;grid-column:1/-1">Corriger le décalage : SONG 01 = PC 00</button><p id="managerVcAlignStatus192" class="manager-status" role="status" style="grid-column:1/-1" hidden></p></div>
 <div class="manager-midi-device"><strong>AX8 · CH 8</strong><label>Sortie<select id="midiOut_ax"><option value="auto">Auto (1 sortie)</option><option value="off">Aucune</option></select></label><label>Preset 01<select id="midiOffset_ax"><option value="0">PC 01</option><option value="1">PC 00</option></select></label></div>
 <div class="manager-midi-device"><strong>Alesis Strike MultiPad · CH 1</strong><label>Sortie<select id="midiOut_alesis"><option value="auto">Auto (1 sortie)</option><option value="off">Aucune</option></select></label><label>Preset 01<select id="midiOffset_alesis"><option value="0">PC 01</option><option value="1">PC 00</option></select></label></div>
-<p id="managerVcPcStatus187" class="manager-status" role="status"></p><details id="managerVcPcReserved187" hidden><summary id="managerVcPcReservedTitle187">PC réservés</summary><p id="managerVcPcReservedList187" class="manager-status" style="white-space:pre-line"></p></details><p id="managerMidiStatus" class="manager-status" role="status"></p><p id="managerMidiLast" class="manager-status"></p><p id="managerMidiClockStatus" class="manager-status" role="status"></p><button id="managerMidiTitlesOpen203" class="btn yellow" type="button">Titres actifs · PC / CC</button></dialog>
-<dialog id="managerMidiTitles203" class="manager-dialog" aria-labelledby="managerMidiTitlesHeading203"><header><h2 id="managerMidiTitlesHeading203">Titres actifs · MIDI</h2><button id="managerMidiTitlesClose203" class="btn dark" type="button">Retour MIDI</button></header><p id="managerMidiTitlesCount203" class="manager-status" role="status"></p><p id="managerMidiTitlesRoutes203" class="manager-status"></p><p id="managerMidiTitlesInfo203" class="manager-status">PC VC Touch fixe ; PC AX8 selon la position dans chaque playlist. Alesis : PC uniquement si coché pour le titre. Aucun CC par titre configuré dans le Manager ; le tempo direct VC Touch est envoyé séparément en SysEx. Consultation uniquement.</p><table aria-label="Program Changes par titre"><thead><tr><th scope="col">Titre</th><th scope="col">VC Touch<small>CH 7</small></th><th scope="col">AX8<small>CH 8</small></th><th scope="col">Alesis<small>CH 1</small></th></tr></thead><tbody id="managerMidiTitlesBody203"></tbody></table></dialog>
+<p id="managerVcPcStatus187" class="manager-status" role="status"></p><details id="managerVcPcReserved187" hidden><summary id="managerVcPcReservedTitle187">PC réservés</summary><p id="managerVcPcReservedList187" class="manager-status" style="white-space:pre-line"></p></details><p id="managerMidiStatus" class="manager-status" role="status"></p><p id="managerMidiLast" class="manager-status"></p><p id="managerMidiClockStatus" class="manager-status" role="status"></p></section>
+<section id="managerMidiTitles203" role="tabpanel" aria-labelledby="managerMidiTitlesOpen203" hidden><p id="managerMidiTitlesCount203" class="manager-status" role="status"></p><p id="managerMidiTitlesRoutes203" class="manager-status"></p><p id="managerMidiTitlesInfo203" class="manager-status">PC VC Touch fixe ; PC AX8 selon la position dans chaque playlist. Alesis : PC uniquement si coché pour le titre. Aucun CC par titre configuré dans le Manager ; le tempo direct VC Touch est envoyé séparément en SysEx. Consultation uniquement.</p><table aria-label="Program Changes par titre"><thead><tr><th scope="col">Titre</th><th scope="col">VC Touch<small>CH 7</small></th><th scope="col">AX8<small>CH 8</small></th><th scope="col">Alesis<small>CH 1</small></th></tr></thead><tbody id="managerMidiTitlesBody203"></tbody></table></section></dialog>
 <dialog id="managerMidiGuide194" class="manager-dialog" aria-labelledby="managerMidiGuideTitle194">
 <header><h2 id="managerMidiGuideTitle194">Guide tablette ↔ VC Touch</h2><button id="managerMidiGuideClose194" class="btn dark" type="button">Retour MIDI</button></header>
 <p class="guide-flow194">GALAXY TAB · TS PLAYLIST LIVE ↔ BLUETOOTH MIDI ↔ VC TOUCH</p>
@@ -705,7 +709,7 @@ body:not(.lyrics-reading) #list{
 </ol></section>
 <section><h3>2. Sur la tablette</h3><ol>
 <li>Ouvre le Manager dans Chrome. Ne laisse pas un autre Manager connecté en Bluetooth MIDI au VC Touch.</li>
-<li>Menu MIDI → <strong>PLUG BLUETOOTH</strong> → choisir <strong>VC-touch BLE MIDI</strong>. Vérifie « Bluetooth MIDI connecté ».</li>
+<li>Menu MIDI → <strong>BLUETOOTH</strong> → choisir <strong>VC-touch BLE MIDI</strong>. Vérifie « Bluetooth MIDI connecté ».</li>
 <li>Coche <strong>Mess Midi</strong> et <strong>Tempo VCT</strong>.</li>
 <li><strong>VC Touch · CH 7</strong> : Sortie = VC-touch BLE MIDI. Convention PC 00.</li>
 <li>Coche <strong>Horloge Alexis</strong>. Dans <strong>Alesis Strike MultiPad · CH 1 → Sortie</strong>, choisis aussi <strong>VC-touch BLE MIDI</strong>. Ces libellés de l’interface servent au tempo direct, sans autre appareil nécessaire.</li>
@@ -3783,7 +3787,7 @@ function togglePlaylistArchive(item){
     managerFooterButtons();lastSignature="";render(currentPayload||{available:false},currentCached);refreshPlaylistManager();
   }catch(error){managerListStatus("Impossible : "+String(error.message||error),true);}
 }
-// Manager V2.10: les PC du VC-Touch sont des identifiants de Song, pas des positions.
+// Manager V2.11: les PC du VC-Touch sont des identifiants de Song, pas des positions.
 const VC_SONG_MAX_PC187=98; // Le firmware VC-Touch dispose de 99 Songs (PC 0–98).
 let vcPcView187=null;
 function vcPcText187(pc){return Number.isInteger(pc)?"PC "+String(pc).padStart(2,"0"):"PC —";}
@@ -4473,7 +4477,8 @@ function refreshMidiControls(){
   $("managerMidiStatus").textContent=midiStatusText||(midiAccess?ports.length+" sortie(s) MIDI détectée(s)":"MIDI non connecté");
   $("managerMidiLast").textContent=midiLastSent;$("managerMidiClockStatus").textContent=midiClockStatus;
   const midiMenu=$("managerMidiMenu"),midiActive=Boolean(midiAccess&&enabled.checked);midiMenu.dataset.midiActive=String(midiActive);midiMenu.setAttribute("aria-label",midiActive?"Réglages MIDI · actifs":"Réglages MIDI");midiMenu.title=midiMenu.getAttribute("aria-label");
-  const bleButton=$("managerBleConnect185");if(bleButton){bleButton.textContent=bleMidiAccess185?"UNPLUG BLUETOOTH":"PLUG BLUETOOTH";bleButton.title=bleMidiAccess185?"Déconnecter Bluetooth MIDI":"Connecter Bluetooth MIDI";}
+  const bleButton=$("managerBleConnect185");if(bleButton){bleButton.textContent=bleMidiAccess185?"BLUETOOTH ✓":"BLUETOOTH";bleButton.setAttribute("aria-pressed",String(Boolean(bleMidiAccess185)));bleButton.title=bleMidiAccess185?"Déconnecter Bluetooth MIDI":"Connecter Bluetooth MIDI";}
+  if($("managerMidiDialog").open&&!$("managerMidiTitles203").hidden)refreshMidiTitles203();
 }
 const BLE_MIDI_SERVICE185="03b80e5a-ede8-4b33-a751-6ce34ec4c700",BLE_MIDI_IO185="7772e5db-3868-4112-a1a9-f2669d106bf3";
 let bleMidiAccess185=null,bleConnecting185=false;
@@ -4653,7 +4658,19 @@ function refreshMidiTitles203(){
   if(!lists.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;td.textContent="Aucun titre actif disponible.";tr.append(td);frag.append(tr);}
   body.replaceChildren(frag);
 }
-function openManagerMidi(){$("managerMidiInfo206").open=false;$("managerMidiDialog").showModal();refreshMidiControls();}
+function showMidiTab211(titles=false,focus=false){
+  const settingsTab=$("managerMidiSettingsTab211"),titlesTab=$("managerMidiTitlesOpen203");
+  settingsTab.setAttribute("aria-selected",String(!titles));settingsTab.tabIndex=titles?-1:0;
+  titlesTab.setAttribute("aria-selected",String(titles));titlesTab.tabIndex=titles?0:-1;
+  $("managerMidiSettings211").hidden=titles;$("managerMidiTitles203").hidden=!titles;
+  if(titles)refreshMidiTitles203();
+  $("managerMidiDialog").scrollTop=0;
+  if(focus)(titles?titlesTab:settingsTab).focus();
+}
+function toggleMidiInfo211(open=$("managerMidiInfo206").hidden){
+  $("managerMidiInfo206").hidden=!open;$("managerMidiInfoToggle211").setAttribute("aria-expanded",String(open));
+}
+function openManagerMidi(){toggleMidiInfo211(false);showMidiTab211(false);$("managerMidiDialog").showModal();refreshMidiControls();}
 
 function render(payload,cached=false){
   let source=catalogPlaylist(activePlaylist,payload);
@@ -5109,8 +5126,16 @@ $("managerVcAlign192").onclick=applyVcConvention192;
 $("managerMidiClose").onclick=()=>$("managerMidiDialog").close();
 $("managerMidiGuideOpen194").onclick=()=>{const guide=$("managerMidiGuide194");if(!guide.open){guide.showModal();guide.scrollTop=0;}};
 $("managerMidiGuideClose194").onclick=()=>$("managerMidiGuide194").close();
-$("managerMidiTitlesOpen203").onclick=()=>{const dialog=$("managerMidiTitles203");if(!dialog.open){refreshMidiTitles203();dialog.showModal();dialog.scrollTop=0;}};
-$("managerMidiTitlesClose203").onclick=()=>$("managerMidiTitles203").close();
+$("managerMidiSettingsTab211").onclick=()=>showMidiTab211(false);
+$("managerMidiTitlesOpen203").onclick=()=>showMidiTab211(true);
+$("managerMidiInfoToggle211").onclick=()=>toggleMidiInfo211();
+for(const id of ["managerMidiSettingsTab211","managerMidiTitlesOpen203"]){
+  $(id).addEventListener("keydown",event=>{
+    if(!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
+    event.preventDefault();
+    showMidiTab211(event.key==="End"||(event.key!=="Home"&&id==="managerMidiSettingsTab211"),true);
+  });
+}
 $("managerMidiConnect").onclick=connectManagerMidi;
 $("managerBleConnect185").onclick=connectBleMidi185;
 $("managerMidiEnabled").onchange=saveMidiSettings;
