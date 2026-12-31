@@ -516,7 +516,7 @@ body:not(.lyrics-reading) #list{
   [data-manager-tablet] #timerToggle[aria-pressed=true] {width:max-content}
   [data-manager-tablet] #medleyNavigator {right:calc(58px + env(safe-area-inset-right))}
   [data-manager-tablet] .version-role-badge {bottom:calc(var(--floating-bottom) + 48px)}
-  [data-manager-tablet] .version-role-badge::after {content:" TABLETTE · 1.88"}
+  [data-manager-tablet] .version-role-badge::after {content:" TABLETTE · 1.89"}
   [data-manager-tablet] body.lyrics-reading>.version-role-badge {display:none}
   [data-manager-tablet] #tabletReadingZoom .tablet-reading-manager {flex:none;white-space:nowrap;line-height:1.2;font-size:10px;font-weight:900;padding:3px 4px;border-radius:6px;color:#f7d129;background:#161c21}
   /* Un texte, deux colonnes dans l'ordre de lecture. Les medleys conservent leurs repères et leur navigation. */
@@ -565,9 +565,9 @@ body:not(.lyrics-reading) #list{
 <span class="version-role-badge" aria-label="Version manager">MANAGER</span>
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
-<nav id="tabletReadingZoom" aria-label="Zoom des paroles"><span class="tablet-reading-manager" title="TS Live Manager Tablette V1.88">MANAGER · 1.88</span><button id="tabletReadingMinus" class="btn dark" type="button" aria-label="Réduire les paroles">−</button><button id="tabletReadingPlus" class="btn" type="button" aria-label="Agrandir les paroles">+</button></nav>
+<nav id="tabletReadingZoom" aria-label="Zoom des paroles"><span class="tablet-reading-manager" title="TS Live Manager Tablette V1.89">MANAGER · 1.89</span><button id="tabletReadingMinus" class="btn dark" type="button" aria-label="Réduire les paroles">−</button><button id="tabletReadingPlus" class="btn" type="button" aria-label="Agrandir les paroles">+</button></nav>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.88</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.89</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
 <button id="addSongToggle" type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="playlistMenuToggle" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">☰</button>
@@ -2228,8 +2228,8 @@ function selectSong(id,fromNext=false){
   state.open=fromNext||state.id!==id||!state.open;
   state.id=id;
   medleyClockPart=0;
-  // Retire les anciens ticks avant les Program Change éventuels sur la même sortie.
-  updateMidiClockForSelection();
+  // Retire les anciens ticks et réarme le tempo direct, même si on sélectionne à nouveau le même Song.
+  updateMidiClockForSelection(true);
   // MIDI is an independent local action, never conditional on the cloud write.
   try{sendMidiPreset(entry);}catch(_){midiStatusText="MIDI : vérifie les sorties.";refreshMidiControls();}
   try{publishStageSelection(id);}catch(_){stageStatus("Synchro des Viewers en attente.");}
@@ -3594,7 +3594,7 @@ function togglePlaylistArchive(item){
     managerFooterButtons();lastSignature="";render(currentPayload||{available:false},currentCached);refreshPlaylistManager();
   }catch(error){managerListStatus("Impossible : "+String(error.message||error),true);}
 }
-// Manager V1.88: les PC du VC-Touch sont des identifiants de Song, pas des positions.
+// Manager V1.89: les PC du VC-Touch sont des identifiants de Song, pas des positions.
 const VC_SONG_MAX_PC187=98; // Le firmware VC-Touch dispose de 99 Songs (PC 0–98).
 let vcPcView187=null;
 function vcPcText187(pc){return Number.isInteger(pc)?"PC "+String(pc).padStart(2,"0"):"PC —";}
@@ -4023,8 +4023,8 @@ function startMidiClock(port,bpm){
 // Le protocole Sixeight VC_SET_TEMPO (103) change le BPM global et son horloge matérielle.
 function isVcBle186(port){return !!port&&String(port.id).startsWith("ble-midi:")&&/^VC[- ]?touch(?: BLE MIDI)?[ ·]*Bluetooth MIDI$/i.test(port.name||"");}
 function vcTempoMessage186(bpm){return [0xf0,0x7d,0x68,0x7f,0x01,0x67,(bpm>>7)&0x7f,bpm&0x7f,0,0xf7];}
-function startVcTempo186(port,bpm,selection){
-  if(midiClock?.directVc&&midiClock.port===port&&midiClock.bpm===bpm&&midiClock.selection===selection)return;
+function startVcTempo186(port,bpm,selection,force=false){
+  if(!force&&midiClock?.directVc&&midiClock.port===port&&midiClock.bpm===bpm&&midiClock.selection===selection)return;
   stopMidiClock();
   if(!Number.isInteger(bpm)||bpm<40||bpm>250){
     stopMidiClock("Tempo VC Touch : plage 40–250 BPM");return;
@@ -4032,17 +4032,24 @@ function startVcTempo186(port,bpm,selection){
   const clock={port,bpm,selection,directVc:true,timer:0};midiClock=clock;
   midiClockStatus="Tempo VC Touch : "+bpm+" BPM · en attente d’envoi";
   if($("managerMidiClockStatus"))$("managerMidiClockStatus").textContent=midiClockStatus;
-  // Les PC de changement de morceau sont mis en file avant cette commande.
-  clock.timer=setTimeout(()=>{
+  // La sélection d'une Song peut prendre du temps sur le pédalier. Répéter
+  // le même tempo est idempotent (le firmware ignore une valeur identique).
+  // Les rappels sont annulés à chaque nouvelle sélection/BPM/déconnexion.
+  const delays=[160,350,500];
+  let attempt=0;
+  function sendAttempt(){
     if(midiClock!==clock||document.hidden)return;
     try{
       port.send(vcTempoMessage186(bpm));
-      midiClockStatus="Tempo VC Touch : "+bpm+" BPM · commande envoyée au Bluetooth";
+      attempt++;
+      midiClockStatus="Tempo VC Touch : "+bpm+" BPM · commande "+attempt+"/3 envoyée au Bluetooth";
       $("managerMidiClockStatus").textContent=midiClockStatus;
+      if(attempt<delays.length)clock.timer=setTimeout(sendAttempt,delays[attempt]);
     }catch(_){stopMidiClock("Tempo VC Touch : erreur de sortie Bluetooth");}
-  },160);
+  }
+  clock.timer=setTimeout(sendAttempt,delays[0]);
 }
-function updateMidiClockForSelection(){
+function updateMidiClockForSelection(forceDirect=false){
   const settings=midiSettings(),entry=renderedSongEntries.get(selectedState().id);
   if(!settings.enabled||settings.clock===false||!midiAccess){stopMidiClock("Horloge Alesis inactive");return;}
   if(document.hidden){stopMidiClock("Horloge Alesis en pause : garde le Manager au premier plan");return;}
@@ -4055,7 +4062,7 @@ function updateMidiClockForSelection(){
   const partTempo=part?normalizeTempo(part.record?.bpm??part.bpm):"";
   const tempo=Number(partTempo||songTempo);
   if(!Number.isFinite(tempo)||tempo<1||tempo>999){stopMidiClock("Tempo non renseigné pour ce morceau");return;}
-  if(settings.vcDirect!==false&&isVcBle186(port))startVcTempo186(port,tempo,selectedState().id+":"+medleyClockPart);
+  if(settings.vcDirect!==false&&isVcBle186(port))startVcTempo186(port,tempo,selectedState().id+":"+medleyClockPart,forceDirect);
   else startMidiClock(port,tempo);
 }
 function setMedleyClockPart(index){
@@ -4662,7 +4669,7 @@ $("managerMidiEnabled").onchange=saveMidiSettings;
 $("managerMidiClockEnabled").onchange=saveMidiSettings;
 $("managerVcTempoDirect186").onchange=saveMidiSettings;
 for(const d of MIDI_DEVICES){$("midiOut_"+d.key).onchange=saveMidiSettings;$("midiOffset_"+d.key).onchange=saveMidiSettings;}
-document.addEventListener("visibilitychange",updateMidiClockForSelection);
+document.addEventListener("visibilitychange",()=>updateMidiClockForSelection());
 window.addEventListener("pagehide",()=>stopMidiClock());
 window.addEventListener("storage",e=>{if(e.key===catalogKey()){lastSignature="";render(currentPayload||{available:false},currentCached);if($("managerPlaylistsDialog").open)refreshPlaylistManager();}});
 
