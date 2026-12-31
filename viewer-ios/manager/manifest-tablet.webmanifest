@@ -1,10 +1,10 @@
 {
   "name": "TS Live Manager Tablette",
   "short_name": "TS Live Tablette",
-  "start_url": "./index.html?mode=tablette&v=205#tablette",
+  "start_url": "./index.html?mode=tablette&v=206#tablette",
   "display": "fullscreen",
   "background_color": "#10151a",
-  "theme_color": "#205830",
+  "theme_color": "#206830",
   "orientation": "any",
   "icons": [
     {
