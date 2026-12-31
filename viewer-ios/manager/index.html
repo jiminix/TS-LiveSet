@@ -360,16 +360,35 @@ body.lyrics-reading .song{scroll-margin-top:calc(var(--top-height) + env(safe-ar
 .song.selected .stage-black-number{display:inline-flex;align-items:center;justify-content:center;min-width:max(18px,calc(24px * var(--playlist-scale)));height:max(18px,calc(24px * var(--playlist-scale)));padding:0 3px;background:#080b0e;color:#fff;border-radius:3px;font-size:calc(13px * var(--playlist-scale));font-weight:900;font-variant-numeric:tabular-nums;flex:none}
 
 /* Local web-manager additions */
-#addSongToggle,#playlistMenuToggle,#managerMidiMenu,#timerToggle{position:fixed;z-index:13;bottom:var(--floating-bottom);width:40px;height:40px;min-height:40px;padding:0;border:1px solid #f7d129;border-radius:50%;background:#161c21;color:#f7d129;box-shadow:0 2px 8px #0009;font-size:23px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+#addSongToggle,#playlistMenuToggle,#managerMidiMenu,#moveModeToggle205,#timerToggle{position:fixed;z-index:13;bottom:var(--floating-bottom);width:40px;height:40px;min-height:40px;padding:0;border:1px solid #f7d129;border-radius:50%;background:#161c21;color:#f7d129;box-shadow:0 2px 8px #0009;font-size:23px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
 #addSongToggle{left:calc(6px + env(safe-area-inset-left))}
 #playlistMenuToggle{left:calc(53px + env(safe-area-inset-left));font-size:23px}
 #playlistMenuToggle:focus-visible{outline:2px solid #fff;outline-offset:2px}
-#managerMidiMenu{left:calc(100px + env(safe-area-inset-left));font-size:11px;letter-spacing:-.02em}
+#managerMidiMenu{left:calc(100px + env(safe-area-inset-left))}
+#managerMidiMenu svg{width:26px;height:26px;pointer-events:none}
+#moveModeToggle205{left:calc(147px + env(safe-area-inset-left));font-size:24px}
+#moveModeToggle205[aria-pressed=true]{background:#f7d129;color:#111}
+#moveModeHint205{flex:none;padding:6px 10px;background:#f7d129;color:#111;font-size:13px;font-weight:800;text-align:center}
+#moveModeHint205[hidden]{display:none!important}
+body.move-mode205 #list>.song{cursor:move}
+body.move-mode205 #list>.song.move-source205{outline:2px solid #f7d129;outline-offset:-2px;background:#4f411b!important;color:#fff}
+body.move-mode205 #list>.song.move-source205 button.num{color:#f7d129}
+body.move-mode205 #list>.sub{display:none!important}
+body.move-mode205 #list .song button{pointer-events:none}
+#moveModeToggle205:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #managerMidiMenu[data-midi-active="true"]::after{content:"";position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%;background:#f7d129;pointer-events:none}
 #managerMidiMenu:focus-visible{outline:2px solid #fff;outline-offset:2px}
-#timerToggle{left:calc(147px + env(safe-area-inset-left));right:calc(53px + env(safe-area-inset-right));margin-inline:auto;transform:none;font-size:21px}
-#addSongToggle[hidden],#playlistMenuToggle[hidden],#managerMidiMenu[hidden],#timerToggle[hidden],#newSongTitle[hidden],.song-duration[hidden]{display:none!important}
-#timerToggle[aria-pressed="true"]{width:max-content;min-width:40px;max-width:calc(100vw - 200px - env(safe-area-inset-left) - env(safe-area-inset-right));padding:0 10px;border-radius:20px;font-size:clamp(15px,4.2vw,20px);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#timerToggle{left:calc(194px + env(safe-area-inset-left));right:calc(53px + env(safe-area-inset-right));margin-inline:auto;transform:none;font-size:21px}
+#addSongToggle[hidden],#playlistMenuToggle[hidden],#managerMidiMenu[hidden],#moveModeToggle205[hidden],#timerToggle[hidden],#newSongTitle[hidden],.song-duration[hidden]{display:none!important}
+#timerToggle[aria-pressed="true"]{width:max-content;min-width:40px;max-width:calc(100vw - 247px - env(safe-area-inset-left) - env(safe-area-inset-right));padding:0 10px;border-radius:20px;font-size:clamp(15px,4.2vw,20px);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:340px){
+#addSongToggle,#playlistMenuToggle,#managerMidiMenu,#moveModeToggle205,#timerToggle,#footerToggle{width:36px;height:36px;min-height:36px}
+#playlistMenuToggle{left:calc(48px + env(safe-area-inset-left))}
+#managerMidiMenu{left:calc(90px + env(safe-area-inset-left))}
+#moveModeToggle205{left:calc(132px + env(safe-area-inset-left))}
+#timerToggle{left:calc(174px + env(safe-area-inset-left));right:calc(48px + env(safe-area-inset-right))}
+#timerToggle[aria-pressed=true]{min-width:36px;max-width:calc(100vw - 222px - env(safe-area-inset-left) - env(safe-area-inset-right));padding:0 6px}
+}
 .song-duration{flex:none;white-space:nowrap;font-size:calc(clamp(12px,3.7vw,16px) * var(--playlist-scale));font-weight:750;font-variant-numeric:tabular-nums;line-height:1.1;color:#d9dee2}
 .song.selected .song-duration{color:#111}
 body.lyrics-reading .song-duration{font-size:12px}
@@ -546,13 +565,13 @@ body:not(.lyrics-reading) #list{
   [data-manager-tablet] .footer-playlist .count {font-size:12px}
   [data-manager-tablet] .footer-actions {max-width:480px;gap:7px}
   [data-manager-tablet] .footer-actions .btn,[data-manager-tablet] .footer-zoom .btn {height:44px;min-height:44px;font-size:16px}
-  [data-manager-tablet] #addSongToggle,[data-manager-tablet] #playlistMenuToggle,[data-manager-tablet] #managerMidiMenu,[data-manager-tablet] #timerToggle,[data-manager-tablet] #footerToggle {width:44px;height:44px;min-height:44px}
-  [data-manager-tablet] #managerMidiMenu {font-size:12px}
-  [data-manager-tablet] #timerToggle {left:calc(151px + env(safe-area-inset-left));right:calc(57px + env(safe-area-inset-right))}
-  [data-manager-tablet] #timerToggle[aria-pressed=true] {width:max-content;max-width:calc(100vw - 208px - env(safe-area-inset-left) - env(safe-area-inset-right))}
+  [data-manager-tablet] #addSongToggle,[data-manager-tablet] #playlistMenuToggle,[data-manager-tablet] #managerMidiMenu,[data-manager-tablet] #moveModeToggle205,[data-manager-tablet] #timerToggle,[data-manager-tablet] #footerToggle {width:44px;height:44px;min-height:44px}
+  [data-manager-tablet] #managerMidiMenu svg {width:29px;height:29px}
+  [data-manager-tablet] #timerToggle {left:calc(198px + env(safe-area-inset-left));right:calc(57px + env(safe-area-inset-right))}
+  [data-manager-tablet] #timerToggle[aria-pressed=true] {width:max-content;max-width:calc(100vw - 255px - env(safe-area-inset-left) - env(safe-area-inset-right))}
   [data-manager-tablet] #medleyNavigator {right:calc(58px + env(safe-area-inset-right))}
   [data-manager-tablet] .version-role-badge {bottom:calc(var(--floating-bottom) + 48px)}
-  [data-manager-tablet] .version-role-badge::after {content:" TABLETTE · 2.04"}
+  [data-manager-tablet] .version-role-badge::after {content:" TABLETTE · 2.05"}
   [data-manager-tablet] body.lyrics-reading>.version-role-badge {display:none}
   [data-manager-tablet] #tabletReadingZoom .tablet-reading-manager {flex:none;white-space:nowrap;line-height:1.2;font-size:10px;font-weight:900;padding:3px 4px;border-radius:6px;color:#f7d129;background:#161c21}
   /* Un texte, deux colonnes dans l'ordre de lecture. Les medleys conservent leurs repères et leur navigation. */
@@ -601,13 +620,15 @@ body:not(.lyrics-reading) #list{
 <span class="version-role-badge" aria-label="Version manager">MANAGER</span>
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
-<nav id="tabletReadingZoom" aria-label="Zoom des paroles"><span class="tablet-reading-manager" title="TS Live Manager Tablette V2.04">MANAGER · 2.04</span><button id="tabletReadingMinus" class="btn dark" type="button" aria-label="Réduire les paroles">−</button><button id="tabletReadingPlus" class="btn" type="button" aria-label="Agrandir les paroles">+</button></nav>
+<div id="moveModeHint205" role="status" hidden></div>
+<nav id="tabletReadingZoom" aria-label="Zoom des paroles"><span class="tablet-reading-manager" title="TS Live Manager Tablette V2.05">MANAGER · 2.05</span><button id="tabletReadingMinus" class="btn dark" type="button" aria-label="Réduire les paroles">−</button><button id="tabletReadingPlus" class="btn" type="button" aria-label="Agrandir les paroles">+</button></nav>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V2.04</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V2.05</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
 <button id="addSongToggle" type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="playlistMenuToggle" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">☰</button>
-<button id="managerMidiMenu" type="button" aria-label="Réglages MIDI" title="Réglages MIDI">MIDI</button>
+<button id="managerMidiMenu" type="button" aria-label="Réglages MIDI" title="Réglages MIDI"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="16" cy="16" r="13" stroke-width="1.8"/><path d="M12 5.2v2.6h8V5.2" stroke-width="1.5" stroke-linejoin="round"/><g fill="currentColor" stroke="none"><circle cx="7.5" cy="16" r="2"/><circle cx="10" cy="22.2" r="2"/><circle cx="16" cy="24.8" r="2"/><circle cx="22" cy="22.2" r="2"/><circle cx="24.5" cy="16" r="2"/></g></svg></button>
+<button id="moveModeToggle205" type="button" aria-label="Déplacer des titres" title="Déplacer des titres" aria-pressed="false">↕</button>
 <button id="timerToggle" type="button" aria-pressed="false" aria-label="Afficher les durées des titres" title="Afficher les durées des titres">⏱</button>
 <nav id="medleyNavigator" aria-label="Navigation dans le medley" hidden>
   <button id="medleyPrev" class="btn dark" type="button" aria-label="Morceau précédent du medley" title="Précédent">‹</button>
@@ -1235,7 +1256,8 @@ function setFooterVisible(visible,persist=true){
   const footer=$("viewerFooter"),toggle=$("footerToggle");
   footer.hidden=!visible;
   document.body.classList.toggle("viewer-bars-hidden",!visible);
-  $("addSongToggle").hidden=$("playlistMenuToggle").hidden=$("managerMidiMenu").hidden=$("timerToggle").hidden=!visible;
+  $("addSongToggle").hidden=$("playlistMenuToggle").hidden=$("managerMidiMenu").hidden=$("moveModeToggle205").hidden=$("timerToggle").hidden=!visible;
+  if(!visible)exitMoveMode205();
   toggle.textContent=visible?"−":"+";
   toggle.setAttribute("aria-expanded",String(visible));
   const label=visible?"Masquer les bandeaux":"Afficher les bandeaux";
@@ -2847,6 +2869,7 @@ function readLocalAddedSongs(playlist,strict=false){
   }catch(error){if(strict)throw error;return [];}
 }
 function openNewSong(){
+  exitMoveMode205();
   if(editingLyrics)return;
   const code=backupCode();if(!code)return;
   const id="web-"+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2));
@@ -3446,11 +3469,15 @@ function quickStageDelete(){
   const target=quickStageTarget,ctx=quickStageContext();
   if(!target||!ctx||!renderedSongEntries.has(target.id))return;
   const song=ctx.entry.song,title=String(song.title||"Morceau");
-  if(!window.confirm("Supprimer « "+title+" » de "+deletedPlaylistName(target.playlist)+" ? Tu pourras le restaurer dans l’historique."))return;
+  const payload=currentPayload||ctx.entry.payload||{available:false};
+  const releasePlan=deletedVcPlan205(target.id,target.playlist,payload);
+  const pcNotice=releasePlan?("\n"+vcPcText187(releasePlan.pc)+" sera libéré pour un autre titre (l'ancien titre reste dans l’historique)."):"";
+  if(!window.confirm("Supprimer « "+title+" » de "+deletedPlaylistName(target.playlist)+" ? Tu pourras le restaurer dans l’historique."+pcNotice))return;
   const status=$("quickStageStatus");
   try{
     if(target.code!==backupCode()||target.playlist!==activePlaylist)throw Error("La playlist a changé.");
     markSongDeleted(song,target.playlist,target.code);markPlaylistModified(target.playlist);
+    if(releasePlan)try{releaseDeletedVc205(target.id,payload,target.code,releasePlan.pc);}catch(error){status.textContent="Titre supprimé ; PC conservé en réserve : "+String(error.message||error);status.hidden=false;}
   }catch(error){status.textContent="Suppression impossible : "+String(error.message||error);status.hidden=false;return;}
   if(selectedState().id===target.id){selectedState().id=null;selectedState().open=false;}
   expanded.delete(target.id);
@@ -3648,7 +3675,7 @@ function managerFooterButtons(){
 function activateManagerPlaylist(key,closeMenu=true){
   const list=catalogPlaylist(key);if(!list||list.archived)return;
   if(editingLyrics)return;
-  activePlaylist=key;selectedState();expanded.clear();lastSignature="";
+  exitMoveMode205();activePlaylist=key;selectedState();expanded.clear();lastSignature="";
   managerFooterButtons();
   medleyClockPart=0;
   if(closeMenu&&$("managerPlaylistsDialog").open)$("managerPlaylistsDialog").close();
@@ -3657,6 +3684,7 @@ function activateManagerPlaylist(key,closeMenu=true){
 }
 function openPlaylistManager(){
   if(editingLyrics)return;
+  exitMoveMode205();
   refreshPlaylistManager();
   if(!$("managerPlaylistsDialog").open)$("managerPlaylistsDialog").showModal();
   refreshCompleteBackupInfo();
@@ -3716,7 +3744,7 @@ function togglePlaylistArchive(item){
     managerFooterButtons();lastSignature="";render(currentPayload||{available:false},currentCached);refreshPlaylistManager();
   }catch(error){managerListStatus("Impossible : "+String(error.message||error),true);}
 }
-// Manager V2.04: les PC du VC-Touch sont des identifiants de Song, pas des positions.
+// Manager V2.05: les PC du VC-Touch sont des identifiants de Song, pas des positions.
 const VC_SONG_MAX_PC187=98; // Le firmware VC-Touch dispose de 99 Songs (PC 0–98).
 let vcPcView187=null;
 function vcPcText187(pc){return Number.isInteger(pc)?"PC "+String(pc).padStart(2,"0"):"PC —";}
@@ -3773,9 +3801,11 @@ function allocateVcPrograms187(previous,rows,offset){
     const title=String(row.title||"Morceau"),known=byId.get(id);
     if(known){known.title=title;continue;}
     const preferred=row.position-reg.offset;
-    const pc=first&&Number.isInteger(preferred)&&preferred>=0&&preferred<=VC_SONG_MAX_PC187&&!used.has(preferred)?preferred:candidates.find(n=>!used.has(n));
+    const released=[...(reg.retired||[])].reverse().find(x=>x.id===id&&x.releasedForReuse205===true&&!used.has(x.pc));
+    const pc=first&&Number.isInteger(preferred)&&preferred>=0&&preferred<=VC_SONG_MAX_PC187&&!used.has(preferred)?preferred:released?released.pc:candidates.find(n=>!used.has(n));
     if(pc===undefined){unassigned.push({id,title});continue;}
     const item={id,pc,title};reg.records.push(item);byId.set(id,item);used.add(pc);
+    if(reg.retired)reg.retired=reg.retired.map(x=>x.releasedForReuse205===true&&x.pc===pc&&!x.toId?{...x,toId:id,toTitle:title}:x);
   }
   return {reg,byId,active,unassigned};
 }
@@ -3816,7 +3846,33 @@ function refreshVcPcSummary187(){
   $("managerVcPcReservedList187").textContent=reserved.map(x=>vcPcText187(x.pc)+" — "+x.title).join("\n");
   details.hidden=!reserved.length;
 }
-// Une réservation peut être transférée seulement par une action explicite.
+// Release only after an explicit local deletion, never merely because a cloud list is absent.
+function deletedVcPlan205(id,playlist,payload){
+  try{
+    const code=backupCode(),reg=readVcRegistry187(catalogState(code,true)),record=reg?.records.find(x=>!x.reservedOnly&&x.id===String(id));
+    if(!record)return null;
+    const lists=managerCatalog(payload,true);
+    if(lists.some(list=>list.key!==playlist&&playlistSongs(list.key,payload).some(song=>String(song.id)===String(id))))return null;
+    // An unavailable known source may still contain the same id; retain the reservation.
+    if(lists.some(list=>list.key!==playlist&&!list.available&&list.sourceId))return null;
+    return record;
+  }catch(_){return null;}
+}
+function releaseDeletedVc205(id,payload,code,expectedPc){
+  if(code!==backupCode())return false;
+  id=String(id);
+  const state=catalogState(code,true),reg=readVcRegistry187(state);
+  const record=reg?.records.find(x=>!x.reservedOnly&&x.id===id&&x.pc===expectedPc);
+  if(!record||managerCatalog(payload,true).some(list=>playlistSongs(list.key,payload).some(song=>String(song.id)===id)))return false;
+  const retired=new Map((reg.retired||[]).map(x=>[retiredVcKey188(x),x]));
+  retired.set(retiredVcKey188(record),{id,pc:record.pc,title:record.title,releasedForReuse205:true});
+  const result={...reg,records:reg.records.filter(x=>x!==record),retired:[...retired.values()]};
+  readVcRegistry187({vcPrograms187:result});
+  state.vcPrograms187=result;
+  localStorage.setItem(catalogKey(code),JSON.stringify(state));
+  scheduleAutoBackup();return true;
+}
+// Une réservation ancienne peut être transférée seulement par une action explicite.
 function retiredVcKey188(item){return JSON.stringify([item.id,item.pc]);}
 function vcDeletedPcHistory188(id){
   const current=currentVcPc187(id);
@@ -3824,7 +3880,8 @@ function vcDeletedPcHistory188(id){
   try{
     const history=readVcRegistry187(catalogState(backupCode(),true))?.retired||[];
     const transfer=[...history].reverse().find(x=>x.id===String(id)&&x.toTitle);
-    return transfer?" · "+vcPcText187(transfer.pc)+" réattribué à "+transfer.toTitle:"";
+    const released=[...history].reverse().find(x=>x.id===String(id)&&x.releasedForReuse205);
+    return transfer?" · "+vcPcText187(transfer.pc)+" réattribué à "+transfer.toTitle:released?" · "+vcPcText187(released.pc)+" libéré":"";
   }catch(_){return "";}
 }
 function transferVcReserved188(reg,active,id,title,pc,releaseCurrent,reserveId){
@@ -3943,7 +4000,7 @@ function moveIdToPosition(ids,id,position){
   const result=ids.slice();result.splice(from,1);result.splice(position-1,0,id);return result;
 }
 // Both the numbered editor and the long-press arrows use the same persistent order.
-function applyPlaylistReorder(order,movedId,afterWrite=null){
+function applyPlaylistReorder(order,movedId,afterWrite=null,sendPreset=true){
   const selected=selectedState().id,oldPosition=renderedSongEntries.get(selected)?.position;
   const savedOrder=catalogPlaylist(activePlaylist)?.meta.order,old=Array.isArray(savedOrder)?savedOrder:[];
   updateCatalog(activePlaylist,{order:[...order,...old.filter(id=>!order.includes(id))]});
@@ -3951,12 +4008,56 @@ function applyPlaylistReorder(order,movedId,afterWrite=null){
   lastSignature="";render(currentPayload||{available:false},currentCached);
   const current=renderedSongEntries.get(selected);
   if(current){
-    if(current.position!==oldPosition)try{sendMidiPreset(current);}catch(_){}
+    if(sendPreset&&current.position!==oldPosition)try{sendMidiPreset(current);}catch(_){}
     try{publishStageSelection(selected);}catch(_){}
   }
   const moved=renderedSongEntries.get(movedId);
   if(moved&&!selectedState().open)moved.row.scrollIntoView({block:"nearest"});
   return moved;
+}
+let moveMode205=null;
+function refreshMoveMode205(){
+  if(moveMode205&&(moveMode205.code!==backupCode()||moveMode205.playlist!==activePlaylist))moveMode205=null;
+  const button=$("moveModeToggle205"),hint=$("moveModeHint205");
+  const source=moveMode205?.source&&renderedSongEntries.get(moveMode205.source);
+  if(moveMode205&&!source)moveMode205.source=null;
+  button.setAttribute("aria-pressed",String(Boolean(moveMode205)));
+  button.title=moveMode205?"Terminer le déplacement":"Déplacer des titres";button.setAttribute("aria-label",button.title);
+  document.body.classList.toggle("move-mode205",Boolean(moveMode205));hint.hidden=!moveMode205;
+  hint.textContent=source?"« "+source.song.title+" » : touche la position de destination.":"Déplacer : touche un titre, puis la position souhaitée. ↕ pour terminer.";
+  for(const entry of renderedSongEntries.values())entry.row.classList.toggle("move-source205",Boolean(source&&source.id===entry.id));
+}
+function exitMoveMode205(){if(moveMode205){moveMode205=null;refreshMoveMode205();}}
+function toggleMoveMode205(){
+  if(moveMode205){exitMoveMode205();return;}
+  if(editingLyrics||$("viewerFooter").hidden||!renderedSongEntries.size)return;
+  moveMode205={code:backupCode(),playlist:activePlaylist,source:null};
+  if(selectedState().open){selectedState().open=false;lastSignature="";render(currentPayload||{available:false},currentCached);}
+  refreshMoveMode205();
+}
+function moveModeChoose205(id){
+  if(!moveMode205||moveMode205.code!==backupCode()||moveMode205.playlist!==activePlaylist||!renderedSongEntries.has(id)){exitMoveMode205();return;}
+  if(!moveMode205.source){moveMode205.source=id;refreshMoveMode205();return;}
+  const source=moveMode205.source;
+  if(source===id){moveMode205.source=null;refreshMoveMode205();return;}
+  try{
+    const ids=[...renderedSongEntries.keys()];
+    if(!ids.includes(source))throw Error("Titre disparu");
+    const order=moveIdToPosition(ids,source,ids.indexOf(id)+1);
+    moveMode205.source=null;
+    applyPlaylistReorder(order,source,null,false);
+    refreshMoveMode205();
+  }catch(error){refreshMoveMode205();$("moveModeHint205").textContent="Déplacement impossible : "+String(error.message||error);}
+}
+function moveModeEvent205(event){
+  if(!moveMode205)return;
+  const row=event.target.closest?.("#list>.song");
+  if(!row)return;
+  if(event.type==="keydown"&&!(event.key==="Enter"||event.key===" "))return;
+  event.stopImmediatePropagation();
+  if(event.type==="pointerdown")return; // Preserve touch scrolling.
+  event.preventDefault();
+  if(event.type==="click"||event.type==="keydown")moveModeChoose205(row.dataset.songId);
 }
 function moveQuickStage(delta){
   const target=quickStageTarget,entry=target&&target.code===backupCode()&&target.playlist===activePlaylist?renderedSongEntries.get(target.id):null;
@@ -4461,14 +4562,14 @@ function render(payload,cached=false){
   const name=source?.name||stagePlaylistName(activePlaylist);
   managerFooterButtons();
   if(!source?.available&&!added.length&&!songs.length){
-    renderedSongEntries=new Map();lastSignature="";
+    renderedSongEntries=new Map();lastSignature="";exitMoveMode205();
     $("list").classList.remove("lyrics-focused");document.body.classList.remove("lyrics-reading");
     updateZoomControls();updateFooterClearance();$("list").innerHTML='<div class="empty">Playlist vide ou indisponible.</div>';
     $("playlistName").textContent=String(name).toUpperCase();$("count").textContent="0 titres";updatePlaylistTotal();updateMidiClockForSelection();saveManagerView();scheduleStageRefresh();return;
   }
   const medleySig=songs.filter(song=>isRemoteMedley(song,payload)).map(song=>[song.id,rawMedleyData(song,payload).titles,rawMedleyData(song,payload).parts.length]);
   const sig=activePlaylist+"|"+JSON.stringify(songs)+"|"+name+"|"+JSON.stringify(medleySig)+"|"+JSON.stringify(songs.map(song=>vcPcView187.byId.get(String(song.id))?.pc??null));
-  if(sig===lastSignature){refreshSelectedInline(payload);updatePlaylistTotal();updateMidiClockForSelection();scheduleStageRefresh();scheduleAutoBackup();return;}
+  if(sig===lastSignature){refreshMoveMode205();refreshSelectedInline(payload);updatePlaylistTotal();updateMidiClockForSelection();scheduleStageRefresh();scheduleAutoBackup();return;}
   lastSignature=sig;
   $("playlistName").textContent=String(name).toUpperCase();
   $("count").textContent=songs.length+" titre"+(songs.length>1?"s":"");
@@ -4558,7 +4659,7 @@ function render(payload,cached=false){
   });
   if(!songs.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Aucun titre dans cette playlist.";frag.append(empty);}
   $("list").replaceChildren(frag);
-  applyLyricsFocus();updatePlaylistTotal();updateMidiClockForSelection();saveManagerView();scheduleStageRefresh();scheduleAutoBackup();
+  refreshMoveMode205();applyLyricsFocus();updatePlaylistTotal();updateMidiClockForSelection();saveManagerView();scheduleStageRefresh();scheduleAutoBackup();
 }
 function setSyncBanner(state){
   if(state===syncBannerState&&state!=="pending")return;
@@ -4736,6 +4837,7 @@ async function importLocalBackup(file){
   finally{$("localBackupFile").value="";}
 }
 function openCode(){
+  exitMoveMode205();
   $("codeInput").value=localStorage.getItem(KEY_CODE)||BOOTSTRAP_CODE;
   setBackupStatus();refreshManagerStageStatus();$("modal").classList.add("show");
 }
@@ -4895,7 +4997,9 @@ $("managerRestoreBefore").onclick=()=>handleManagerRestore("before");
 $("managerRestoreFileBtn").onclick=()=>{$("managerRestoreFile").value="";$("managerRestoreFile").click();};
 $("managerRestoreFile").onchange=e=>{const file=e.target.files?.[0];if(file){if(file.size>100*1024*1024){$("managerRestoreStatus").textContent="Fichier trop volumineux.";return;}handleManagerRestore("file",file);}};
 $("managerResumeAndroid").onclick=resumeAndroidSource;
-$("managerMidiMenu").onclick=openManagerMidi;
+$("managerMidiMenu").onclick=()=>{exitMoveMode205();openManagerMidi();};
+$("moveModeToggle205").onclick=toggleMoveMode205;
+for(const type of ["click","keydown","pointerdown","contextmenu"])$("list").addEventListener(type,moveModeEvent205,true);
 $("managerVcAlign192").onclick=applyVcConvention192;
 $("managerMidiClose").onclick=()=>$("managerMidiDialog").close();
 $("managerMidiGuideOpen194").onclick=()=>{const guide=$("managerMidiGuide194");if(!guide.open){guide.showModal();guide.scrollTop=0;}};
