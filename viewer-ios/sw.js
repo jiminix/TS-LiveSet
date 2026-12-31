@@ -1,4 +1,4 @@
-const CACHE="ts-playlist-viewer-ios-v178";
+const CACHE="ts-playlist-viewer-ios-v201";
 const ASSETS=["./","./index.html","./firebase-config.js","./manifest.webmanifest","./icon.svg","./tequila-viewer.svg","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE)
   .then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
@@ -14,7 +14,7 @@ self.addEventListener("fetch",e=>{
   if(u.pathname===managerPath.slice(0,-1)||u.pathname.startsWith(managerPath))return;
   // Always check the network for the HTML shell so installed web apps update.
   if(e.request.mode==="navigate"||u.pathname.endsWith("/index.html")||u.pathname.endsWith("/")){
-    e.respondWith(fetch(e.request).then(r=>{
+    e.respondWith(fetch(e.request,{cache:"no-store"}).then(r=>{
       if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}
       return r;
     }).catch(()=>caches.match(e.request)));

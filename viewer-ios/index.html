@@ -131,6 +131,9 @@ html:-webkit-full-screen{background:#10151a}
 #footerToggle{position:fixed;z-index:13;right:calc(6px + env(safe-area-inset-right));bottom:var(--floating-bottom);width:40px;height:40px;min-height:40px;padding:0;border:1px solid #f7d129;border-radius:50%;background:#f7d129;color:#111;box-shadow:0 2px 8px #0009;font-size:27px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
 #footerToggle[aria-expanded="true"]{background:#161c21;color:#f7d129}
 #footerToggle:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#viewerFullscreenTip201{position:fixed;z-index:12;right:calc(56px + env(safe-area-inset-right));bottom:var(--floating-bottom);max-width:min(280px,calc(100vw - 76px - env(safe-area-inset-left) - env(safe-area-inset-right)));padding:10px 12px;border-radius:9px;background:#f7d129;color:#10151a;box-shadow:0 2px 9px #000a;font-weight:800;font-size:clamp(13px,3.8vw,16px);line-height:1.25;pointer-events:none}
+#viewerFullscreenTip201::after{content:"";position:absolute;right:-12px;bottom:12px;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:12px solid #f7d129}
+#viewerFullscreenTip201[hidden],body.viewer-bars-hidden #viewerFullscreenTip201{display:none!important}
 @media(max-width:300px){#viewerFooter{grid-template-columns:minmax(86px,1fr) minmax(49px,.6fr);gap:3px}.footer-actions{grid-column:1/-1;grid-row:2;max-width:none}.footer-details{grid-column:2;grid-row:1}}
 @media (max-width:380px){.playname{font-size:18px}.title{font-size:21px}.btn{padding:4px 9px}}
 #lyricsDialog{width:100%;height:100%;height:100dvh;max-width:none;max-height:100%;max-height:100dvh;box-sizing:border-box;margin:0;padding:0;border:0;background:#10151a;color:#fff;overflow:hidden}
@@ -425,8 +428,9 @@ body:not(.lyrics-reading) #list{
 <div id="banner" class="banner">Synchro au Manager : en cours</div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V1.74</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
-<button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><span id="playlistName" class="playname">TS 2026</span><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V2.01</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-describedby="viewerFullscreenTip201" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
+<aside id="viewerFullscreenTip201" role="note">Passez en mode plein écran, ce sera mieux pour le live les copains</aside>
 <button id="addSongToggle" hidden inert type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="timerToggle" type="button" aria-pressed="false" aria-label="Afficher les durées des titres" title="Afficher les durées des titres">⏱</button>
 <nav id="medleyNavigator" aria-label="Navigation dans le medley" hidden>
@@ -982,6 +986,8 @@ function setFooterVisible(visible,persist=true){
   document.body.classList.toggle("viewer-bars-hidden",!visible);
   $("addSongToggle").hidden=true;$("timerToggle").hidden=!visible;
   toggle.textContent=visible?"−":"+";
+  $("viewerFullscreenTip201").hidden=!visible;
+  if(visible)toggle.setAttribute("aria-describedby","viewerFullscreenTip201");else toggle.removeAttribute("aria-describedby");
   toggle.setAttribute("aria-expanded",String(visible));
   const label=visible?"Masquer les bandeaux":"Afficher les bandeaux";
   toggle.setAttribute("aria-label",label);toggle.title=label;
@@ -3552,7 +3558,7 @@ document.addEventListener("webkitfullscreenchange",fullscreenLayoutChanged);
 updateFullscreenButton();
 $("cancelCode").onclick=()=>$("modal").classList.remove("show");
 $("saveCode").onclick=()=>{const c=cleanCode($("codeInput").value);if(!c){return}if(c===backupCode()){$("modal").classList.remove("show");sync();return;}setSyncBanner("pending");localStorage.setItem(KEY_CODE,c);localStorage.removeItem(KEY_CACHE);localStorage.removeItem(KEY_CACHE_CODE);currentPayload=null;currentCached=false;selections={main:{id:null,open:false},progress:{id:null,open:false},fred:{id:null,open:false}};renderedSongEntries=new Map();updatePlaylistTotal();$("modal").classList.remove("show");lastSignature="";resetViewerStage();sync()};
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch(()=>{}));
 // Show the last locally saved playlist immediately, then refresh from the cloud.
 try{
   const savedCode=cleanCode(localStorage.getItem(KEY_CODE)||BOOTSTRAP_CODE);
