@@ -401,6 +401,18 @@ body.move-mode205 #list>.song .song-info .title{white-space:normal;overflow-wrap
 body.viewer-bars-hidden #managerTop210{display:none!important}
 #managerTop210 #timerToggle{position:static;flex:0 0 auto;margin:0;width:30px;height:30px;min-height:30px;font-size:17px}
 #managerTop210 #timerToggle[aria-pressed=true]{width:max-content;min-width:30px;max-width:100%;padding:0 8px;font-size:clamp(12px,3vw,16px)}
+#studioAuto212{flex:none;padding:2px 6px;min-height:28px;background:#202830;color:#f7d129;border:1px solid #59636b;font-size:11px}
+#studioAuto212[hidden]{display:none!important}
+#studioDurationDialog212 header{position:sticky;top:0;background:#14191e;z-index:2;padding-bottom:5px}
+#studioDurationDialog212 .studio-actions212{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#studioDurationDialog212 .studio-actions212 .btn{min-height:35px}
+#studioDurationDialog212 .studio-result212{border-top:1px solid #3b4149;padding:7px 0}
+#studioDurationDialog212 .studio-result212 strong{display:block;color:#f7d129}
+#studioDurationDialog212 .studio-result212 small{display:block;color:#c3c9ce;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+#studioDurationDialog212 .studio-result212 .studio-choose212{display:flex;gap:5px;align-items:center;margin-top:4px}
+#studioDurationDialog212 .studio-result212 .studio-choose212 select{flex:1;min-width:0;font-size:12px}
+#studioDurationDialog212 .studio-result212 .studio-choose212 button{flex:none;padding:4px 7px;min-height:38px}
+
 #addSongToggle[hidden],#playlistMenuToggle[hidden],#managerMidiMenu[hidden],#moveModeToggle205[hidden],#timerToggle[hidden],#newSongTitle[hidden],.song-duration[hidden]{display:none!important}
 #timerToggle[aria-pressed="true"]{border-radius:20px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:340px){
@@ -615,7 +627,7 @@ body:not(.lyrics-reading) #list{
   [data-manager-tablet] #managerTop210 #timerToggle[aria-pressed=true] {width:max-content;font-size:17px}
   [data-manager-tablet] #medleyNavigator {right:calc(58px + env(safe-area-inset-right))}
   [data-manager-tablet] .version-role-badge {bottom:calc(var(--floating-bottom) + 48px)}
-  [data-manager-tablet] .version-role-badge::after {content:" TABLETTE · 2.11"}
+  [data-manager-tablet] .version-role-badge::after {content:" TABLETTE · 2.12"}
   [data-manager-tablet] body.lyrics-reading>.version-role-badge {display:none}
   [data-manager-tablet] #tabletReadingZoom .tablet-reading-manager {flex:none;white-space:nowrap;line-height:1.2;font-size:10px;font-weight:900;padding:3px 4px;border-radius:6px;color:#f7d129;background:#161c21}
   /* Un texte, deux colonnes dans l'ordre de lecture. Les medleys conservent leurs repères et leur navigation. */
@@ -662,12 +674,12 @@ body:not(.lyrics-reading) #list{
 </head>
 <body>
 <span class="version-role-badge" aria-label="Version manager">MANAGER</span>
-<div id="managerTop210"><div id="banner" class="banner">Synchro au Manager : en cours</div><button id="timerToggle" type="button" aria-pressed="false" aria-label="Afficher les durées des titres" title="Afficher les durées des titres">⏱</button></div>
+<div id="managerTop210"><div id="banner" class="banner">Synchro au Manager : en cours</div><button id="studioAuto212" type="button" class="btn" hidden title="Compléter automatiquement les durées studio">AUTO STUDIO</button><button id="timerToggle" type="button" aria-pressed="false" aria-label="Afficher les durées des titres" title="Afficher les durées des titres">⏱</button></div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <div id="moveModeHint205" role="status" hidden></div>
-<nav id="tabletReadingZoom" aria-label="Zoom des paroles"><span class="tablet-reading-manager" title="TS Live Manager Tablette V2.11">MANAGER · 2.11</span><button id="tabletReadingMinus" class="btn dark" type="button" aria-label="Réduire les paroles">−</button><button id="tabletReadingPlus" class="btn" type="button" aria-label="Agrandir les paroles">+</button></nav>
+<nav id="tabletReadingZoom" aria-label="Zoom des paroles"><span class="tablet-reading-manager" title="TS Live Manager Tablette V2.12">MANAGER · 2.12</span><button id="tabletReadingMinus" class="btn dark" type="button" aria-label="Réduire les paroles">−</button><button id="tabletReadingPlus" class="btn" type="button" aria-label="Agrandir les paroles">+</button></nav>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V2.11</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V2.12</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
 <button id="addSongToggle" type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="playlistMenuToggle" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">☰</button>
@@ -678,6 +690,7 @@ body:not(.lyrics-reading) #list{
   <select id="medleyJump" aria-label="Choisir le morceau du medley"></select>
   <button id="medleyNext" class="btn yellow" type="button" aria-label="Morceau suivant du medley" title="Suivant">›</button>
 </nav>
+<dialog id="studioDurationDialog212" class="manager-dialog" aria-labelledby="studioDurationHeading212"><header><h2 id="studioDurationHeading212">Durées studio</h2><button id="studioDurationClose212" type="button" class="btn dark" aria-label="Fermer">✕</button></header><p class="manager-status">Recherche dans le catalogue iTunes (titre, artiste, durée uniquement). Versions live, remix, karaoké et autres variantes écartées. Les durées déjà renseignées ne changent pas. Les versions ambiguës restent à valider ; les medleys peuvent être plus courts que les morceaux complets.</p><div class="studio-actions212"><button id="studioDurationCurrent212" type="button" class="btn yellow">Playlist actuelle</button><button id="studioDurationAll212" type="button" class="btn dark">Toutes les playlists</button><button id="studioDurationStop212" type="button" class="btn dark" disabled>Arrêter</button></div><p id="studioDurationStatus212" class="manager-status" role="status"></p><div id="studioDurationResults212"></div></dialog>
 <dialog id="managerPlaylistsDialog" class="manager-dialog" aria-labelledby="managerPlaylistsHeading">
 <header><h2 id="managerPlaylistsHeading">Playlists</h2><button id="managerPlaylistsClose" class="btn dark" type="button" aria-label="Fermer">✕</button></header>
 <div class="manager-actions"><button id="managerSaveAll" class="btn yellow" type="button">SAVE TOUT</button><button id="managerRestoreOpen" class="btn dark" type="button">↻ RESTAURER</button><button id="managerLibraryOpen" class="btn dark" type="button">Titres +</button><button id="managerAddPlaylist" class="btn red" type="button" aria-label="Ajouter une playlist">+</button></div>
@@ -3062,6 +3075,7 @@ function totalClock(seconds){
 }
 function updatePlaylistTotal(){
   const button=$("timerToggle");
+  $("studioAuto212").hidden=!timerActive;
   button.setAttribute("aria-pressed",String(timerActive));
   let total=0,missing=0;
   for(const entry of renderedSongEntries.values()){
@@ -3091,6 +3105,158 @@ function toggleTimer(){
   timerActive=!timerActive;
   updatePlaylistTotal();
 }
+let studioRun212=null,studioLastRequest212=0;
+function studioKey212(value){
+  return String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
+}
+function studioTitleKey212(title){
+  return studioKey212(String(title??"").replace(/\s*(?:\(|\[| - )\s*(?:\d{4}\s*)?remaster(?:ed)?(?:\s*\d{2,4})?(?:\s*(?:version|edition))?\s*[)\]]?\s*$/i,""));
+}
+const STUDIO_VARIANT212=/\b(?:live|en concert|concert|unplugged|karaoke|tribute|remix|mix|demo|acoustic|acoustique|instrumental|extended|radio edit|single edit|alternate|alternative take|re recorded|re recording|sped up|slowed|rehearsal|backing track|cover version|version longue|mashup|medley|session)\b/i;
+const STUDIO_COLLECTION212=/\b(?:greatest hits|best of|essentials|collection|anthology|compilation|the very best|gold|all time hits|ultimate|singles collection|cream of|definitive|very best|hit singles)\b/i;
+function studioCandidate212(item,task){
+  if(item?.kind!=="song"||!Number.isFinite(item.trackTimeMillis))return null;
+  const seconds=Math.round(item.trackTimeMillis/1000);
+  if(!validDuration(seconds)||seconds<20||seconds>3600)return null;
+  const title=String(item.trackName||"").trim(),artist=String(item.artistName||"").trim(),album=String(item.collectionName||"").trim();
+  if(!title||!artist||!album)return null;
+  const titleKey=studioTitleKey212(title),wanted=studioTitleKey212(task.title),artistKey=studioKey212(artist),wantedArtist=studioKey212(task.artist);
+  const qualifiers=title.match(/(?:\([^)]*\)|\[[^\]]*\]|\s-\s[^-]+$)/g)||[];
+  if(STUDIO_VARIANT212.test(studioKey212(album))||qualifiers.some(q=>STUDIO_VARIANT212.test(studioKey212(q)))||
+      (titleKey!==wanted&&STUDIO_VARIANT212.test(titleKey))||
+      /\b(?:karaoke|tribute|cover band|tribute band|backing track)\b/.test(artistKey))return null;
+  const exact=titleKey===wanted,artistExact=!!wantedArtist&&artistKey===wantedArtist;
+  const tokens=new Set(wanted.split(" ").filter(Boolean)),found=new Set(titleKey.split(" ").filter(Boolean));
+  const common=[...tokens].filter(t=>found.has(t)).length;
+  const similar=common>=2&&common/Math.max(tokens.size,found.size)>=.55;
+  if(!exact&&!similar)return null;
+  if(wantedArtist&&!artistExact&&!exact)return null;
+  let url="";
+  try{const u=new URL(String(item.trackViewUrl||""));if(u.protocol==="https:"&&["music.apple.com","itunes.apple.com"].includes(u.hostname))url=u.href;}catch(_){}
+  const compilation=STUDIO_COLLECTION212.test(studioKey212(album)),date=String(item.releaseDate||"").slice(0,10);
+  return {title,artist,album,seconds,url,date,exact,artistExact,compilation};
+}
+function studioMatches212(items,task){
+  const found=(Array.isArray(items)?items:[]).map(item=>studioCandidate212(item,task)).filter(Boolean);
+  found.sort((a,b)=>Number(b.artistExact)-Number(a.artistExact)||Number(b.exact)-Number(a.exact)||Number(a.compilation)-Number(b.compilation)||(a.date||"9999").localeCompare(b.date||"9999"));
+  const exact=found.filter(c=>c.exact);
+  const knownArtist=Boolean(studioKey212(task.artist));
+  const distinctArtists=new Set(exact.map(c=>studioKey212(c.artist)));
+  const clean=exact.filter(c=>!c.compilation&&(knownArtist?c.artistExact:distinctArtists.size===1));
+  // With no artist supplied, require a single artist across all exact matches
+  // and at least two distinct standard-album entries of similar duration.
+  const enough=knownArtist?clean.length>0:new Set(clean.map(c=>studioKey212(c.album))).size>=2;
+  const consistent=enough&&Math.max(...clean.map(c=>c.seconds))-Math.min(...clean.map(c=>c.seconds))<=8;
+  const median=consistent?[...clean].sort((a,b)=>a.seconds-b.seconds)[Math.floor(clean.length/2)].seconds:null;
+  const auto=consistent?[...clean].sort((a,b)=>Math.abs(a.seconds-median)-Math.abs(b.seconds-median))[0]:null;
+  const seen=new Set(),choices=[];
+  for(const candidate of found){
+    const key=studioKey212(candidate.artist)+"|"+studioTitleKey212(candidate.title)+"|"+candidate.seconds;
+    if(seen.has(key))continue;seen.add(key);choices.push(candidate);
+    if(choices.length===8)break;
+  }
+  return {auto,choices};
+}
+function studioArtist212(song,payload){
+  const original=payload?.manager_backup?.songs?.find?.(item=>String(item?.id??"")===String(song?.id??""));
+  return String(song?.artist||original?.artist||"").trim();
+}
+function studioTasks212(all,payload=currentPayload||{}){
+  const lists=managerCatalog(payload,false).filter(list=>all||list.key===activePlaylist);
+  lists.sort((a,b)=>Number(b.key===activePlaylist)-Number(a.key===activePlaylist));
+  const seen=new Set(),tasks=[];
+  for(const list of lists)for(const song of playlistSongs(list.key,payload)){
+    const id=String(song?.id??"").trim(),title=String(song?.title||"").trim();
+    if(!id||!title||seen.has(id)||isWebMedley(song)||isRemoteMedley(song,payload)||effectiveDuration(song,payload))continue;
+    seen.add(id);tasks.push({id,title,artist:studioArtist212(song,payload),playlist:list.key,payload});
+  }
+  return tasks;
+}
+function studioSave212(task,candidate,code){
+  if(code!==backupCode()||!validDuration(candidate?.seconds))return false;
+  const payload=currentPayload||task.payload;
+  const live=playlistSongs(task.playlist,payload).find(song=>String(song?.id??"")===task.id);
+  if(!live||String(live.title||"").trim()!==task.title||studioArtist212(live,payload)!==task.artist||effectiveDuration(live,payload))return false;
+  const state=songTextState(live,payload),key=state.key&&state.key+":record";
+  if(!key)return false;
+  // Same migration helper as single-field BPM edits: preserves lyrics, formatting, and unknown fields.
+  const record=quickStageRecord(localStorage.getItem(key),state,"durationSeconds",candidate.seconds);
+  record.studioDuration212={source:"iTunes",title:candidate.title,artist:candidate.artist,album:candidate.album,seconds:candidate.seconds,url:candidate.url,savedAt:Date.now()};
+  localStorage.setItem(key,JSON.stringify(record));
+  scheduleAutoBackup();updatePlaylistTotal();scheduleStageRefresh();return true;
+}
+async function studioSearch212(task,run){
+  const wait=Math.max(0,3200-(Date.now()-studioLastRequest212));
+  if(wait)await new Promise(resolve=>setTimeout(resolve,wait));
+  if(run.stopped||run.code!==backupCode())return null;
+  studioLastRequest212=Date.now();
+  const url=new URL("https://itunes.apple.com/search");
+  url.search=new URLSearchParams({term:[task.title,task.artist].filter(Boolean).join(" "),country:"FR",media:"music",entity:"song",limit:"40"}).toString();
+  const controller=new AbortController();run.controller=controller;
+  const timeout=setTimeout(()=>controller.abort(),12000);
+  try{
+    // Metadata only: do not fetch previews, audio, artwork or send lyrics/account data.
+    const response=await fetch(url.href,{signal:controller.signal,credentials:"omit",referrerPolicy:"no-referrer"});
+    if(response.status===429||response.status===503)throw Error("Catalogue temporairement limité. Réessaie plus tard.");
+    if(!response.ok)throw Error("Catalogue indisponible ("+response.status+").");
+    const result=await response.json();return studioMatches212(result.results,task);
+  }finally{clearTimeout(timeout);if(run.controller===controller)run.controller=null;}
+}
+function studioResult212(run,task,match){
+  const row=document.createElement("div");row.className="studio-result212";
+  const title=document.createElement("strong");title.textContent=task.title;row.append(title);
+  const status=document.createElement("small");row.append(status);
+  const describe=c=>c.artist+" · "+c.album+" · "+totalClock(c.seconds);
+  const accepted=c=>{status.textContent="✓ "+describe(c);row.querySelector?.(".studio-choose212")?.remove();};
+  if(match.auto&&studioSave212(task,match.auto,run.code)){run.saved++;accepted(match.auto);}
+  else if(match.choices.length){
+    status.textContent=task.artist?"Version à vérifier.":"Artiste à choisir.";
+    const form=document.createElement("div");form.className="studio-choose212";
+    const select=document.createElement("select");select.setAttribute("aria-label","Version studio de "+task.title);
+    select.append(new Option("Choisir une version…",""),...match.choices.map((c,i)=>new Option(c.title+" · "+describe(c),String(i))));
+    const button=document.createElement("button");button.className="btn yellow";button.type="button";button.textContent="Valider";button.disabled=true;
+    select.onchange=()=>{button.disabled=select.value==="";};
+    button.onclick=()=>{
+      const c=match.choices[Number(select.value)];if(select.value===""||!c||studioRun212!==run||run.code!==backupCode())return;
+      try{if(studioSave212(task,c,run.code)){run.saved++;run.pending--;accepted(c);studioProgress212(run);}else{status.textContent="Déjà renseigné ou titre modifié ; aucune donnée remplacée.";form.remove();run.pending--;studioProgress212(run);}}
+      catch(error){status.textContent="Sauvegarde impossible : "+String(error.message||error);}
+    };
+    form.append(select,button);row.append(form);run.pending++;
+  }else{status.textContent="Aucune version studio correspondante trouvée.";run.notFound++;}
+  $("studioDurationResults212").append(row);
+}
+function studioProgress212(run){
+  if(studioRun212!==run)return;
+  $("studioDurationStatus212").textContent=run.done+"/"+run.tasks.length+" vérifiés · "+run.saved+" enregistrés · "+run.pending+" à valider · "+run.notFound+" non trouvés"+(run.error?" · "+run.error:run.stopped?" · Arrêté":run.busy?" · Recherche en cours":" · Terminé");
+  $("studioDurationCurrent212").disabled=$("studioDurationAll212").disabled=run.busy;
+  $("studioDurationStop212").disabled=!run.busy;
+}
+function stopStudioScan212(){
+  if(!studioRun212?.busy)return;
+  studioRun212.stopped=true;studioRun212.controller?.abort();
+  studioProgress212(studioRun212);
+}
+async function startStudioScan212(all=false){
+  if(studioRun212?.busy)return;
+  const run={code:backupCode(),tasks:studioTasks212(all),busy:true,stopped:false,controller:null,done:0,saved:0,pending:0,notFound:0,error:""};
+  studioRun212=run;$("studioDurationResults212").replaceChildren();studioProgress212(run);
+  try{
+    for(const task of run.tasks){
+      if(run.stopped||run.code!==backupCode())break;
+      const match=await studioSearch212(task,run);
+      if(!match||run.stopped||run.code!==backupCode())break;
+      studioResult212(run,task,match);run.done++;studioProgress212(run);
+    }
+  }catch(error){if(!run.stopped){run.error=String(error.message||error);}}
+  finally{run.busy=false;studioProgress212(run);}
+}
+function openStudioDuration212(){
+  const dialog=$("studioDurationDialog212");if(dialog.open)return;
+  dialog.showModal();
+  if(!studioRun212||studioRun212.code!==backupCode())startStudioScan212(false);
+  else studioProgress212(studioRun212);
+}
+
 
 
 function remoteMedleyEditKey(id,code=backupCode()){
@@ -3414,7 +3580,7 @@ function mergeEditorRecord(previous,changes,stage){
   const oldStage=JSON.parse(initialStageEdit);
   for(const field of Object.keys(stage))if(stage[field]!==oldStage[field])apply(field);
   if(draftMediaUrl!==initialMediaEdit)apply("mediaUrl");
-  if($("editSongDuration").value!==initialDurationEdit)apply("durationSeconds");
+  if($("editSongDuration").value!==initialDurationEdit){apply("durationSeconds");delete record.studioDuration212;}
   return record;
 }
 function saveLyricsEdit(){
@@ -3787,7 +3953,7 @@ function togglePlaylistArchive(item){
     managerFooterButtons();lastSignature="";render(currentPayload||{available:false},currentCached);refreshPlaylistManager();
   }catch(error){managerListStatus("Impossible : "+String(error.message||error),true);}
 }
-// Manager V2.11: les PC du VC-Touch sont des identifiants de Song, pas des positions.
+// Manager V2.12: les PC du VC-Touch sont des identifiants de Song, pas des positions.
 const VC_SONG_MAX_PC187=98; // Le firmware VC-Touch dispose de 99 Songs (PC 0–98).
 let vcPcView187=null;
 function vcPcText187(pc){return Number.isInteger(pc)?"PC "+String(pc).padStart(2,"0"):"PC —";}
@@ -4970,6 +5136,12 @@ $("medleyPartAdd").onclick=()=>openMedleyPart();
 $("medleyBuilderPreview").onclick=toggleMedleyBuilderPreview;
 $("medleyBuilderSave").onclick=saveMedleyBuilder;
 $("timerToggle").onclick=toggleTimer;
+$("studioAuto212").onclick=openStudioDuration212;
+$("studioDurationCurrent212").onclick=()=>startStudioScan212(false);
+$("studioDurationAll212").onclick=()=>startStudioScan212(true);
+$("studioDurationStop212").onclick=stopStudioScan212;
+$("studioDurationClose212").onclick=()=>{stopStudioScan212();$("studioDurationDialog212").close();};
+$("studioDurationDialog212").addEventListener("close",stopStudioScan212);
 $("songMetaClose").onclick=()=>$("songMetaDialog").close();
 $("songMetaDialog").addEventListener("close",()=>{metaTarget=null;});
 $("songMetaSearch").onclick=()=>{if(metaTarget)openSongSearch(metaTarget.kind==="url"?editorSong():metaTarget.song,metaTarget.kind==="url"?"youtube":"bpm");};
