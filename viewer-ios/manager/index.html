@@ -366,8 +366,8 @@ body.lyrics-reading .song{scroll-margin-top:calc(var(--top-height) + env(safe-ar
 #playlistMenuToggle:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #managerMidiMenu{left:calc(100px + env(safe-area-inset-left))}
 #managerMidiMenu svg{width:26px;height:26px;pointer-events:none}
-#moveTimerGroup208{position:fixed;z-index:13;left:calc(147px + env(safe-area-inset-left));right:calc(53px + env(safe-area-inset-right));bottom:var(--floating-bottom);display:flex;align-items:center;justify-content:center;gap:3px;pointer-events:none;--move-circle208:40px}
-#moveTimerGroup208 #moveModeToggle205{position:static;flex:0 0 auto;margin:0;pointer-events:auto}
+#moveTimerGroup208{position:static;display:flex;align-items:center;justify-content:flex-end;gap:3px;pointer-events:none}
+#moveTimerGroup208 #moveModeToggle205{position:static;flex:0 0 30px;width:30px;height:30px;min-height:30px;margin:0;pointer-events:auto;font-size:19px}
 #moveTimerGroup208 #undoMove209{position:static;display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;min-height:30px;margin:0;padding:0;border:1px solid #f7d129;border-radius:50%;background:#161c21;color:#f7d129;font:800 21px/1 system-ui,sans-serif;pointer-events:auto;cursor:pointer}
 #undoMove209[hidden]{display:none!important}
 #undoMove209:disabled{opacity:.35}
@@ -396,8 +396,10 @@ body.move-mode205 #list>.song .song-info .title{white-space:normal;overflow-wrap
 #moveModeToggle205:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #managerMidiMenu[data-midi-active="true"]::after{content:"";position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%;background:#f7d129;pointer-events:none}
 #managerMidiMenu:focus-visible{outline:2px solid #fff;outline-offset:2px}
-#managerTop210{display:flex;flex:0 0 auto;align-items:center;justify-content:flex-end;gap:4px;padding:2px max(6px,env(safe-area-inset-right)) 2px max(6px,env(safe-area-inset-left));min-width:0}
-#managerTop210 #banner{flex:1 1 0;min-width:0;margin:0}
+#managerTop210{display:flex;flex:0 0 auto;align-items:flex-start;justify-content:flex-end;gap:4px;padding:8px max(6px,env(safe-area-inset-right)) 2px max(6px,env(safe-area-inset-left));min-width:0}
+#managerTopTools213{display:flex;flex:0 1 auto;min-width:0;flex-direction:column;align-items:flex-end;gap:2px}
+#managerTopTimerRow213{display:flex;align-items:center;justify-content:flex-end;gap:4px;max-width:100%}
+#managerTop210 #banner{flex:1 1 0;min-width:0;margin:0;align-self:center}
 body.viewer-bars-hidden #managerTop210{display:none!important}
 #managerTop210 #timerToggle{position:static;flex:0 0 auto;margin:0;width:30px;height:30px;min-height:30px;font-size:17px}
 #managerTop210 #timerToggle[aria-pressed=true]{width:max-content;min-width:30px;max-width:100%;padding:0 8px;font-size:clamp(12px,3vw,16px)}
@@ -419,7 +421,6 @@ body.viewer-bars-hidden #managerTop210{display:none!important}
 #addSongToggle,#playlistMenuToggle,#managerMidiMenu,#moveModeToggle205,#timerToggle,#footerToggle{width:36px;height:36px;min-height:36px}
 #playlistMenuToggle{left:calc(48px + env(safe-area-inset-left))}
 #managerMidiMenu{left:calc(90px + env(safe-area-inset-left))}
-#moveTimerGroup208{left:calc(132px + env(safe-area-inset-left));right:calc(48px + env(safe-area-inset-right));--move-circle208:36px}
 }
 .song-duration{flex:none;white-space:nowrap;font-size:calc(clamp(12px,3.7vw,16px) * var(--playlist-scale));font-weight:750;font-variant-numeric:tabular-nums;line-height:1.1;color:#d9dee2}
 .song.selected .song-duration{color:#111}
@@ -622,12 +623,12 @@ body:not(.lyrics-reading) #list{
   [data-manager-tablet] .footer-actions .btn,[data-manager-tablet] .footer-zoom .btn {height:44px;min-height:44px;font-size:16px}
   [data-manager-tablet] #addSongToggle,[data-manager-tablet] #playlistMenuToggle,[data-manager-tablet] #managerMidiMenu,[data-manager-tablet] #moveModeToggle205,[data-manager-tablet] #timerToggle,[data-manager-tablet] #footerToggle {width:44px;height:44px;min-height:44px}
   [data-manager-tablet] #managerMidiMenu svg {width:29px;height:29px}
-  [data-manager-tablet] #moveTimerGroup208 {left:calc(147px + env(safe-area-inset-left));right:calc(57px + env(safe-area-inset-right));--move-circle208:44px}
+  [data-manager-tablet] #moveTimerGroup208 #moveModeToggle205 {flex-basis:34px;width:34px;height:34px;min-height:34px;font-size:21px}
   [data-manager-tablet] #managerTop210 #timerToggle {width:34px;height:34px;min-height:34px;font-size:20px}
   [data-manager-tablet] #managerTop210 #timerToggle[aria-pressed=true] {width:max-content;font-size:17px}
   [data-manager-tablet] #medleyNavigator {right:calc(58px + env(safe-area-inset-right))}
   [data-manager-tablet] .version-role-badge {bottom:calc(var(--floating-bottom) + 48px)}
-  [data-manager-tablet] .version-role-badge::after {content:" TABLETTE · 2.12"}
+  [data-manager-tablet] .version-role-badge::after {content:" TABLETTE · 2.13"}
   [data-manager-tablet] body.lyrics-reading>.version-role-badge {display:none}
   [data-manager-tablet] #tabletReadingZoom .tablet-reading-manager {flex:none;white-space:nowrap;line-height:1.2;font-size:10px;font-weight:900;padding:3px 4px;border-radius:6px;color:#f7d129;background:#161c21}
   /* Un texte, deux colonnes dans l'ordre de lecture. Les medleys conservent leurs repères et leur navigation. */
@@ -674,17 +675,17 @@ body:not(.lyrics-reading) #list{
 </head>
 <body>
 <span class="version-role-badge" aria-label="Version manager">MANAGER</span>
-<div id="managerTop210"><div id="banner" class="banner">Synchro au Manager : en cours</div><button id="studioAuto212" type="button" class="btn" hidden title="Compléter automatiquement les durées studio">AUTO STUDIO</button><button id="timerToggle" type="button" aria-pressed="false" aria-label="Afficher les durées des titres" title="Afficher les durées des titres">⏱</button></div>
+<div id="managerTop210"><div id="banner" class="banner">Synchro au Manager : en cours</div><div id="managerTopTools213"><div id="managerTopTimerRow213"><button id="studioAuto212" type="button" class="btn" hidden title="Compléter automatiquement les durées studio">AUTO STUDIO</button><button id="timerToggle" type="button" aria-pressed="false" aria-label="Afficher les durées des titres" title="Afficher les durées des titres">⏱</button></div><div id="moveTimerGroup208"><button id="undoMove209" type="button" aria-label="Annuler les modifications de déplacement" title="Annuler les modifications de déplacement" hidden disabled>↶</button><button id="moveModeToggle205" type="button" aria-label="Déplacer des titres" title="Déplacer des titres" aria-pressed="false">↕</button></div></div></div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <div id="moveModeHint205" role="status" hidden></div>
-<nav id="tabletReadingZoom" aria-label="Zoom des paroles"><span class="tablet-reading-manager" title="TS Live Manager Tablette V2.12">MANAGER · 2.12</span><button id="tabletReadingMinus" class="btn dark" type="button" aria-label="Réduire les paroles">−</button><button id="tabletReadingPlus" class="btn" type="button" aria-label="Agrandir les paroles">+</button></nav>
+<nav id="tabletReadingZoom" aria-label="Zoom des paroles"><span class="tablet-reading-manager" title="TS Live Manager Tablette V2.13">MANAGER · 2.13</span><button id="tabletReadingMinus" class="btn dark" type="button" aria-label="Réduire les paroles">−</button><button id="tabletReadingPlus" class="btn" type="button" aria-label="Agrandir les paroles">+</button></nav>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V2.12</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V2.13</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
 <button id="addSongToggle" type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="playlistMenuToggle" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">☰</button>
 <button id="managerMidiMenu" type="button" aria-label="Réglages MIDI" title="Réglages MIDI"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="16" cy="16" r="13" stroke-width="1.8"/><path d="M12 5.2v2.6h8V5.2" stroke-width="1.5" stroke-linejoin="round"/><g fill="currentColor" stroke="none"><circle cx="7.5" cy="16" r="2"/><circle cx="10" cy="22.2" r="2"/><circle cx="16" cy="24.8" r="2"/><circle cx="22" cy="22.2" r="2"/><circle cx="24.5" cy="16" r="2"/></g></svg></button>
-<div id="moveTimerGroup208"><button id="undoMove209" type="button" aria-label="Annuler les modifications de déplacement" title="Annuler les modifications de déplacement" hidden disabled>↶</button><button id="moveModeToggle205" type="button" aria-label="Déplacer des titres" title="Déplacer des titres" aria-pressed="false">↕</button></div>
+
 <nav id="medleyNavigator" aria-label="Navigation dans le medley" hidden>
   <button id="medleyPrev" class="btn dark" type="button" aria-label="Morceau précédent du medley" title="Précédent">‹</button>
   <select id="medleyJump" aria-label="Choisir le morceau du medley"></select>
@@ -3953,7 +3954,7 @@ function togglePlaylistArchive(item){
     managerFooterButtons();lastSignature="";render(currentPayload||{available:false},currentCached);refreshPlaylistManager();
   }catch(error){managerListStatus("Impossible : "+String(error.message||error),true);}
 }
-// Manager V2.12: les PC du VC-Touch sont des identifiants de Song, pas des positions.
+// Manager V2.13: les PC du VC-Touch sont des identifiants de Song, pas des positions.
 const VC_SONG_MAX_PC187=98; // Le firmware VC-Touch dispose de 99 Songs (PC 0–98).
 let vcPcView187=null;
 function vcPcText187(pc){return Number.isInteger(pc)?"PC "+String(pc).padStart(2,"0"):"PC —";}

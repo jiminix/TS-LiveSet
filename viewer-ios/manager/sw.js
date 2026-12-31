@@ -1,4 +1,4 @@
-const CACHE="ts-playlist-manager-web-v212";
+const CACHE="ts-playlist-manager-web-v213";
 const ASSETS=["./","./index.html","./firebase-config.js","./manifest.webmanifest","./manifest-tablet.webmanifest","./icon.svg","./tequila-viewer.svg","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png"];
 const SCOPE=new URL(self.registration.scope);
 const SHELL=new URL("./",SCOPE).href;
