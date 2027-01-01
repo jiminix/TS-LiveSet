@@ -377,3 +377,7 @@ Selon le README : GitHub Actions génère `app-debug.apk` lors des pushes sur `m
 
 ### 2027-01-01 — Manager V2.14
 - Synchronisation privée TS 2026 avec VC-Edit : projection des quatre champs et PC fixe en lecture seule. Activation dans CODE sur le Manager de référence, un seul éditeur source autorisé, demandes de changement vérifiées champ par champ sans perte des paroles ou des formats. Règles Firebase dédiées approuvées par Meryl ; les trois branches existantes sont conservées. Les Viewers et APK sont inchangés. Validation sur les appareils réels nécessaire.
+
+### 2027-01-02 — Manager V2.15
+- Base main e19ef5cb612d36c57236365800cfd358f826efac. Timer et Move sur une seule ligne en haut à droite ; AUTO STUDIO à gauche du total, Annuler à droite du bouton Move. Règles MIDI et synchronisation privée inchangées ; Viewer et APK non modifiés.
+- Aperçu Chromium isolé sur playlist fictive en 320 px et 960 px : alignement, total, mode déplacement, ordre puis annulation et PC fixes vérifiés. Régression sync et syntaxe SW OK. Pas d'essai matériel ni de modification des données réelles.

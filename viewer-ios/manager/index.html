@@ -366,7 +366,7 @@ body.lyrics-reading .song{scroll-margin-top:calc(var(--top-height) + env(safe-ar
 #playlistMenuToggle:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #managerMidiMenu{left:calc(100px + env(safe-area-inset-left))}
 #managerMidiMenu svg{width:26px;height:26px;pointer-events:none}
-#moveTimerGroup208{position:static;display:flex;align-items:center;justify-content:flex-end;gap:3px;pointer-events:none}
+#moveTimerGroup208{position:static;display:flex;flex:none;align-items:center;justify-content:flex-end;gap:3px;pointer-events:none}
 #moveTimerGroup208 #moveModeToggle205{position:static;flex:0 0 30px;width:30px;height:30px;min-height:30px;margin:0;pointer-events:auto;font-size:19px}
 #moveTimerGroup208 #undoMove209{position:static;display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;min-height:30px;margin:0;padding:0;border:1px solid #f7d129;border-radius:50%;background:#161c21;color:#f7d129;font:800 21px/1 system-ui,sans-serif;pointer-events:auto;cursor:pointer}
 #undoMove209[hidden]{display:none!important}
@@ -397,14 +397,15 @@ body.move-mode205 #list>.song .song-info .title{white-space:normal;overflow-wrap
 #managerMidiMenu[data-midi-active="true"]::after{content:"";position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%;background:#f7d129;pointer-events:none}
 #managerMidiMenu:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #managerTop210{display:flex;flex:0 0 auto;align-items:flex-start;justify-content:flex-end;gap:4px;padding:8px max(6px,env(safe-area-inset-right)) 2px max(6px,env(safe-area-inset-left));min-width:0}
-#managerTopTools213{display:flex;flex:0 1 auto;min-width:0;flex-direction:column;align-items:flex-end;gap:2px}
-#managerTopTimerRow213{display:flex;align-items:center;justify-content:flex-end;gap:4px;max-width:100%}
+#managerTopTools213{display:flex;flex:0 1 auto;min-width:0;align-items:center;justify-content:flex-end;gap:4px}
+#managerTopTimerRow213{display:flex;align-items:center;justify-content:flex-end;gap:4px;min-width:0;max-width:100%}
 #managerTop210 #banner{flex:1 1 0;min-width:0;margin:0;align-self:center}
 body.viewer-bars-hidden #managerTop210{display:none!important}
-#managerTop210 #timerToggle{position:static;flex:0 0 auto;margin:0;width:30px;height:30px;min-height:30px;font-size:17px}
+#managerTop210 #timerToggle{position:static;flex:0 1 auto;margin:0;width:30px;height:30px;min-height:30px;font-size:17px}
 #managerTop210 #timerToggle[aria-pressed=true]{width:max-content;min-width:30px;max-width:100%;padding:0 8px;font-size:clamp(12px,3vw,16px)}
 #studioAuto212{flex:none;padding:2px 6px;min-height:28px;background:#202830;color:#f7d129;border:1px solid #59636b;font-size:11px}
 #studioAuto212[hidden]{display:none!important}
+@media(max-width:360px){#managerTop210{gap:2px}#managerTopTimerRow213{gap:3px}#studioAuto212{font-size:10px;padding-inline:4px}#managerTop210 #timerToggle[aria-pressed=true]{padding-inline:5px}}
 #studioDurationDialog212 header{position:sticky;top:0;background:#14191e;z-index:2;padding-bottom:5px}
 #studioDurationDialog212 .studio-actions212{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 #studioDurationDialog212 .studio-actions212 .btn{min-height:35px}
@@ -628,7 +629,7 @@ body:not(.lyrics-reading) #list{
   [data-manager-tablet] #managerTop210 #timerToggle[aria-pressed=true] {width:max-content;font-size:17px}
   [data-manager-tablet] #medleyNavigator {right:calc(58px + env(safe-area-inset-right))}
   [data-manager-tablet] .version-role-badge {bottom:calc(var(--floating-bottom) + 48px)}
-  [data-manager-tablet] .version-role-badge::after {content:" TABLETTE · 2.14"}
+  [data-manager-tablet] .version-role-badge::after {content:" TABLETTE · 2.15"}
   [data-manager-tablet] body.lyrics-reading>.version-role-badge {display:none}
   [data-manager-tablet] #tabletReadingZoom .tablet-reading-manager {flex:none;white-space:nowrap;line-height:1.2;font-size:10px;font-weight:900;padding:3px 4px;border-radius:6px;color:#f7d129;background:#161c21}
   /* Un texte, deux colonnes dans l'ordre de lecture. Les medleys conservent leurs repères et leur navigation. */
@@ -675,12 +676,12 @@ body:not(.lyrics-reading) #list{
 </head>
 <body>
 <span class="version-role-badge" aria-label="Version manager">MANAGER</span>
-<div id="managerTop210"><div id="banner" class="banner">Synchro au Manager : en cours</div><div id="managerTopTools213"><div id="managerTopTimerRow213"><button id="studioAuto212" type="button" class="btn" hidden title="Compléter automatiquement les durées studio">AUTO STUDIO</button><button id="timerToggle" type="button" aria-pressed="false" aria-label="Afficher les durées des titres" title="Afficher les durées des titres">⏱</button></div><div id="moveTimerGroup208"><button id="undoMove209" type="button" aria-label="Annuler les modifications de déplacement" title="Annuler les modifications de déplacement" hidden disabled>↶</button><button id="moveModeToggle205" type="button" aria-label="Déplacer des titres" title="Déplacer des titres" aria-pressed="false">↕</button></div></div></div>
+<div id="managerTop210"><div id="banner" class="banner">Synchro au Manager : en cours</div><div id="managerTopTools213"><div id="managerTopTimerRow213"><button id="studioAuto212" type="button" class="btn" hidden title="Compléter automatiquement les durées studio">AUTO STUDIO</button><button id="timerToggle" type="button" aria-pressed="false" aria-label="Afficher les durées des titres" title="Afficher les durées des titres">⏱</button><div id="moveTimerGroup208"><button id="moveModeToggle205" type="button" aria-label="Déplacer des titres" title="Déplacer des titres" aria-pressed="false">↕</button><button id="undoMove209" type="button" aria-label="Annuler les modifications de déplacement" title="Annuler les modifications de déplacement" hidden disabled>↶</button></div></div></div></div>
 <div id="status" class="status" aria-hidden="true">Connexion…</div>
 <div id="moveModeHint205" role="status" hidden></div>
-<nav id="tabletReadingZoom" aria-label="Zoom des paroles"><span class="tablet-reading-manager" title="TS Live Manager Tablette V2.14">MANAGER · 2.14</span><button id="tabletReadingMinus" class="btn dark" type="button" aria-label="Réduire les paroles">−</button><button id="tabletReadingPlus" class="btn" type="button" aria-label="Agrandir les paroles">+</button></nav>
+<nav id="tabletReadingZoom" aria-label="Zoom des paroles"><span class="tablet-reading-manager" title="TS Live Manager Tablette V2.15">MANAGER · 2.15</span><button id="tabletReadingMinus" class="btn dark" type="button" aria-label="Réduire les paroles">−</button><button id="tabletReadingPlus" class="btn" type="button" aria-label="Agrandir les paroles">+</button></nav>
 <main id="list" class="list"><div class="empty">Chargement…</div></main>
-<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V2.14</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
+<footer id="viewerFooter"><div class="footer-playlist"><div class="footer-name-line"><button id="playlistName" class="playname" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">TS 2026</button><span id="count" class="count">33 titres</span></div><div class="footer-zoom"><button id="playlistZoomMinus" class="btn dark" type="button" aria-label="Réduire le zoom de la playlist">−</button><button id="playlistZoomPlus" class="btn" type="button" aria-label="Agrandir le zoom de la playlist">+</button><button id="listeningNotesBtn" class="btn dark" type="button" aria-label="Notes d’écoute" title="Notes d’écoute"><span class="bulb-icon" aria-hidden="true">💡</span></button></div></div><nav class="footer-actions" aria-label="Commandes de playlist"><button id="progressBtn" class="btn red" type="button" aria-label="Playlist NEXT (en cours)" aria-pressed="false">NEXT</button><button id="fredBtn" class="btn yellow" type="button" aria-label="Playlist FRED" aria-pressed="false">FRED</button><button id="syncBtn" class="btn dark" type="button" title="Actualiser toute la page" aria-label="Actualiser toute la page">↻</button><button id="codeBtn" class="btn dark" type="button">CODE</button></nav><div class="footer-details"><button id="fullscreenToggle" class="footer-version" type="button" aria-label="Plein écran" title="Plein écran"><span>V2.15</span><span id="fullscreenGlyph" aria-hidden="true">⛶</span></button><div class="footer-viewers"><span id="viewerPresence" title="Connexion en attente">Viewers On</span><strong id="topViewerCount" aria-live="polite" aria-label="Nombre de viewers connectés : en attente">—</strong></div></div></footer>
 <button id="footerToggle" type="button" aria-controls="viewerFooter" aria-expanded="true" aria-label="Masquer la barre du bas" title="Masquer la barre du bas">−</button>
 <button id="addSongToggle" type="button" aria-label="Ajouter un titre" title="Ajouter un titre">♪+</button>
 <button id="playlistMenuToggle" type="button" aria-label="Gérer les playlists" title="Gérer les playlists">☰</button>
@@ -5476,6 +5477,6 @@ window.addEventListener("offline",()=>{$("viewerPresence").textContent="Viewers 
 setInterval(()=>{if(!onlinePresenceReady)initOnlinePresence();},15000);
 
 </script>
-<script defer src="./vc-sync.js?v=214"></script>
+<script defer src="./vc-sync.js?v=215"></script>
 </body>
 </html>
