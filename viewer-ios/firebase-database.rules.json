@@ -4,7 +4,7 @@
       ".read": "auth != null",
       "$uid": {
         ".write": "auth != null && auth.uid === $uid",
-        ".validate": "newData.val() === now || !newData.exists()"
+        ".validate": "newData.val() === now"
       }
     },
     "managerWriters": {
@@ -22,6 +22,106 @@
         "rows": {
           "$row": {
             ".validate": "newData.hasChildren(['id','title','bpm','disabled','mediaUrl','durationSeconds','durationMissing','medley','hasNote']) && newData.child('id').isString() && newData.child('title').isString() && newData.child('bpm').isString() && newData.child('disabled').isBoolean() && newData.child('mediaUrl').isString() && newData.child('durationSeconds').isNumber() && newData.child('durationMissing').isNumber() && newData.child('medley').isBoolean() && newData.child('hasNote').isBoolean()"
+          }
+        }
+      }
+    },
+    "vcEditorWriters": {
+      "$code": {
+        "$uid": {
+          ".read": "auth != null && $code === 'Y6' && auth.uid === $uid"
+        }
+      }
+    },
+    "vcPlaylistSync": {
+      "$code": {
+        ".read": "(auth != null && $code === 'Y6' && root.child('managerWriters').child($code).child(auth.uid).val() === true) || (auth != null && $code === 'Y6' && root.child('vcEditorWriters').child($code).child(auth.uid).val() === true)",
+        "publisher": {
+          ".write": "(auth != null && $code === 'Y6' && root.child('managerWriters').child($code).child(auth.uid).val() === true) && (!data.exists() || data.val() === auth.uid) && newData.val() === auth.uid",
+          ".validate": "newData.isString()"
+        },
+        "snapshot": {
+          ".write": "(auth != null && $code === 'Y6' && root.child('managerWriters').child($code).child(auth.uid).val() === true) && root.child('vcPlaylistSync').child($code).child('publisher').val() === auth.uid",
+          ".validate": "newData.hasChildren(['version','playlist','count','updatedAt']) && newData.child('version').val() === 1 && newData.child('playlist').val() === 'TS 2026' && newData.child('count').isNumber() && newData.child('count').val() >= 0 && newData.child('count').val() <= 500 && newData.child('updatedAt').isNumber()",
+          "version": {
+            ".validate": true
+          },
+          "playlist": {
+            ".validate": true
+          },
+          "count": {
+            ".validate": true
+          },
+          "updatedAt": {
+            ".validate": true
+          },
+          "rows": {
+            "$index": {
+              ".validate": "newData.hasChildren([\"id\", \"title\", \"bpm\", \"durationSeconds\", \"mediaUrl\", \"vcPc\", \"medley\", \"disabled\"])",
+              "id": {
+                ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+              },
+              "title": {
+                ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 160"
+              },
+              "bpm": {
+                ".validate": "newData.isString() && newData.val().matches(/^[0-9]{0,3}$/)"
+              },
+              "durationSeconds": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 86400"
+              },
+              "mediaUrl": {
+                ".validate": "newData.isString() && newData.val().length <= 1000"
+              },
+              "vcPc": {
+                ".validate": "newData.isNumber() && newData.val() >= -1 && newData.val() <= 98"
+              },
+              "medley": {
+                ".validate": "newData.isBoolean()"
+              },
+              "disabled": {
+                ".validate": "newData.isBoolean()"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "requests": {
+          "$request": {
+            ".write": "((auth != null && $code === 'Y6' && root.child('vcEditorWriters').child($code).child(auth.uid).val() === true) && !data.exists() && newData.child('author').val() === auth.uid && newData.child('status').val() === 'pending') || (((auth != null && $code === 'Y6' && root.child('managerWriters').child($code).child(auth.uid).val() === true) && root.child('vcPlaylistSync').child($code).child('publisher').val() === auth.uid) && data.exists() && data.child('status').val() === 'pending' && newData.child('author').val() === data.child('author').val() && newData.child('id').val() === data.child('id').val() && newData.child('field').val() === data.child('field').val() && newData.child('before').val() === data.child('before').val() && newData.child('value').val() === data.child('value').val() && newData.child('createdAt').val() === data.child('createdAt').val() && (newData.child('status').val() === 'applied' || newData.child('status').val() === 'conflict'))",
+            ".validate": "newData.hasChildren(['id','field','before','value','status','author','createdAt']) && (newData.child('field').val() === 'title' || newData.child('field').val() === 'bpm' || newData.child('field').val() === 'durationSeconds' || newData.child('field').val() === 'mediaUrl') && newData.child('author').isString() && newData.child('createdAt').isNumber() && newData.child('id').isString() && newData.child('id').val().length <= 200 && (newData.child('status').val() === 'pending' || newData.child('status').val() === 'applied' || newData.child('status').val() === 'conflict')",
+            "id": {
+              ".validate": true
+            },
+            "field": {
+              ".validate": true
+            },
+            "status": {
+              ".validate": true
+            },
+            "author": {
+              ".validate": true
+            },
+            "createdAt": {
+              ".validate": true
+            },
+            "before": {
+              ".validate": "newData.isNumber() || (newData.isString() && newData.val().length <= 1000)"
+            },
+            "value": {
+              ".validate": "newData.isNumber() || (newData.isString() && newData.val().length <= 1000)"
+            },
+            "message": {
+              ".validate": "newData.isString() && newData.val().length <= 150"
+            },
+            "$other": {
+              ".validate": false
+            }
           }
         }
       }
