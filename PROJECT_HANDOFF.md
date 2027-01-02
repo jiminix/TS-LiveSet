@@ -381,3 +381,6 @@ Selon le README : GitHub Actions génère `app-debug.apk` lors des pushes sur `m
 ### 2027-01-02 — Manager V2.15
 - Base main e19ef5cb612d36c57236365800cfd358f826efac. Timer et Move sur une seule ligne en haut à droite ; AUTO STUDIO à gauche du total, Annuler à droite du bouton Move. Règles MIDI et synchronisation privée inchangées ; Viewer et APK non modifiés.
 - Aperçu Chromium isolé sur playlist fictive en 320 px et 960 px : alignement, total, mode déplacement, ordre puis annulation et PC fixes vérifiés. Régression sync et syntaxe SW OK. Pas d'essai matériel ni de modification des données réelles.
+
+## Manager V2.16 — WITH FRED
+Projection privée snapshotFred et file de demandes requestsFred, mêmes autorisations et même publisher que TS 2026. Aucune parole, aucun nouveau droit, PC fixes partagés par ID. Les modifications de métadonnées reprennent le mécanisme de sauvegarde silencieuse; le tempo live et le pilotage des viewers ne changent pas passivement.

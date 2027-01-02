@@ -1,5 +1,5 @@
-const CACHE="ts-playlist-manager-web-v215";
-const ASSETS=["./","./index.html","./firebase-config.js","./vc-sync.js?v=215","./manifest.webmanifest","./manifest-tablet.webmanifest","./icon.svg","./tequila-viewer.svg","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png"];
+const CACHE="ts-playlist-manager-web-v216";
+const ASSETS=["./","./index.html","./firebase-config.js","./vc-sync.js?v=216","./manifest.webmanifest","./manifest-tablet.webmanifest","./icon.svg","./tequila-viewer.svg","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png"];
 const SCOPE=new URL(self.registration.scope);
 const SHELL=new URL("./",SCOPE).href;
 const INDEX=new URL("./index.html",SCOPE).href;
